@@ -1,4 +1,4 @@
-# Lebenssimulator – Version 19
+# Lebenssimulator – Version 20
 
 Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als Progressive Web App (PWA) auf Android.
 
@@ -16,7 +16,14 @@ Anschließend http://localhost:8000 im Browser öffnen. Es sind keine zusätzlic
 - `dist/style.css`: Layout und Darstellungsstile
 - `dist/game.js`, `dist/engine.js`, `dist/data.js`: Spielmechanik und Grunddaten
 - `dist/world-v19.js`: Erweiterungen in Version 19
+- `dist/family-v20.js`: Hochzeiten der Kinder, Enkelkinder und dynastische Thronfolge
 - `dist/manifest.webmanifest`, `dist/sw.js`: PWA-Installation und Service Worker
 - Weitere Skripte in `dist/` enthalten die zuvor integrierten Spielmodule.
 
 Spielstände werden über Local Storage im jeweiligen Browser gespeichert. Sie sind nicht Bestandteil des Repositories. Das Repository enthält die Quelldateien des Spiels, keinen nativen Android-APK-Build.
+
+## Automatisierte Spieltests
+
+```sh
+node tests/family-v20.cjs
+```

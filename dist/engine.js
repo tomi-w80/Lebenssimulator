@@ -73,7 +73,7 @@ function tickFamily(s){
   if(p.age>=67){if(!(s.married&&s.jointAccount?.partner===p.id))p.wealth=Math.max(0,p.wealth+salary(s,rand(-4200,1600)));p.health=clamp(p.health-rand(0,3));}
   if(p.age===6&&p.income===0)p.job='Schüler/in';
   if(p.age===18&&['child','grandchild','sibling','friend','partner'].includes(p.role)){p.job='Studium / Berufseinstieg';p.income=salary(s,rand(28000,48000));addLog(s,p.name+' ist volljährig und geht jetzt eigene Wege.','Familie','good')}
-  if(['child','sibling'].includes(p.role)&&p.age>=23&&p.age<=38&&(!p.kids||p.kids<2)&&Math.random()<.075&&s.family.length<60){
+  if(p.role==='sibling'&&!p.marriage20&&p.age>=23&&p.age<=38&&(!p.kids||p.kids<2)&&Math.random()<.075&&s.family.length<60){
     p.kids=(p.kids||0)+1;let sex=pick(['m','w']);const relation=p.role==='child'?'grandchild':'friend';
     let baby=person(s,relation,sex,0,makeName(s.country,sex,p.name.split(' ').pop()),0,{parent:p.id,side:p.role==='child'?'Kind von '+p.name:'Nichte/Neffe',job:'Baby',income:0});s.family.push(baby);
     addLog(s,p.name+' hat ein Kind bekommen: '+baby.name+'.'+(p.role==='child'?' Du bist jetzt Großelternteil!':''),'Familie','good');
