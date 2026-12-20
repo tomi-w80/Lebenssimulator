@@ -1,4 +1,4 @@
-# Lebenssimulator – Version 20
+# Lebenssimulator – Version 21
 
 Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als Progressive Web App (PWA) auf Android.
 
@@ -16,6 +16,7 @@ Anschließend http://localhost:8000 im Browser öffnen. Es sind keine zusätzlic
 - `dist/style.css`: Layout und Darstellungsstile
 - `dist/game.js`, `dist/engine.js`, `dist/data.js`: Spielmechanik und Grunddaten
 - `dist/world-v19.js`: Erweiterungen in Version 19
+- `dist/royal-union-v21.js`: Königliche Partnerwahl, Gemahlschaften, Personalunionen und gemeinsame Thronfolge (fiktive Spielregeln; 16 Wahlstimmen bleiben erhalten)
 - `dist/family-v20.js`: Hochzeiten der Kinder, Enkelkinder und dynastische Thronfolge
 - `dist/manifest.webmanifest`, `dist/sw.js`: PWA-Installation und Service Worker
 - Weitere Skripte in `dist/` enthalten die zuvor integrierten Spielmodule.
@@ -26,4 +27,5 @@ Spielstände werden über Local Storage im jeweiligen Browser gespeichert. Sie s
 
 ```sh
 node tests/family-v20.cjs
+node tests/royal-union-v21.cjs
 ```
