@@ -60,7 +60,7 @@ assert.match(home, /Zeitgeschehen/);
 assert.match(home, /Heiliges Römisches Reich/);
 assert.match(home, /Haus Habsburg \(Kaiser\) <i>\(historisch\)<\/i>/);
 assert.match(home, /Gulden/);
-assert.match(home, /Pferd und Kutsche/);
+assert.match(home, /Pferd und Fuhrwerk/);
 assert.ok(!R.run('campaignEligible()'), 'keine Wahlen');
 assert.match(R.run('politicsView()'), /keine freien Wahlen/);
 assert.match(R.run('exchangePage()'), /1602/, 'noch keine Börse');
