@@ -505,27 +505,33 @@ function structuralChanges26(l, prevYear, year) {
   const emp = byYear(HIST_EMPERORS26, year),
     prev = byYear(HIST_EMPERORS26, prevYear);
   if (emp !== prev) {
-    if (!emp?.[1]) {
+    if (!emp?.[1] && !(String(w.emp?.who || '').startsWith('me') && year < 1806)) {
       if (w.emp)
         chron26(
           l,
           '🦅',
-          year >= 1918 ? 'Das Deutsche Kaiserreich endet.' : 'Das Heilige Römische Reich endet.',
+          year >= 1918
+            ? 'Das Deutsche Kaiserreich endet.'
+            : year >= 1806
+              ? 'Das Heilige Römische Reich endet.'
+              : 'Interregnum: Es gibt keinen allgemein anerkannten König.',
         );
       w.emp = null;
-    } else if (emp[1] !== w.emp?.h) {
+    } else if (emp[1] !== w.emp?.h && !String(w.emp?.who || '').startsWith('me') && !w.el) {
       const home = emp[2] && w.t[emp[2]] ? emp[2] : null;
       w.emp = { h: emp[1], tid: home, since: year };
       if (!home) w.emp.p = makeRuler26(l, { id: 'reich', t: 'kingdom', h: emp[1], w: 90 }, year, { g: 'm' });
       const er = home ? rulerOf26(l, home) : null;
-      chron26(
-        l,
-        '🦅',
-        (year >= 1871 ? 'Kaiserproklamation: ' : 'Königswahl: ') +
-          (er ? (er.me ? l.name : er.name) : rulerName26(w.emp.p)) +
-          ' trägt die Kaiserwürde.',
-        !!er?.me,
-      );
+      if (er?.g === 'w') emperorVacancy26(l, year);
+      else
+        chron26(
+          l,
+          '🦅',
+          (year >= 1871 ? 'Kaiserproklamation: ' : 'Königswahl: ') +
+            (er ? (er.me ? l.name : er.name) : rulerName26(w.emp.p)) +
+            ' trägt die Kaiserwürde.',
+          !!er?.me,
+        );
     }
   }
 }
@@ -1381,7 +1387,9 @@ function empireModal26() {
   const er = e ? (e.tid ? rulerOf26(s, e.tid) : { name: rulerName26(e.p) }) : null;
   const order =
     y >= 1871 && y < 1918
-      ? 'Die Kaiserwürde ist mit der preußischen Krone verbunden. Reichskanzler, Bundesrat (58 Stimmen, Preußen 17) und Reichstag.'
+      ? 'Die Kaiserwürde ist mit der preußischen Krone verbunden. Reichskanzler, Bundesrat (' +
+        (y >= 1911 ? 61 : 58) +
+        ' Stimmen, Preußen 17) und Reichstag.'
       : y >= 1806 && !(s.hist26.alt && w.emp)
         ? 'Es gibt kein römisch-deutsches Kaisertum mehr.'
         : y >= 1356
@@ -1427,7 +1435,8 @@ function empireModal26() {
             .join(' · ') +
           ' · übrige Staaten je 1</p>'
         : '') +
-      '<p class="small">Die ausführliche Kaiserwahl mit Kandidatur, Gesprächen und Reichstag folgt in der nächsten Etappe.</p><div class="button-row">' +
+      (typeof empireExtra26 === 'function' ? empireExtra26() : '') +
+      '<div class="button-row">' +
       btn('Schließen', 'closeModal()') +
       '</div>',
   );
