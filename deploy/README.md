@@ -103,14 +103,23 @@ docker logs lebenssimulator-watchtower
 
 Nichts zu tun: Sobald eine Änderung auf `main` landet, baut GitHub Actions das Image
 (ca. 2–3 Minuten), Watchtower holt es innerhalb von 5 Minuten und startet die App neu.
-Sofort aktualisieren statt warten:
+
+**Sofort aktualisieren** – oder wenn sich die Compose-Datei im Repository geändert hat
+(die aktualisiert Watchtower nicht): `update.sh` holt die aktuelle Compose-Datei (die `.env` bleibt),
+lädt die neuesten Images, startet neu und prüft, ob die App antwortet.
 
 ```sh
-cd /root/docker/lebenssimulator && docker compose pull lebenssimulator && docker compose up -d lebenssimulator
+cd /root/docker/lebenssimulator
+curl -fsSLO https://raw.githubusercontent.com/tomi-w80/Lebenssimulator/main/deploy/update.sh && chmod +x update.sh
+./update.sh
 ```
 
+Bei der Nginx-Proxy-Manager-Variante zusätzlich in die `.env`:
+`COMPOSE_URL=https://raw.githubusercontent.com/tomi-w80/Lebenssimulator/main/deploy/docker-compose.npm.yml`
+
 Bestimmte Version festhalten: In `docker-compose.yml` statt `:latest` den Tag `:sha-<commit>`
-eintragen (Tags stehen unter *Packages* im GitHub-Repository).
+eintragen (Tags stehen unter *Packages* im GitHub-Repository). `update.sh` dann nicht verwenden –
+es ersetzt die Compose-Datei durch die aktuelle Version aus dem Repository.
 
 ## Auf dem Handy
 
