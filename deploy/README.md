@@ -52,15 +52,15 @@ cd /opt/lebenssimulator
 docker compose up -d
 ```
 
-Im vorhandenen Proxy `lebenssimulator.warnecke.cloud` mit HTTPS auf `http://127.0.0.1:8080`
-weiterleiten. (Anderer Port: `APP_PORT=8081` in die `.env`.)
+Im vorhandenen Proxy `lebenssimulator.warnecke.cloud` mit HTTPS auf `http://127.0.0.1:8088`
+weiterleiten. (Anderer Port: z. B. `APP_PORT=8090` in eine `.env` neben der Compose-Datei.)
 HTTPS ist Pflicht – ohne HTTPS lässt sich die App nicht installieren und der Offline-Modus funktioniert nicht.
 
 ### 6. Prüfen
 
 ```sh
 docker compose ps                      # lebenssimulator sollte "healthy" sein
-curl -s http://127.0.0.1:8080/healthz  # ok
+curl -s http://127.0.0.1:8088/healthz  # ok
 docker logs lebenssimulator-watchtower
 ```
 

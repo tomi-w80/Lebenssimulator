@@ -8,7 +8,7 @@ Die App wird als Docker-Image `ghcr.io/tomi-w80/lebenssimulator` gebaut (GitHub 
 
 ```sh
 docker build -t lebenssimulator .
-docker run --rm -p 8080:8080 lebenssimulator
+docker run --rm -p 8088:8088 lebenssimulator
 ```
 
 ## Lokal starten
