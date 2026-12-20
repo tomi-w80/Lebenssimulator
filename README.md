@@ -128,6 +128,14 @@ Standes: **Erbgraf** für den Erben, weitere Söhne als Kind **Junggraf**, ab 18
 unverheiratet **Komtess**, nach der Hochzeit **Gräfin**; darunter Freiherr/Freiin und Edler/Edle.
 Alle Beträge sind Spielwerte, keine exakten historischen Zahlen.
 
+### Version 27.2 – Einkommen im Jahr
+
+Unter **Vermögen → „Einkommen im Jahr“** (und auf der Abenteuer-Karte, sobald eine Herrschaft Geld bringt) rechnet
+das Spiel das Bruttoeinkommen Schritt für Schritt zusammen: **Beruf** + **Herrschaft** (Zivilliste 4 %, Kammergut
+25 % der Grafschaftseinnahmen bzw. Güter und Lehen – geschätzt, weil Ernten schwanken) = **dein
+Jahresbruttoeinkommen**; dazu das **Einkommen von Ehepartner/in** = **Jahres-Gesamtbruttoeinkommen des
+Haushalts**, auch als Monatsdurchschnitt. Der Finanzbericht zeigt beide Summen ebenfalls. Gilt in beiden Modi.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

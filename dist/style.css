@@ -6624,3 +6624,20 @@ body {
 .intro29-dots i.on {
   background: var(--green);
 }
+
+/* Version 27.2 – Einkommensübersicht */
+.inc27 td:last-child,
+.inc27 th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.inc27 .inc27-sum td {
+  border-top: 2px solid var(--line, rgba(127, 127, 127, 0.35));
+}
+.inc27 .inc27-total td {
+  color: var(--green, #2f9e74);
+  font-size: 1.05em;
+}
+.inc27-line {
+  margin: 10px 0 6px;
+}
