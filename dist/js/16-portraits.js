@@ -42,7 +42,15 @@ function paintPortraitV11(a, age, rank = null, crownStyle = 0) {
     old = age >= 65,
     mature = age >= 42,
     skin = a.skin,
-    hair = old ? shadeV11(a.hair, 0.48) : a.hair,
+    // Ab 50 werden die Haare grau, mit 85 fast weiß (Version 27)
+    hair =
+      age >= 85
+        ? shadeV11(a.hair, 0.74)
+        : old
+          ? shadeV11(a.hair, 0.5)
+          : age >= 50
+            ? shadeV11(a.hair, 0.17)
+            : a.hair,
     style = age < 2 ? 'buzz' : a.styles;
   const hDark = shadeV11(hair, -0.47),
     hSoft = shadeV11(hair, 0.24),
@@ -682,6 +690,8 @@ function paintPortraitV11(a, age, rank = null, crownStyle = 0) {
       });
     }
   }
+  // Version 27: Falten und Kleidung nach Epoche (js/48-optik.js)
+  if (typeof portraitExtrasV27 === 'function') portraitExtrasV27(c, a, age, rank);
   return canvas.toDataURL('image/webp', 0.86);
 }
 function crownFallbackV14(raw, age, rank) {
@@ -717,7 +727,13 @@ portrait = function (raw, age = 18, royalRank = null) {
                     : 85,
     crownStyle =
       rank != null && typeof s !== 'undefined' && s?.royal && raw === s.appearance ? s.royal.crown19 || 0 : 0,
-    key = JSON.stringify([a, stage, rank, crownStyle]);
+    key = JSON.stringify([
+      a,
+      stage,
+      rank,
+      crownStyle,
+      typeof portraitKeyV27 === 'function' ? portraitKeyV27() : '',
+    ]);
   let url = portraitCacheV11.get(key);
   if (!url) {
     try {

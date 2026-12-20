@@ -92,6 +92,15 @@ wird zum Verbündeten, Hilfe nach einem Unglück wird nicht vergessen. Der Rival
 Hofintrige gegen die Zufriedenheit im Land); treue oder kluge Freunde warnen dich. Man kann Beweise sammeln, den
 Rivalen bloßstellen oder sich mit ihm versöhnen. Alle Figuren sind erfunden. Der Normalmodus bleibt unverändert.
 
+**Etappe 3 – Optik (beide Modi):** Porträts altern sichtbar: graue Haare ab 50, Krähenfüße, Tränensäcke und
+Stirnfalten, im hohen Alter Altersflecken. In historischen Leben tragen alle Figuren Kleidung ihrer Zeit –
+Gugel und Schleier im Mittelalter, Halskrause in der Renaissance, Jabot und Spitze im Barock, Vatermörder und
+Halsbinde im Biedermeier, Stehkragen in der Kaiserzeit, Anzug und Bluse bis 1960 – Kaiser und Könige zusätzlich
+Hermelin. Die Kleidung ist eine vereinfachte, spielerische Darstellung. Neu ist der **Lebensrückblick** (Knopf neben
+der Lebenschronik und nach dem Tod): Eckdaten, Vermögenskurve und eine Zeitleiste der Wendepunkte nach
+Lebensphasen. Im **Stammbaum** haben die Vorfahren jetzt ein Bild in der Mode ihrer Lebensmitte, Lebensdaten,
+Epoche und Titel (bis zu zwölf Generationen). Ältere Spielstände zeigen für frühere Vorfahren weiter die Schriftrolle.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
