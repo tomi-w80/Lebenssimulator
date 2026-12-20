@@ -1,5 +1,62 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#172b2c"><meta name="application-name" content="Lebensmanager"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Lebensmanager – Dein Leben</title><link rel="stylesheet" href="style.css?v=19"></head>
-<body><div id="app"></div><div id="dialogs"></div><div id="toast" role="status"></div><script src="data.js"></script><script src="engine.js?v=20"></script><script src="game.js?v=14"></script><script src="enhancements.js?v=14"></script><script src="experience.js?v=19"></script><script src="lifeplus.js?v=14"></script><script src="relationships.js?v=11"></script><script src="university.js?v=11"></script><script src="profiles.js?v=14"></script><script src="collections.js"></script><script src="appearance-studio.js?v=14"></script><script src="install.js?v=23"></script><script src="business.js?v=11"></script><script src="dynasty.js?v=11"></script><script src="expansion.js?v=11"></script><script src="portrait-v11.js?v=19"></script><script src="events-v11.js"></script><script src="economy-v11.js"></script><script src="polish.js?v=22"></script><script src="simple-v12.js?v=20"></script><script src="royal-v12.js?v=14"></script><script src="jobs-v12.js?v=12"></script><script src="royal-v14.js?v=14"></script><script src="imperial-v16.js?v=19"></script><script src="imperial-notice-v17.js?v=17"></script><script src="succession-v18.js?v=18"></script><script src="world-v19.js?v=19"></script><script src="family-v20.js?v=20"></script><script src="royal-union-v21.js?v=21"></script><script src="royal-succession-v22.js?v=22"></script><script>render();</script></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#172b2c" />
+    <meta name="application-name" content="Lebensmanager" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <title>Lebensmanager – Dein Leben</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="dialogs"></div>
+    <div id="toast" role="status"></div>
+
+    <!--
+      Die Reihenfolge ist wichtig: Spätere Dateien erweitern Funktionen früherer Dateien.
+      Aufbau und Regeln: ARCHITEKTUR.md. Neue Dateien auch in sw.js (APP_FILES) eintragen.
+    -->
+    <!-- Grundspiel -->
+    <script src="js/01-grunddaten.js"></script>
+    <script src="js/02-simulation.js"></script>
+    <script src="js/03-oberflaeche.js"></script>
+    <!-- Lebensbereiche -->
+    <script src="js/04-schule-und-alltag.js"></script>
+    <script src="js/05-design-und-freizeit.js"></script>
+    <script src="js/06-beruf-und-zeitplan.js"></script>
+    <script src="js/07-beziehungen.js"></script>
+    <script src="js/08-studium.js"></script>
+    <script src="js/09-finanzen-und-kontakte.js"></script>
+    <script src="js/10-besitz-und-haustiere.js"></script>
+    <script src="js/11-aussehen.js"></script>
+    <script src="js/12-installation.js"></script>
+    <script src="js/13-unternehmen.js"></script>
+    <script src="js/14-erbe-und-gemeinschaftskonto.js"></script>
+    <script src="js/15-boerse-gesundheit-reisen.js"></script>
+    <script src="js/16-portraits.js"></script>
+    <script src="js/17-ereignisse.js"></script>
+    <script src="js/18-wirtschaft.js"></script>
+    <!-- Oberfläche: stabile Bildschirmbereiche, Einstellungen, vereinfachte Navigation -->
+    <script src="js/19-bildschirm-und-einstellungen.js"></script>
+    <script src="js/20-navigation.js"></script>
+    <!-- Königshaus, Kaiserreich und Dynastien -->
+    <script src="js/21-koenigshaus.js"></script>
+    <script src="js/22-berufskatalog.js"></script>
+    <script src="js/23-koenigshaus-bildung-und-hof.js"></script>
+    <script src="js/24-kaiserreich-und-wahlen.js"></script>
+    <script src="js/25-kaiserreich-regierungsende.js"></script>
+    <script src="js/26-thronfolge.js"></script>
+    <script src="js/27-welt-und-diplomatie.js"></script>
+    <script src="js/28-familien-und-dynastien.js"></script>
+    <script src="js/29-koenigliche-ehen.js"></script>
+    <script src="js/30-kronenuebergabe.js"></script>
+    <script>
+      render();
+    </script>
+  </body>
 </html>

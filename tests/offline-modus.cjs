@@ -97,7 +97,17 @@ const request = async (url, opts) => {
   const index = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
   const referenced = [...index.matchAll(/(?:src|href)="([^"?#:]+)(?:\?[^"]*)?"/g)].map((m) => m[1]);
   for (const f of referenced) assert(swSrc.includes("'" + f + "'"), 'sw.js APP_FILES fehlt: ' + f);
-  for (const f of fs.readdirSync(dir).filter((f) => f !== 'sw.js'))
+  const distFiles = fs
+    .readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) =>
+      path
+        .relative(dir, path.join(e.parentPath ?? e.path, e.name))
+        .split(path.sep)
+        .join('/'),
+    )
+    .filter((f) => f !== 'sw.js');
+  for (const f of distFiles)
     assert(swSrc.includes("'" + f + "'"), 'Datei in dist/ nicht im Offline-Vorrat: ' + f);
 
   // 2) Installation füllt den Cache, Aktivierung räumt alte Lebensmanager-Caches auf, fremde bleiben.
@@ -108,29 +118,29 @@ const request = async (url, opts) => {
   const names = await caches.keys();
   assert(!names.includes('lebensmanager-alt') && names.includes('fremd'));
   const own = names.find((n) => n.startsWith('lebensmanager-'));
-  assert.equal(stores.get(own).size, fs.readdirSync(dir).length - 1);
+  assert.equal(stores.get(own).size, distFiles.length);
 
   // 3) Online: frisch vom Netz, Kopie wird aktualisiert (auch mit ?v=-Parameter).
   online = 'v2';
-  assert.equal((await request('/engine.js?v=20')).body, 'v2:engine.js');
+  assert.equal((await request('/js/02-simulation.js?v=20')).body, 'v2:js/02-simulation.js');
   await new Promise((r) => setTimeout(r, 0));
 
   // 4) Offline: Spieldateien, Startseite und Navigation kommen aus dem Cache.
   online = false;
-  assert.equal((await request('/engine.js?v=99')).body, 'v2:engine.js');
+  assert.equal((await request('/js/02-simulation.js?v=99')).body, 'v2:js/02-simulation.js');
   assert.equal((await request('/style.css?v=19')).body, 'v1:style.css');
   assert.equal((await request('/', { mode: 'navigate' })).body, 'v1:index.html');
   assert.equal((await request('/?start=1', { mode: 'navigate' })).body, 'v1:index.html');
 
   // 5) Fremde Seiten, POST und Fehlerantworten werden nicht angefasst bzw. nicht gespeichert.
   assert.equal(await request('/konto/anmelden'), null);
-  assert.equal(await request('/engine.js', { method: 'POST' }), null);
+  assert.equal(await request('/js/02-simulation.js', { method: 'POST' }), null);
   online = true;
-  const before = stores.get(own).get(ORIGIN + '/game.js').body;
+  const before = stores.get(own).get(ORIGIN + '/js/03-oberflaeche.js').body;
   const notFoundCache = [...stores.get(own).keys()].length;
   await request('/fehlt.js'); // nicht in APP_FILES -> nicht abgefangen
   assert.equal([...stores.get(own).keys()].length, notFoundCache);
-  assert.equal(stores.get(own).get(ORIGIN + '/game.js').body, before);
+  assert.equal(stores.get(own).get(ORIGIN + '/js/03-oberflaeche.js').body, before);
 
   console.log(
     'PASS: Offline-Service-Worker – Vorrat vollständig, alte Caches entfernt, online frisch, offline aus dem Cache, fremde Seiten unberührt.',

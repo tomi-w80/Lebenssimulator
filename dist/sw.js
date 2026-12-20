@@ -8,10 +8,10 @@
  *   niemals andere Seiten oder Antworten (z. B. Anmeldungen) unter derselben Domain.
  *
  * Neue Dateien in dist/ müssen in APP_FILES eingetragen werden
- * (tests/offline-sw.cjs prüft das gegen index.html).
+ * (tests/offline-modus.cjs prüft das gegen index.html).
  */
 const CACHE_PREFIX = 'lebensmanager-';
-const CACHE = CACHE_PREFIX + 'offline-v1';
+const CACHE = CACHE_PREFIX + 'offline-v2';
 
 const APP_FILES = [
   './',
@@ -21,36 +21,36 @@ const APP_FILES = [
   'icon-192.png',
   'icon-512.png',
   'icon-maskable.png',
-  'data.js',
-  'engine.js',
-  'game.js',
-  'enhancements.js',
-  'experience.js',
-  'lifeplus.js',
-  'relationships.js',
-  'university.js',
-  'profiles.js',
-  'collections.js',
-  'appearance-studio.js',
-  'install.js',
-  'business.js',
-  'dynasty.js',
-  'expansion.js',
-  'portrait-v11.js',
-  'events-v11.js',
-  'economy-v11.js',
-  'polish.js',
-  'simple-v12.js',
-  'royal-v12.js',
-  'jobs-v12.js',
-  'royal-v14.js',
-  'imperial-v16.js',
-  'imperial-notice-v17.js',
-  'succession-v18.js',
-  'world-v19.js',
-  'family-v20.js',
-  'royal-union-v21.js',
-  'royal-succession-v22.js',
+  'js/01-grunddaten.js',
+  'js/02-simulation.js',
+  'js/03-oberflaeche.js',
+  'js/04-schule-und-alltag.js',
+  'js/05-design-und-freizeit.js',
+  'js/06-beruf-und-zeitplan.js',
+  'js/07-beziehungen.js',
+  'js/08-studium.js',
+  'js/09-finanzen-und-kontakte.js',
+  'js/10-besitz-und-haustiere.js',
+  'js/11-aussehen.js',
+  'js/12-installation.js',
+  'js/13-unternehmen.js',
+  'js/14-erbe-und-gemeinschaftskonto.js',
+  'js/15-boerse-gesundheit-reisen.js',
+  'js/16-portraits.js',
+  'js/17-ereignisse.js',
+  'js/18-wirtschaft.js',
+  'js/19-bildschirm-und-einstellungen.js',
+  'js/20-navigation.js',
+  'js/21-koenigshaus.js',
+  'js/22-berufskatalog.js',
+  'js/23-koenigshaus-bildung-und-hof.js',
+  'js/24-kaiserreich-und-wahlen.js',
+  'js/25-kaiserreich-regierungsende.js',
+  'js/26-thronfolge.js',
+  'js/27-welt-und-diplomatie.js',
+  'js/28-familien-und-dynastien.js',
+  'js/29-koenigliche-ehen.js',
+  'js/30-kronenuebergabe.js',
 ];
 
 const appUrl = (file) => new URL(file, self.location).href;

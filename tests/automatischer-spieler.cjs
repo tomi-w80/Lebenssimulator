@@ -1,8 +1,8 @@
 // Automatischer Spieler: klickt sich mit festem Zufallsstartwert durch die echte Oberfläche.
 //
-//   node tests/autoplay.cjs                    # Rauchtest: viele Leben, keine Absturzfehler
-//   node tests/autoplay.cjs --trace a.txt      # Protokoll schreiben (Verhaltensvergleich vor/nach Umbauten)
-//   node tests/autoplay.cjs --steps 20000 --seeds 1,2,3 --dist pfad/zu/dist
+//   node tests/automatischer-spieler.cjs                    # Rauchtest: viele Leben, keine Absturzfehler
+//   node tests/automatischer-spieler.cjs --trace a.txt      # Protokoll schreiben (Verhaltensvergleich vor/nach Umbauten)
+//   node tests/automatischer-spieler.cjs --steps 20000 --seeds 1,2,3 --dist pfad/zu/dist
 //
 // Jeder Schritt protokolliert die Aktion, einen eventuellen Fehler und eine Prüfsumme über
 // Spielstand und angezeigtes HTML. Zwei Protokolle sind genau dann gleich, wenn sich das Spiel

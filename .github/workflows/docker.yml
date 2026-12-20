@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
       - name: Spieltests
-        run: for t in tests/*.cjs; do echo "▶ $t"; node "$t"; done
+        run: for t in tests/*.cjs; do echo "▶ $t"; node "$t" || exit 1; done
 
   image:
     needs: test
