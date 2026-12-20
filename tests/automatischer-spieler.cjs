@@ -238,10 +238,17 @@ function play(seed) {
   };
 
   const COUNTRIES = run('Object.keys(COUNTRIES)');
+  // Gründungsjahr je Land (Epochen-Modus); ohne Epochen-Daten gilt jedes Land immer.
+  const FOUNDED = run(
+    'typeof ERA_COUNTRIES==="undefined"?{}:Object.fromEntries(Object.entries(ERA_COUNTRIES).map(([k,v])=>[k,v.founded]))',
+  );
   const startLife = () => {
+    const startYear = rng() < 0.6 ? [1500, 1700, 1800, 1900, 1950, 2000][Math.floor(rng() * 6)] : undefined;
+    const countries = COUNTRIES.filter((k) => !startYear || (FOUNDED[k] || 0) <= startYear);
     const cfg = {
       name: 'Testperson ' + Math.floor(rng() * 1000),
-      country: COUNTRIES[Math.floor(rng() * COUNTRIES.length)],
+      startYear,
+      country: countries[Math.floor(rng() * countries.length)],
       gender: ['m', 'w', 'd'][Math.floor(rng() * 3)],
       age: [0, 0, 6, 18, 30][Math.floor(rng() * 5)],
       cash: [0, 5000, 1e6][Math.floor(rng() * 3)],

@@ -1,7 +1,12 @@
-# Lebenssimulator – Version 24
+# Lebenssimulator – Version 25
 
 Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als Progressive Web App (PWA) auf Android.
 Nach dem ersten Aufruf läuft das Spiel auch ohne Internetverbindung.
+
+**Neu in Version 25 – „Eine lebendige Welt“, Etappe 1:** Historischer Modus. Ein Leben kann 1500, 1700, 1800,
+1900, 1950, 2000 oder in der Gegenwart beginnen. Währungen, Preise, Berufe, Schulen, Fahrzeuge, Adelstitel,
+Staatsformen und Wahlrecht richten sich nach dem Kalenderjahr und entwickeln sich Jahr für Jahr weiter;
+Erfindungen schalten neue Möglichkeiten frei. Spielstände aus früheren Versionen bleiben unverändert in der Gegenwart.
 
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)

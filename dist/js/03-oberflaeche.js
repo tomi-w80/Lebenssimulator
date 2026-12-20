@@ -1174,7 +1174,7 @@ function moneyView() {
       expense = -last.filter((x) => x.value < 0).reduce((a, b) => a + b.value, 0);
     body =
       '<div class="card"><div class="section-title"><h2>Vermögen</h2><span class="pill green">' +
-      ctry(s).currency +
+      currencyLabel(s) +
       '</span></div><div class="metric-grid">' +
       metric('Girokonto', fmt(s.cash)) +
       metric('Nettovermögen', fmt(netWorth(s))) +
@@ -1529,7 +1529,7 @@ function bankModal(k) {
     '<p>Verfügbarer Betrag: ' +
       fmt(max) +
       '</p><form id="bankform"><div class="field"><label>Betrag (' +
-      ctry(s).currency +
+      currencyLabel(s) +
       ')</label><input id="bankamount" type="number" min="1" max="' +
       Math.floor(max) +
       '" value="' +

@@ -10,14 +10,46 @@ const makeName = (c, g, last) => {
   const n = nameSet(c);
   return pick(n[g === 'w' ? 0 : 1]) + ' ' + (last || pick(n[2]));
 };
-const price = (s, v) => Math.round(v * ctry(s).cost * (s.economy?.index || 1));
-const salary = (s, v) => Math.round(v * ctry(s).factor);
-const money = (s, v) =>
-  new Intl.NumberFormat('de-DE', {
+// Epochen-Hooks: js/36-epochen.js ersetzt eraRate/eraCurrency für historische Jahre. Ohne Epoche
+// (Kurs 1, keine Währung) verhalten sich price, salary und money genau wie zuvor.
+function eraRate(s) {
+  return 1;
+}
+function eraCurrency(s) {
+  return null;
+}
+// In historischen Währungen sind Beträge oft klein – dort auf Hundertstel statt auf Ganze runden.
+const eraRound = (r, x) => (r === 1 ? Math.round(x) : Math.round(x * 100) / 100);
+const price = (s, v) => {
+  const r = eraRate(s);
+  return eraRound(r, v * ctry(s).cost * (s.economy?.index || 1) * r);
+};
+const salary = (s, v) => {
+  const r = eraRate(s);
+  return eraRound(r, v * ctry(s).factor * r);
+};
+function eraMoney(c, v) {
+  const small = Math.abs(v) < 100 && Math.round(v) !== v;
+  return (
+    new Intl.NumberFormat('de-DE', {
+      minimumFractionDigits: small ? 2 : 0,
+      maximumFractionDigits: small ? 2 : 0,
+    }).format(small ? v : Math.round(v)) +
+    '\u00a0' +
+    c.symbol
+  );
+}
+const money = (s, v) => {
+  const c = eraCurrency(s);
+  if (c) return eraMoney(c, v);
+  return new Intl.NumberFormat('de-DE', {
     style: 'currency',
     currency: ctry(s).currency,
     maximumFractionDigits: 0,
   }).format(Math.round(v));
+};
+// Name der Währung für Beschriftungen wie „Betrag (EUR)“.
+const currencyLabel = (s) => eraCurrency(s)?.name || ctry(s).currency;
 const birthYear = (s) => s.baseYear + s.age - s.startAge;
 const relationLabel = {
   mother: 'Mutter',
@@ -64,6 +96,8 @@ function addLog(s, text, type = 'Leben', tone = 'normal') {
   s.log.unshift({ id: id(), age: s.age, text, type, tone });
   if (s.log.length > 1600) s.log.length = 1600;
 }
+// Startjahr aus der Charaktererstellung (js/36-epochen.js); null = Gegenwart.
+let eraStartChoice = null;
 function newLife(cfg) {
   const age = Number(cfg.age) || 0,
     name = cfg.name.trim().slice(0, 55) || 'Alex Schneider',
@@ -77,7 +111,7 @@ function newLife(cfg) {
     city: cfg.city,
     age,
     startAge: age,
-    baseYear: 2026,
+    baseYear: Number(cfg.startYear) || eraStartChoice || 2026,
     alive: true,
     cash: Math.max(0, Math.round(Number(cfg.cash) || 0)),
     bank: 0,
