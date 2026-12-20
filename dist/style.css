@@ -6003,3 +6003,89 @@ body {
 .duties26 li {
   margin: 3px 0;
 }
+
+/* V26 Etappe 3: Hof, Dynastie und Diplomatie */
+.list26 {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 12px;
+}
+.list26 > button {
+  width: 100%;
+  text-align: left;
+}
+.dip26 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+.dip26 .small {
+  font-weight: 400;
+}
+.checks26 {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 12px;
+  display: grid;
+  gap: 4px;
+}
+.checks26 li {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-alt, #f4f6f5);
+  border-left: 4px solid var(--line);
+}
+.checks26 li.ok {
+  border-left-color: #2e8b57;
+}
+.checks26 li.warn {
+  border-left-color: #d39b22;
+}
+.checks26 li.no {
+  border-left-color: #c0392b;
+}
+.court26,
+.castle26 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.court26 > div:first-child,
+.castle26 > b,
+.castle26 > .small {
+  flex: 1 1 100%;
+}
+.court26 > div:first-child {
+  flex: 1 1 60%;
+  display: flex;
+  flex-direction: column;
+}
+.castle26.res > b {
+  color: var(--accent, #147d63);
+}
+.castle26 details {
+  flex: 1 1 100%;
+}
+.court26-hire {
+  display: grid;
+  gap: 6px;
+  padding: 0 0 10px;
+}
+.court26-hire button {
+  text-align: left;
+}
+.lineage26 {
+  margin: 6px 0 12px;
+  padding-left: 18px;
+}
+.lineage26 li {
+  margin: 3px 0;
+}
+.lineage26 li.emp b::before {
+  content: '🦅 ';
+}
