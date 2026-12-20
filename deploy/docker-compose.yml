@@ -28,8 +28,8 @@ services:
       TZ: Europe/Berlin
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      # Zugangsdaten für ghcr.io (privates Repository), angelegt mit `docker login ghcr.io`
-      - ${DOCKER_CONFIG_FILE:-/root/.docker/config.json}:/config.json:ro
+      # Nur falls das Image privat ist: nach `docker login ghcr.io` zusätzlich
+      # - /root/.docker/config.json:/config.json:ro
 
   # Optional: HTTPS-Reverse-Proxy mit automatischem Let's-Encrypt-Zertifikat.
   # Nur verwenden, wenn auf dem Server noch kein Reverse-Proxy (nginx, Traefik, …) auf Port 80/443 läuft.

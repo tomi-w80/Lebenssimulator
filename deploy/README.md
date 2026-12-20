@@ -19,29 +19,26 @@ Beim Domain-Anbieter einen **A-Record** (und ggf. AAAA für IPv6) anlegen:
 ### 2. Docker
 Docker Engine mit Compose-Plugin muss installiert sein (`docker compose version` funktioniert).
 
-### 3. Zugang zum Image (das Repository ist privat)
-Auf GitHub unter *Settings → Developer settings → Personal access tokens → Tokens (classic)*
-einen Token mit **nur** dem Recht `read:packages` erstellen. Dann auf dem Server als root:
+### 3. Dateien auf den Server
+Das Image `ghcr.io/tomi-w80/lebenssimulator` ist öffentlich, eine Anmeldung ist nicht nötig.
+Die Dienste liegen unter `/root/docker/<dienst>`; die Compose-Datei direkt aus dem Repository holen:
 
 ```sh
-docker login ghcr.io -u tomi-w80
+mkdir -p /root/docker/lebenssimulator && cd /root/docker/lebenssimulator
+# Variante A und C:
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/tomi-w80/Lebenssimulator/main/deploy/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/tomi-w80/Lebenssimulator/main/deploy/Caddyfile
+# Variante B (Nginx Proxy Manager):
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/tomi-w80/Lebenssimulator/main/deploy/docker-compose.npm.yml
 ```
 
-Als Passwort den Token eingeben. Die Zugangsdaten landen in `/root/.docker/config.json`,
-die Watchtower zum Herunterladen neuer Versionen benutzt. (Liegt die Datei woanders,
-in einer `.env` neben der Compose-Datei `DOCKER_CONFIG_FILE=/pfad/zur/config.json` setzen.)
-
-### 4. Dateien auf den Server
-`docker-compose.yml` und `Caddyfile` (bzw. `docker-compose.npm.yml` für Nginx Proxy Manager) aus diesem Ordner nach z. B. `/opt/lebenssimulator/` kopieren
-(per `scp` oder `git clone`).
-
-### 5. Starten
+### 4. Starten
 
 **Variante A – auf dem Server läuft noch nichts auf Port 80/443:**
 Caddy übernimmt HTTPS inklusive Let's-Encrypt-Zertifikat automatisch.
 
 ```sh
-cd /opt/lebenssimulator
+cd /root/docker/lebenssimulator
 docker compose --profile https up -d
 ```
 
@@ -54,13 +51,12 @@ Lebenssimulator mit in das Docker-Netzwerk von Nginx Proxy Manager. Netzwerkname
 docker ps --format '{{.Names}}\t{{.Image}}\t{{.Networks}}' | grep -i proxy
 ```
 
-Den Namen aus der letzten Spalte (z. B. `npm_default`) eintragen und starten – mit `docker-compose.npm.yml`
-statt `docker-compose.yml`:
+Den Namen aus der letzten Spalte (z. B. `npm_default`) eintragen und starten:
 
 ```sh
-cd /opt/lebenssimulator
+cd /root/docker/lebenssimulator
 echo "PROXY_NETWORK=npm_default" > .env
-docker compose -f docker-compose.npm.yml up -d
+docker compose up -d
 ```
 
 In Nginx Proxy Manager unter *Hosts → Proxy Hosts → Add Proxy Host*:
@@ -72,7 +68,7 @@ In Nginx Proxy Manager unter *Hosts → Proxy Hosts → Add Proxy Host*:
 **Variante C – anderer Reverse-Proxy direkt auf dem Server (nginx, Caddy, Traefik ohne Docker):**
 
 ```sh
-cd /opt/lebenssimulator
+cd /root/docker/lebenssimulator
 docker compose up -d
 ```
 
@@ -81,7 +77,7 @@ Im Proxy `lebenssimulator.warnecke.cloud` mit HTTPS auf `http://127.0.0.1:8088` 
 
 HTTPS ist Pflicht – ohne HTTPS lässt sich die App nicht installieren und der Offline-Modus funktioniert nicht.
 
-### 6. Prüfen
+### 5. Prüfen
 
 ```sh
 docker ps --filter name=lebenssimulator  # lebenssimulator sollte "healthy" sein
@@ -96,7 +92,7 @@ Nichts zu tun: Sobald eine Änderung auf `main` landet, baut GitHub Actions das 
 Sofort aktualisieren statt warten:
 
 ```sh
-docker pull ghcr.io/tomi-w80/lebenssimulator:latest && docker compose -f <compose-datei> up -d lebenssimulator
+cd /root/docker/lebenssimulator && docker compose pull lebenssimulator && docker compose up -d lebenssimulator
 ```
 
 Bestimmte Version festhalten: In `docker-compose.yml` statt `:latest` den Tag `:sha-<commit>`
