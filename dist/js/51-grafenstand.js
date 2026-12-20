@@ -1,0 +1,87 @@
+/* Version 27.1 – Grafenstand im Abenteuermodus („Vom Bauernsohn zum Reichsgrafen“).
+ *
+ * - Einkünfte: Wer als Reichsgraf eine eigene Grafschaft regiert, bekommt jedes Jahr ein Viertel der
+ *   Grafschaftseinnahmen aus dem Kammergut (Domänen, Forste, Mühlen, Zehnt) ins Privatvermögen – zusätzlich
+ *   zur Zivilliste. Die Steuern bleiben in der Staatskasse. Ein Reichsgraf ohne Grafschaft lebt von Gütern
+ *   und Lehen. Beides sind Spielwerte, keine exakten historischen Zahlen.
+ * - Titel der Kinder: Erbgraf/Erbgräfin für den Erben, sonst Graf/Gräfin; darunter Freiherr/Freiin und
+ *   Edler/Edle – je nach erreichter Stufe der Eltern.
+ * Zustand: l.hist26.kammer27 = true, sobald die Familie im Abenteuer eine Grafschaft erworben hat. Der
+ * Merker bleibt beim Generationswechsel erhalten (hist26 wird an das Kind weitergegeben).
+ */
+const KAMMER_SHARE27 = 0.25; // Anteil der Grafschaftseinnahmen fürs Privatvermögen
+const LEHEN_EUR27 = 120000; // Reichsgraf ohne Grafschaft: Einkünfte aus Gütern und Lehen (heutige Euro)
+
+const grafLine27 = (l) => !!l?.hist26 && (l.adv27?.id === 'bauer' || !!l.hist26.kammer27);
+function myCounty27(l) {
+  if (!grafLine27(l) || !iRule26(l)) return null;
+  const t = myTerr26(l);
+  return t && t.t === 'county' ? t : null;
+}
+// Jährliche Kammergut-Einkünfte in heutigen Euro (vor Schwankungen)
+function kammerEur27(l) {
+  const t = myCounty27(l),
+    st = t && l.hist26.w.t[t.id];
+  return st ? Math.round(terrIncome26(st, t, eraYear(l)) * KAMMER_SHARE27) : 0;
+}
+const lehenEur27 = (l) => (l?.adv27?.id === 'bauer' && advRung27(l) >= 5 && !iRule26(l) ? LEHEN_EUR27 : 0);
+
+function grafYear27(l) {
+  if (!l?.alive || !grafLine27(l)) return;
+  const t = myCounty27(l);
+  if (t) {
+    const amt = advMoney27(l, kammerEur27(l) * (0.85 + Math.random() * 0.3));
+    advGet28(l, amt, 'Kammergut der ' + t.n);
+    addLog(
+      l,
+      '🏰 Einkünfte aus dem Kammergut der ' + t.n + ' (Domänen, Forste, Mühlen, Zehnt): ' + fmt(amt) + '.',
+      'Grafschaft',
+      'good',
+    );
+    return;
+  }
+  const lehen = lehenEur27(l);
+  if (lehen) {
+    const amt = advMoney27(l, lehen * (0.9 + Math.random() * 0.2));
+    advGet28(l, amt, 'Güter und Lehen');
+    addLog(l, '🌾 Einkünfte aus deinen Gütern und Lehen: ' + fmt(amt) + '.', 'Grafschaft', 'good');
+  }
+}
+
+// Erwerb der Grafschaft merkt sich die Familie
+const advBuyCountyGraf27 = advBuyCounty27;
+advBuyCounty27 = function (id) {
+  const r = advBuyCountyGraf27(id);
+  if (s?.hist26 && iRule26(s)) s.hist26.kammer27 = true;
+  return r;
+};
+
+const yearAdvanceGraf27 = yearAdvance;
+yearAdvance = function (l, ...args) {
+  const before = l?.hist26 ? eraYear(l) : 0;
+  const r = yearAdvanceGraf27(l, ...args);
+  if (l?.hist26 && grafLine27(l)) for (let y = before + 1; y <= eraYear(l); y++) grafYear27(l);
+  return r;
+};
+
+// --- Titel der Kinder ---
+function childTitle27(l, p) {
+  if (p.role !== 'child' || !grafLine27(l)) return '';
+  const t = myCounty27(l),
+    w = p.gender === 'w';
+  if (t) {
+    const heir = myHeirs26(l, t)[0];
+    return p.alive && heir?.id === p.id ? heirTitle26(t, p.gender, histYear26(l)) : kidTitle26(t, p.gender);
+  }
+  const r = l.adv27?.id === 'bauer' ? advRung27(l) : 0;
+  if (r >= 5) return w ? 'Gräfin' : 'Graf';
+  if (r >= 4) return w ? 'Freiin' : 'Freiherr';
+  if (r >= 2) return w ? 'Edle' : 'Edler';
+  return '';
+}
+const roleGraf27 = role;
+role = function (p) {
+  const base = roleGraf27(p),
+    t = s ? childTitle27(s, p) : '';
+  return t && !base.includes(t) ? base + ' · ' + t : base;
+};

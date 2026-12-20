@@ -117,6 +117,16 @@ angeschlagener Gesundheit und am Lebensende. Beim ersten Abenteuer führt eine k
 Seiten durch Ziele, Fortschritt, Geschichten und Zeit; danach genügt eine Kurzfassung, und über „❓ Einführung“
 auf der Karte lässt sie sich jederzeit wieder öffnen.
 
+### Version 27.1 – Grafenstand im Abenteuer
+
+Im Szenario „Vom Bauernsohn zum Reichsgrafen“ lohnt sich der Aufstieg jetzt auch finanziell. Wer eine eigene
+Grafschaft regiert, bekommt jedes Jahr **ein Viertel der Grafschaftseinnahmen** aus dem Kammergut (Domänen,
+Forste, Mühlen, Zehnt) ins Privatvermögen – zusätzlich zur Zivilliste und ohne die Staatskasse zu leeren. Das ist
+ein Vielfaches eines Gehalts, arbeiten muss man nicht mehr. Ein Reichsgraf ohne Grafschaft lebt von Gütern und
+Lehen. Die Einkünfte laufen nach dem Ende des Abenteuers und für die Erben weiter. Kinder tragen den Titel ihres
+Standes: **Erbgraf** für den Erben, sonst **Graf/Gräfin von …**; darunter Freiherr/Freiin und Edler/Edle.
+Alle Beträge sind Spielwerte, keine exakten historischen Zahlen.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

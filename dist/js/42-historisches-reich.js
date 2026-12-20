@@ -1518,10 +1518,17 @@ function myRealmModal26() {
         ['Ausgaben/Jahr', money26(exp)],
         ['Privatvermögen', fmt(s.cash)],
         ['Zivilliste/Jahr', money26(Math.round(inc * 0.04))],
+        ...(typeof kammerEur27 === 'function' && kammerEur27(s)
+          ? [['Kammergut/Jahr (privat)', money26(kammerEur27(s))]]
+          : []),
         ['Zufriedenheit', st.sat + ' %'],
         ['Wirtschaftskraft', st.eco + ' %'],
       ]) +
-      '<p class="small">Staatskasse und Privatvermögen sind getrennt: Der Hof erhält jährlich eine feste Zivilliste. Privatgeld kannst du jederzeit der Staatskasse schenken.</p>' +
+      '<p class="small">Staatskasse und Privatvermögen sind getrennt: Der Hof erhält jährlich eine feste Zivilliste. Privatgeld kannst du jederzeit der Staatskasse schenken.' +
+      (typeof kammerEur27 === 'function' && kammerEur27(s)
+        ? ' Dazu gehören dir die Kammergüter – Domänen, Forste, Mühlen und Zehnt: ein Viertel der Einnahmen, getrennt von den Steuern.'
+        : '') +
+      '</p>' +
       '<h3>Steuern</h3><div class="button-row">' +
       ['Niedrig', 'Normal', 'Hoch']
         .map((n, i) =>
