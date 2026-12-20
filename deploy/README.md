@@ -32,7 +32,7 @@ die Watchtower zum Herunterladen neuer Versionen benutzt. (Liegt die Datei woand
 in einer `.env` neben der Compose-Datei `DOCKER_CONFIG_FILE=/pfad/zur/config.json` setzen.)
 
 ### 4. Dateien auf den Server
-`docker-compose.yml` und `Caddyfile` aus diesem Ordner nach z. B. `/opt/lebenssimulator/` kopieren
+`docker-compose.yml` und `Caddyfile` (bzw. `docker-compose.npm.yml` für Nginx Proxy Manager) aus diesem Ordner nach z. B. `/opt/lebenssimulator/` kopieren
 (per `scp` oder `git clone`).
 
 ### 5. Starten
@@ -45,21 +45,46 @@ cd /opt/lebenssimulator
 docker compose --profile https up -d
 ```
 
-**Variante B – es gibt schon einen Reverse-Proxy (nginx, Traefik, Nginx Proxy Manager, …):**
+**Variante B – Nginx Proxy Manager (läuft selbst in Docker):**
+
+Nginx Proxy Manager erreicht `127.0.0.1` des Servers nicht – dort ist er selbst gemeint. Deshalb kommt der
+Lebenssimulator mit in das Docker-Netzwerk von Nginx Proxy Manager. Netzwerknamen herausfinden:
+
+```sh
+docker ps --format '{{.Names}}\t{{.Image}}\t{{.Networks}}' | grep -i proxy
+```
+
+Den Namen aus der letzten Spalte (z. B. `npm_default`) eintragen und starten – mit `docker-compose.npm.yml`
+statt `docker-compose.yml`:
+
+```sh
+cd /opt/lebenssimulator
+echo "PROXY_NETWORK=npm_default" > .env
+docker compose -f docker-compose.npm.yml up -d
+```
+
+In Nginx Proxy Manager unter *Hosts → Proxy Hosts → Add Proxy Host*:
+
+- **Details:** Domain `lebenssimulator.warnecke.cloud`, Scheme `http`, Forward Hostname `lebenssimulator`,
+  Forward Port `8088`, „Block Common Exploits“ an
+- **SSL:** „Request a new SSL Certificate“, „Force SSL“ und „HTTP/2 Support“ an
+
+**Variante C – anderer Reverse-Proxy direkt auf dem Server (nginx, Caddy, Traefik ohne Docker):**
 
 ```sh
 cd /opt/lebenssimulator
 docker compose up -d
 ```
 
-Im vorhandenen Proxy `lebenssimulator.warnecke.cloud` mit HTTPS auf `http://127.0.0.1:8088`
-weiterleiten. (Anderer Port: z. B. `APP_PORT=8090` in eine `.env` neben der Compose-Datei.)
+Im Proxy `lebenssimulator.warnecke.cloud` mit HTTPS auf `http://127.0.0.1:8088` weiterleiten.
+(Anderer Port: z. B. `APP_PORT=8090` in eine `.env` neben der Compose-Datei.)
+
 HTTPS ist Pflicht – ohne HTTPS lässt sich die App nicht installieren und der Offline-Modus funktioniert nicht.
 
 ### 6. Prüfen
 
 ```sh
-docker compose ps                      # lebenssimulator sollte "healthy" sein
+docker ps --filter name=lebenssimulator  # lebenssimulator sollte "healthy" sein
 curl -s http://127.0.0.1:8088/healthz  # ok
 docker logs lebenssimulator-watchtower
 ```
@@ -71,7 +96,7 @@ Nichts zu tun: Sobald eine Änderung auf `main` landet, baut GitHub Actions das 
 Sofort aktualisieren statt warten:
 
 ```sh
-docker compose pull lebenssimulator && docker compose up -d lebenssimulator
+docker pull ghcr.io/tomi-w80/lebenssimulator:latest && docker compose -f <compose-datei> up -d lebenssimulator
 ```
 
 Bestimmte Version festhalten: In `docker-compose.yml` statt `:latest` den Tag `:sha-<commit>`
