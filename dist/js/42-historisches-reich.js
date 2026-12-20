@@ -1518,6 +1518,7 @@ function myRealmModal26() {
         ['Ausgaben/Jahr', money26(exp)],
         ['Privatvermögen', fmt(s.cash)],
         ['Zivilliste/Jahr', money26(Math.round(inc * 0.04))],
+        ...(typeof unitedRows27 === 'function' ? unitedRows27(s) : []),
         ...(typeof kammerEur27 === 'function' && kammerEur27(s)
           ? [['Kammergut/Jahr (privat)', money26(kammerEur27(s))]]
           : []),
