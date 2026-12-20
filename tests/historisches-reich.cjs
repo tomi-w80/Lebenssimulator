@@ -49,7 +49,8 @@ assert.equal(D.run('eraWorld(s).currency'), 'Pfennig');
 D = hist({ birth: 1330, estate: 'ruler', terr: 'bohemia', house: 'Luxemburger' }, { age: 26, gender: 'w' });
 assert.equal(D.run('myTitle26(s)'), 'Königin von Böhmen');
 assert.ok(!D.run('amEmperor26(s)'));
-assert.notEqual(J(D, 's.hist26.w.emp.tid'), 'bohemia');
+assert.notEqual(D.run('s.hist26.w.emp.tid'), 'bohemia');
+assert.ok(D.run('!!s.hist26.w.el'), 'Die Kurfürsten wählen neu – die Königin ist Kurfürstin');
 // In vielen Welten gibt es nie eine regierende Kaiserin
 for (let k = 0; k < 12; k++) {
   const W = hist({

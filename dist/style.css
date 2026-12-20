@@ -5955,3 +5955,51 @@ body {
     font-size: 21px !important;
   }
 }
+/* Version 26 · Etappe 2 – Königswahl, Reichstag, Kaiserhof */
+.steps26 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  counter-reset: step26;
+}
+.steps26 li {
+  counter-increment: step26;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted, #667);
+}
+.steps26 li::before {
+  content: counter(step26) '. ';
+}
+.steps26 li.done {
+  opacity: 0.65;
+}
+.steps26 li.on {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.elector26,
+.bill26 {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.elector26 .button-row,
+.bill26 .button-row {
+  margin-top: 6px;
+}
+.duties26 {
+  padding-left: 18px;
+  margin: 4px 0 12px;
+}
+.duties26 li {
+  margin: 3px 0;
+}

@@ -42,6 +42,16 @@ Thronfolge nach Erbrecht, Regentschaft für Minderjährige und für regierende S
 getrennter Staatskasse. Bevölkerung, Geld und Personen sind Spielwerte; Gebiete, Titel und Häuser folgen der
 Geschichte in vereinfachter Form.
 
+**Etappe 2 – Kaiserwahl und Reichstag:** Stirbt der Kaiser, wählen die Kurfürsten neu – auch der Erbe des
+Kaiserhauses muss gewählt werden. Die Wahl läuft in neun Schritten: Thronvakanz, Nachricht, Kandidatur, Gespräche
+(Gesandtschaft, Zusagen als Wahlkapitulation, Bündnis, Reformprogramm), Bewertung, Abstimmung, Ergebnis mit allen
+Stimmen (Mehrheit, sonst Stichwahl), Titel und Krönung in Aachen bzw. ab 1562 in Frankfurt. Wer verliert, kann bei
+der nächsten Wahl erneut antreten. Als Kaiser: Kaiserhof mit Reichsfinanzen, Einfluss, Ansehen, Unterstützung der
+Stände, Ämtern, Rangerhöhungen, Schlichtung und Gesandtschaften; der Reichstag (Kurfürstenrat, Fürstenrat,
+Städtekollegium) entscheidet über Vorlagen mit Kosten, Vor- und Nachteilen, alles in der Reichschronik. Im
+Kaiserreich 1871–1918 ist die Kaiserwürde an Preußen gebunden; Reichskanzler, Bundesrat und Reichstag mit eigener
+Laufbahn als Abgeordneter (Diäten erst ab 1906) und Staatssekretär.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
