@@ -52,46 +52,53 @@ Folgen für Änderungen:
 
 ## Die Dateien
 
-| Nr. | Datei | Inhalt |
-| --- | --- | --- |
-| 01 | `grunddaten.js` | Länder, Namen, Berufe, Studiengänge, Aussehen – reine Daten |
-| 02 | `simulation.js` | Kern der Simulation: neues Leben, Geld, Jahreswechsel (`yearAdvance`), Ereignisse, Wahlen |
-| 03 | `oberflaeche.js` | Grundoberfläche: Start, Dialoge (`modal`), Knöpfe (`btn`), Seiten für Schule, Beruf, Familie, Geld, Politik |
-| 04 | `schule-und-alltag.js` | Schulfächer, Noten, Klassenkameraden, Vereine; erste `ensureLife`-Migration |
-| 05 | `design-und-freizeit.js` | Hell/Dunkel, Eigenschaften, Freizeit, soziale Medien, Ausflüge, Testament |
-| 06 | `beruf-und-zeitplan.js` | Teilzeit, Nebenjobs, Stress, Wochenplan, Startseite |
-| 07 | `beziehungen.js` | Dating, Verlobung, Hochzeit, Familienplanung, Schwangerschaft |
-| 08 | `studium.js` | Studiengänge mit Semestern, Prüfungen und passenden Berufen |
-| 09 | `finanzen-und-kontakte.js` | Finanzübersicht, Personenprofile und Aktionen mit Kontakten |
-| 10 | `besitz-und-haustiere.js` | Inventar, Einkaufen, Erbstücke, Haustiere |
-| 11 | `aussehen.js` | Charakter-Editor und Porträts |
-| 12 | `installation.js` | App-Installation, Service Worker, Online/Offline-Hinweis |
-| 13 | `unternehmen.js` | Eigene Firma: Produkte, Mitarbeitende, Buchhaltung |
-| 14 | `erbe-und-gemeinschaftskonto.js` | Gemeinsames Konto, Ehevertrag, Erbe, nächste Generation, Investoren |
-| 15 | `boerse-gesundheit-reisen.js` | Börse, Vermietung, Haushaltsbudget, Versicherung, Gesundheit, Reisen |
-| 16 | `portraits.js` | Gemalte Porträts (Canvas) |
-| 17 | `ereignisse.js` | Situationsabhängige Ereignisse mit Folgen |
-| 18 | `wirtschaft.js` | Konjunktur, Zinsen, Steuern |
-| 19 | `bildschirm-und-einstellungen.js` | Stabile Bildschirmbereiche, `render`, Einstellungen, Sicherung, Export/Import, Lebenschronik |
-| 20 | `navigation.js` | Vereinfachte Menüs der Bereiche |
-| 21 | `koenigshaus.js` | Königshaus: Titel, Budget, Pflichten, Thronfolge |
-| 22 | `berufskatalog.js` | Erweiterter Berufskatalog |
-| 23 | `koenigshaus-bildung-und-hof.js` | Privatschule, Hofpersonal, Krönung |
-| 24 | `kaiserreich-und-wahlen.js` | Bund aus 16 Königreichen, Kaiserwahl, Regierung |
-| 25 | `kaiserreich-regierungsende.js` | Ende einer Regentschaft als Ereignis |
-| 26 | `thronfolge.js` | Bestimmung der Thronerben |
-| 27 | `welt-und-diplomatie.js` | Nachrichten, Diplomatie, Parteien, Schlösser, Abdankung |
-| 28 | `familien-und-dynastien.js` | Eigenständige Familien, Hochzeiten der Kinder, Enkel |
-| 29 | `koenigliche-ehen.js` | Königliche Partnerwahl, Gemahlschaft, Personalunion |
-| 30 | `kronenuebergabe.js` | Kronenübergabe bei Hochzeit, Herzogtümer |
-| 31 | `reichstag-und-regierung.js` | Reichstag, Minister, Staatsverträge, Hofzeremonien |
-| 32 | `holding-und-firmen.js` | Mehrere Firmen, Holding, getrennte Buchhaltung, Unternehmensnachfolge, Mietmodelle |
-| 33 | `familie-bildung-und-ereignisse.js` | Berufe, Schulen, Internate, Nachhilfe, Abitur, Stipendien, Familienbetreuung, Presse, Ereignisse |
-| 34 | `erfolge.js` | Erfolge: Katalog, Prüfung nach jedem `render`, Einblendung, Übersicht, geräteweiter Speicher |
+| Nr. | Datei                               | Inhalt                                                                                                              |
+| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 01  | `grunddaten.js`                     | Länder, Namen, Berufe, Studiengänge, Aussehen – reine Daten                                                         |
+| 02  | `simulation.js`                     | Kern der Simulation: neues Leben, Geld, Jahreswechsel (`yearAdvance`), Ereignisse, Wahlen                           |
+| 03  | `oberflaeche.js`                    | Grundoberfläche: Start, Dialoge (`modal`), Knöpfe (`btn`), Seiten für Schule, Beruf, Familie, Geld, Politik         |
+| 04  | `schule-und-alltag.js`              | Schulfächer, Noten, Klassenkameraden, Vereine; erste `ensureLife`-Migration                                         |
+| 05  | `design-und-freizeit.js`            | Hell/Dunkel, Eigenschaften, Freizeit, soziale Medien, Ausflüge, Testament                                           |
+| 06  | `beruf-und-zeitplan.js`             | Teilzeit, Nebenjobs, Stress, Wochenplan, Startseite                                                                 |
+| 07  | `beziehungen.js`                    | Dating, Verlobung, Hochzeit, Familienplanung, Schwangerschaft                                                       |
+| 08  | `studium.js`                        | Studiengänge mit Semestern, Prüfungen und passenden Berufen                                                         |
+| 09  | `finanzen-und-kontakte.js`          | Finanzübersicht, Personenprofile und Aktionen mit Kontakten                                                         |
+| 10  | `besitz-und-haustiere.js`           | Inventar, Einkaufen, Erbstücke, Haustiere                                                                           |
+| 11  | `aussehen.js`                       | Charakter-Editor und Porträts                                                                                       |
+| 12  | `installation.js`                   | App-Installation, Service Worker, Online/Offline-Hinweis                                                            |
+| 13  | `unternehmen.js`                    | Eigene Firma: Produkte, Mitarbeitende, Buchhaltung                                                                  |
+| 14  | `erbe-und-gemeinschaftskonto.js`    | Gemeinsames Konto, Ehevertrag, Erbe, nächste Generation, Investoren                                                 |
+| 15  | `boerse-gesundheit-reisen.js`       | Börse, Vermietung, Haushaltsbudget, Versicherung, Gesundheit, Reisen                                                |
+| 16  | `portraits.js`                      | Gemalte Porträts (Canvas)                                                                                           |
+| 17  | `ereignisse.js`                     | Situationsabhängige Ereignisse mit Folgen                                                                           |
+| 18  | `wirtschaft.js`                     | Konjunktur, Zinsen, Steuern                                                                                         |
+| 19  | `bildschirm-und-einstellungen.js`   | Stabile Bildschirmbereiche, `render`, Einstellungen, Sicherung, Export/Import, Lebenschronik                        |
+| 20  | `navigation.js`                     | Vereinfachte Menüs der Bereiche                                                                                     |
+| 21  | `koenigshaus.js`                    | Königshaus: Titel, Budget, Pflichten, Thronfolge                                                                    |
+| 22  | `berufskatalog.js`                  | Erweiterter Berufskatalog                                                                                           |
+| 23  | `koenigshaus-bildung-und-hof.js`    | Privatschule, Hofpersonal, Krönung                                                                                  |
+| 24  | `kaiserreich-und-wahlen.js`         | Bund aus 16 Königreichen, Kaiserwahl, Regierung                                                                     |
+| 25  | `kaiserreich-regierungsende.js`     | Ende einer Regentschaft als Ereignis                                                                                |
+| 26  | `thronfolge.js`                     | Bestimmung der Thronerben                                                                                           |
+| 27  | `welt-und-diplomatie.js`            | Nachrichten, Diplomatie, Parteien, Schlösser, Abdankung                                                             |
+| 28  | `familien-und-dynastien.js`         | Eigenständige Familien, Hochzeiten der Kinder, Enkel                                                                |
+| 29  | `koenigliche-ehen.js`               | Königliche Partnerwahl, Gemahlschaft, Personalunion                                                                 |
+| 30  | `kronenuebergabe.js`                | Kronenübergabe bei Hochzeit, Herzogtümer                                                                            |
+| 31  | `reichstag-und-regierung.js`        | Reichstag, Minister, Staatsverträge, Hofzeremonien                                                                  |
+| 32  | `holding-und-firmen.js`             | Mehrere Firmen, Holding, getrennte Buchhaltung, Unternehmensnachfolge, Mietmodelle                                  |
+| 33  | `familie-bildung-und-ereignisse.js` | Berufe, Schulen, Internate, Nachhilfe, Abitur, Stipendien, Familienbetreuung, Presse, Ereignisse                    |
+| 34  | `erfolge.js`                        | Erfolge: Katalog, Prüfung nach jedem `render`, Einblendung, Übersicht, geräteweiter Speicher                        |
+| 35  | `epochen-daten.js`                  | Nur Daten: Startjahre, Erfindungen, Staatsnamen, Währungen mit Kaufkraft, Staatsformen, Schulen, historische Berufe |
+| 36  | `epochen.js`                        | Historischer Modus: Kalenderjahr → Kurs, Währung, Kataloge, Wortschatz, Wahlrecht, Zeitleiste, Währungsreformen     |
+
+**Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
+Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
+`price`/`salary` (`js/02`) mit `eraRate`, und `money` zeigt die Epochenwährung. Gefilterte Kataloge (`JOBS`,
+`STUDIES` …) behalten alle Einträge in `all25`, damit Suchen per `find` weiter alles finden.
 
 ## Eine neue Funktion hinzufügen
 
-1. Neue Datei `dist/js/35-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+1. Neue Datei `dist/js/37-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
 2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
 3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
 4. Soll die Funktion Erfolge freischalten, einen Eintrag in `ACHIEVEMENTS` (`js/34-erfolge.js`) ergänzen.

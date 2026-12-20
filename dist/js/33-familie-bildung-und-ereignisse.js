@@ -412,7 +412,7 @@ function childCareerModal23(pid) {
         simpleItem(
           '📚',
           'Ausbildung unterstützen',
-          '1000 ' + ctry(s).currency + ' aus dem eigenen Vermögen',
+          '1000 ' + currencyLabel(s) + ' aus dem eigenen Vermögen',
           'supportChild23(' + JSON.stringify(pid) + ')',
           s.age < 18 || p.age < 6 || p.age > 30 || s.cash < price(s, 1000) || !!s.used['support23' + pid],
         ),

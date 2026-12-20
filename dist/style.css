@@ -5618,3 +5618,90 @@ body {
 :root[data-theme='dark'] .achievement-toast {
   color: #fff;
 }
+
+/* Epochen (js/36-epochen.js) */
+.era-card {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+  border-left: 4px solid var(--gold);
+}
+.era-card h2 {
+  margin: 4px 0 0;
+}
+.era-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.era-head .small {
+  display: block;
+}
+.era-year {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: #a06a12;
+  font-variant-numeric: tabular-nums;
+}
+.era-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.era-facts span {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--soft, #eef3f0);
+  font-size: 13px;
+}
+.era-facts i {
+  font-style: normal;
+  color: var(--sub);
+}
+.era-card > button {
+  justify-self: start;
+}
+.era-note {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: var(--surface-alt, #f8faf9);
+  border: 1px dashed var(--gold);
+  font-size: 14px;
+}
+.era-timeline {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  max-height: 55vh;
+  overflow: auto;
+}
+.era-timeline li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  opacity: 0.6;
+}
+.era-timeline li.done {
+  opacity: 1;
+  background: var(--surface-alt, #f8faf9);
+}
+.era-timeline b {
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme='dark'] .era-year {
+  color: var(--gold);
+}
+@media (max-width: 640px) {
+  .era-year {
+    font-size: 24px;
+  }
+  .era-facts span {
+    font-size: 12px;
+  }
+}

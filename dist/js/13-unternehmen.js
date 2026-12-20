@@ -340,13 +340,15 @@ canParttime = function (l = s) {
 };
 const formatQty = (n) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 }).format(n);
 const unitMoney = (n) =>
-  new Intl.NumberFormat('de-DE', {
-    style: 'currency',
-    currency: ctry(s).currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(n);
-const scaleAmount = (l, n) => n * ctry(l).cost;
+  eraCurrency(s)
+    ? eraMoney(eraCurrency(s), n)
+    : new Intl.NumberFormat('de-DE', {
+        style: 'currency',
+        currency: ctry(s).currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(n);
+const scaleAmount = (l, n) => n * ctry(l).cost * eraRate(l);
 function companyAllowed() {
   return (
     s.age >= 18 &&

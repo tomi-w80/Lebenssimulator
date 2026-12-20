@@ -535,7 +535,7 @@ function contactMoney(pid, ask) {
           ' um einen selbst gewählten Betrag bitten. Eine Zusage hängt von der Beziehung und dem verfügbaren Vermögen ab.'
         : 'Wie viel möchtest du ' + esc(p.name) + ' schenken?') +
       '</p><div class="field"><label>Betrag (' +
-      ctry(s).currency +
+      currencyLabel(s) +
       ')</label><input id="contactAmount" type="number" min="1" max="' +
       max +
       '" step="1" value="' +
