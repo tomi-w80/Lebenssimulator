@@ -155,6 +155,15 @@ Heiratsbündnis der Kinder. Der **Landadel** (Ritter/Freiherr ohne Land) lebt ab
 seine Kinder heißen Freiherr/Freiin, vor 1450 Junker/Edelfräulein. Könige und Kaiser, Erben vor dem Regierungsantritt,
 Bürger und Bauern bleiben unverändert, ebenso die Abenteuer „Fürstentum“ und „Hanse“.
 
+### Version 27.5 – Große Hinweise auf dem Startbildschirm
+
+Steht eine **Abstimmung** aus – Königswahl als Kurfürst oder Kandidat, Reichstag, Reichstagsgesetz ab 1871 oder die
+Kaiserwahl der 16 Königreiche –, erscheint oben auf dem Startbildschirm eine große Karte „🗳️ Jetzt abstimmen“ mit
+Knopf. Stirbt jemand aus der **Familie**, zeigt die Karte „📰 Neuigkeiten aus dem Jahr …“, wer woran gestorben ist
+(Todesursachen passend zur Epoche) und wer wie viel geerbt hat – etwa „Dein Opa ist gestorben … Er hat deiner Mutter
+170 fl hinterlassen“ oder „Deine Mutter … Sie hat dir 9 fl hinterlassen“. Mit „Gelesen ✓“ verschwindet die Karte;
+im nächsten Jahr beginnt eine neue. Gilt in beiden Modi.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
