@@ -144,8 +144,16 @@ oder durch ein **Heiratsbündnis eines eigenen Kindes** (Reich → Diplomatie). 
 erblich, **gleich groß oder größer** (Grafschaft bis Erzherzogtum) und kein Kurfürstentum, Königreich oder geistliches
 Land. Danach trägt man den Titel des größten Landes mit allen Namen („Herzog von Lothringen und Henneberg“), die
 **Staatskassen und Schulden werden zusammengelegt**, Zivilliste und Kammergut kommen aus allen Ländern, und die Kinder
-erben alles gemeinsam. Beziehungen unter −25 verhindern die Heirat. Im Normalmodus bleiben Ehen ohne Landvereinigung
-(Personalunion wie bisher). Die Vereinigung ist ein **fiktiver Spielverlauf** und wird so in der Chronik vermerkt.
+erben alles gemeinsam. Beziehungen unter −25 verhindern die Heirat. Ab 27.4 gilt das auch im Normalmodus (siehe unten). Die Vereinigung ist ein **fiktiver Spielverlauf** und wird so in der Chronik vermerkt.
+
+### Version 27.4 – Grafen-System auch im Normalmodus
+
+Wer im historischen **Normalmodus** als Graf, Fürst, Markgraf, Landgraf, Herzog oder Erzherzog regiert, bekommt
+dasselbe wie der Aufsteiger im Abenteuer: **Kammergut** (ein Viertel der Landeseinnahmen privat), **Titel der Kinder**
+(Erbgraf/Junggraf/Komtess, Erbprinz/Prinz/Prinzessin …) und **Länder vereinen durch Heirat** – auch per
+Heiratsbündnis der Kinder. Der **Landadel** (Ritter/Freiherr ohne Land) lebt ab 18 von den Einkünften seines Guts;
+seine Kinder heißen Freiherr/Freiin, vor 1450 Junker/Edelfräulein. Könige und Kaiser, Erben vor dem Regierungsantritt,
+Bürger und Bauern bleiben unverändert, ebenso die Abenteuer „Fürstentum“ und „Hanse“.
 
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)

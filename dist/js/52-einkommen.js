@@ -43,6 +43,7 @@ function incomeParts27(l) {
       est('🏰', 'Kammergut · ' + kammerName27(l).replace(/^vereinten/, 'vereinte'), price(l, kammerEur27(l)));
   }
   if (typeof lehenEur27 === 'function' && l.hist26) est('🌾', 'Güter und Lehen', price(l, lehenEur27(l)));
+  if (typeof gutEur27 === 'function' && l.hist26) est('🌾', 'Einkünfte aus dem Gut', price(l, gutEur27(l)));
   const ownSum = round2(own.reduce((n, x) => n + x.v, 0));
   const p = l.age >= 18 ? currentPartner(l) : null,
     partner =

@@ -1,4 +1,4 @@
-/* Version 27.3 – Länder durch Heirat vereinen (Abenteuermodus, Familie aus „Vom Bauernsohn zum Reichsgrafen“).
+/* Version 27.3 – Länder durch Heirat vereinen (Abenteuer „Vom Bauernsohn zum Reichsgrafen“ und ab 27.4 Normalmodus).
  *
  * Wer als Graf/Gräfin regiert und eine regierende Person oder ein Kind eines Herrscherhauses heiratet – oder
  * eines seiner Kinder per Heiratsbündnis in ein solches Haus verheiratet –, vereint beide Länder, wenn das andere Land gleich groß oder größer ist (Rang nach RANK26; keine Kurfürstentümer,
@@ -7,19 +7,12 @@
  * - ein gemeinsamer Titel nach dem ranghöchsten Land: „Herzog von Lothringen und Henneberg“;
  * - eine gemeinsame Staatskasse (Kassen und Schulden werden jedes Jahr zusammengeführt);
  * - Kammergut und Zivilliste aus allen vereinten Ländern; Kinder tragen die Titel des ranghöchsten Landes.
- * Das ist ein fiktiver Spielverlauf: Im Normalmodus bleiben Länder nach einer Heirat getrennt.
+ * Das ist ein fiktiver Spielverlauf und wird so in der Chronik vermerkt.
+ * Version 27.4: gilt auch im historischen Normalmodus, wenn man ein Land von der Grafschaft bis zum
+ * Erzherzogtum regiert (Königreiche und geistliche Länder bleiben bei der bisherigen Personalunion).
  * Zustand: l.hist26.united27 = [Territorium-IDs], die durch Heirat vereint wurden.
  */
-const UNION_TYPES27 = [
-  'county',
-  'principality',
-  'margraviate',
-  'landgraviate',
-  'palatinate',
-  'duchy',
-  'grandduchy',
-  'archduchy',
-];
+const UNION_TYPES27 = GRAF_TYPES27;
 
 function unionOk27(l, c) {
   if (!c?.tid || !grafLine27(l) || !iRule26(l) || !/^[rk]:/.test(c.key || '')) return false;
@@ -28,6 +21,8 @@ function unionOk27(l, c) {
     t = terrAt26(c.tid, y);
   if (!t || !UNION_TYPES27.includes(t.t) || !hereditary26(t) || isElector26(c.tid, y)) return false;
   if (c.tid === h.terr || myLands26(l).includes(c.tid)) return false;
+  const own = terrAt26(h.terr, y);
+  if (!own || !UNION_TYPES27.includes(own.t) || !hereditary26(own)) return false;
   return terrRank26(c.tid, y) >= terrRank26(h.terr, y);
 }
 const unitedLands27 = (l) => {
@@ -49,7 +44,7 @@ function unitedTitle27(l, g) {
   return top + ' von ' + unitedNames27(l);
 }
 
-// Heiratsliste: im Abenteuer stehen alle Personen, deren Land sich vereinen ließe, vorne – auch Töchter und
+// Heiratsliste: Wer ein Land regiert, sieht alle Personen, deren Land sich vereinen ließe, vorne – auch Töchter und
 // Söhne bis 8 Jahre älter als man selbst (die normale Liste endet bei 36 Jahren und zeigt nur neun Personen).
 const matchListUnion27 = matchList26;
 matchList26 = function (l) {
@@ -87,8 +82,7 @@ matchCheck26 = function (l, c) {
   m.union27 = true;
   m.checks.push([
     'Vereinigung',
-    t.n +
-      ' wird mit deinem Land vereint: gemeinsamer Titel, gemeinsame Staatskasse (Abenteuer, fiktiver Verlauf)',
+    t.n + ' wird mit deinem Land vereint: gemeinsamer Titel, gemeinsame Staatskasse (fiktiver Spielverlauf)',
     'ok',
   ]);
   return m;
@@ -139,10 +133,15 @@ function uniteLands27(l, tid, p, before) {
         .join(' und ') +
       ' bilden nun ein Land mit gemeinsamer Staatskasse. Du bist jetzt ' +
       unitedTitle27(l, l.gender) +
-      '. (Fiktiver Verlauf im Abenteuer.)',
+      '. (Fiktiver Spielverlauf.)',
     true,
   );
-  addLog(l, '🤝 Eure Länder sind vereint: ' + unitedTitle27(l, l.gender) + '.', 'Abenteuer', 'good');
+  addLog(
+    l,
+    '🤝 Eure Länder sind vereint: ' + unitedTitle27(l, l.gender) + '.',
+    l.adv27 ? 'Abenteuer' : 'Herrschaft',
+    'good',
+  );
 }
 // Gemeinsame Staatskasse: Kassen und Schulden der vereinten Länder fließen in die Hauptkasse
 function mergeTreasury27(l) {
@@ -224,6 +223,6 @@ diploHTML26 = function (tid) {
   if (!html || !s || !unionOk27(s, { key: 'k:' + tid, tid })) return html;
   return html.replace(
     '<div class="list26">',
-    '<p class="era-note">Abenteuer: Ein Heiratsbündnis mit diesem Haus vereint das Land mit deinem (gemeinsamer Titel, gemeinsame Staatskasse).</p><div class="list26">',
+    '<p class="era-note">Ein Heiratsbündnis mit diesem Haus vereint das Land mit deinem (gemeinsamer Titel, gemeinsame Staatskasse).</p><div class="list26">',
   );
 };

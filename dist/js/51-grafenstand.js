@@ -8,15 +8,37 @@
  *   unverheiratet Komtess, verheiratet Gräfin; darunter Freiherr/Freiin und Edler/Edle.
  * Zustand: l.hist26.kammer27 = true, sobald die Familie im Abenteuer eine Grafschaft erworben hat. Der
  * Merker bleibt beim Generationswechsel erhalten (hist26 wird an das Kind weitergegeben).
+ *
+ * Version 27.4 – dasselbe System im Normalmodus: Wer im historischen Normalmodus ein Land von der Grafschaft
+ * bis zum Erzherzogtum regiert, bekommt ebenfalls das Kammergut; Kinder regierender Familien tragen die
+ * passenden Titel (Erbgraf/Junggraf/Komtess, Erbprinz/Prinz/Prinzessin, Kronprinz …); der Landadel lebt von
+ * den Einkünften seines Guts, die Kinder heißen Freiherr/Freiin (vor 1450 Junker/Edelfräulein).
+ * Die anderen Abenteuer („Fürstentum“, „Hanse“) bleiben unverändert.
  */
 const KAMMER_SHARE27 = 0.25; // Anteil der Grafschaftseinnahmen fürs Privatvermögen
 const LEHEN_EUR27 = 120000; // Reichsgraf ohne Grafschaft: Einkünfte aus Gütern und Lehen (heutige Euro)
+const GUT_EUR27 = 50000; // Landadel im Normalmodus: Einkünfte aus dem eigenen Gut (heutige Euro)
+// Länder mit Kammergut: weltliche Herrschaften von der Grafschaft bis zum Erzherzogtum
+const GRAF_TYPES27 = [
+  'county',
+  'principality',
+  'margraviate',
+  'landgraviate',
+  'palatinate',
+  'duchy',
+  'grandduchy',
+  'archduchy',
+];
 
-const grafLine27 = (l) => !!l?.hist26 && (l.adv27?.id === 'bauer' || !!l.hist26.kammer27);
+// Abenteuer „Bauernsohn“ (und dessen Nachfahren) sowie der ganze historische Normalmodus
+const grafLine27 = (l) => !!l?.hist26 && (l.adv27?.id === 'bauer' || !!l.hist26.kammer27 || !l.adv27);
+// Das eigene Hauptland, wenn es Kammergut abwirft (im Abenteuer nur die erworbene Grafschaft)
 function myCounty27(l) {
   if (!grafLine27(l) || !iRule26(l)) return null;
   const t = myTerr26(l);
-  return t && t.t === 'county' ? t : null;
+  if (!t) return null;
+  if (l.adv27) return t.t === 'county' ? t : null;
+  return GRAF_TYPES27.includes(t.t) && hereditary26(t) ? t : null;
 }
 // Länder mit Kammergut: die eigene Grafschaft und (ab 27.3) durch Heirat vereinte Länder
 function kammerLands27(l) {
@@ -44,6 +66,9 @@ function kammerEur27(l) {
   }, 0);
 }
 const lehenEur27 = (l) => (l?.adv27?.id === 'bauer' && advRung27(l) >= 5 && !iRule26(l) ? LEHEN_EUR27 : 0);
+// Landadel im Normalmodus (Ritter/Freiherr ohne eigenes Land): Einkünfte aus dem Gut ab 18
+const gutEur27 = (l) =>
+  l?.hist26 && !l.adv27 && l.hist26.estate === 'gentry' && !myTerr26(l) && l.age >= 18 ? GUT_EUR27 : 0;
 
 function grafYear27(l) {
   if (!l?.alive || !grafLine27(l)) return;
@@ -64,6 +89,13 @@ function grafYear27(l) {
     const amt = advMoney27(l, lehen * (0.9 + Math.random() * 0.2));
     advGet28(l, amt, 'Güter und Lehen');
     addLog(l, '🌾 Einkünfte aus deinen Gütern und Lehen: ' + fmt(amt) + '.', 'Grafschaft', 'good');
+    return;
+  }
+  const gut = gutEur27(l);
+  if (gut) {
+    const amt = advMoney27(l, gut * (0.85 + Math.random() * 0.3));
+    advGet28(l, amt, 'Einkünfte aus dem Gut');
+    addLog(l, '🌾 Einkünfte aus deinem Gut (Pacht, Felder, Wald): ' + fmt(amt) + '.', 'Gut', 'good');
   }
 }
 
@@ -92,13 +124,19 @@ function countKid27(p, by) {
 }
 function childTitle27(l, p) {
   if (p.role !== 'child' || !grafLine27(l)) return '';
-  const t = myCounty27(l),
-    w = p.gender === 'w';
+  const w = p.gender === 'w',
+    t = myCounty27(l) || (!l.adv27 && iRule26(l) ? myTerr26(l) : null);
   if (t) {
-    const heir = myHeirs26(l, t)[0];
-    return p.alive && heir?.id === p.id
-      ? heirTitle26(t, p.gender, histYear26(l))
-      : countKid27(p, ' von ' + shortName26(t.n));
+    const heir = hereditary26(t) ? myHeirs26(l, t)[0] : null,
+      by = ' von ' + shortName26(t.n);
+    if (p.alive && heir?.id === p.id) return heirTitle26(t, p.gender, histYear26(l));
+    if (t.t === 'county') return countKid27(p, by);
+    const kt = kidTitle26(t, p.gender);
+    return kt || '';
+  }
+  if (!l.adv27 && l.hist26.estate === 'gentry' && !myTerr26(l)) {
+    if (histYear26(l) < 1450) return w ? 'Edelfräulein' : 'Junker';
+    return w ? (p.married26 || p.spouse ? 'Freifrau' : 'Freiin') : 'Freiherr';
   }
   const r = l.adv27?.id === 'bauer' ? advRung27(l) : 0;
   if (r >= 5) return countKid27(p, '');

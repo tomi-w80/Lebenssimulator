@@ -1,4 +1,4 @@
-// Version 27.3: Länder durch Heirat vereinen (js/53-landesvereinigung.js) – nur im Abenteuer; gemeinsamer Titel
+// Version 27.3/27.4: Länder durch Heirat vereinen (js/53-landesvereinigung.js) – Abenteuer und Normalmodus; gemeinsamer Titel
 // nach dem ranghöchsten Land, gemeinsame Staatskasse, Kammergut aus allen Ländern, Titel der Kinder.
 const assert = require('assert');
 const { device } = require('./hilfen/geraet.cjs');
@@ -161,7 +161,7 @@ assert.ok(D.run(`s.hist26.w.t['${target}'].r.me`), 'Land gehört jetzt der Famil
 assert.ok(J(D, 's.hist26.united27').includes(target));
 assert.match(D.run('myTitle26(s)'), new RegExp(' von ' + tShort + ' und '));
 assert.ok(D.run(`s.hist26.chron.some(e=>/Max .* überlässt/.test(e.t))`), 'Chronik: Übergabe');
-// Normalmodus: Heiratsbündnis vereint nicht
+// Normalmodus (ab 27.4): Heiratsbündnis vereint ebenfalls
 D = count();
 const t2 = find(D, "t.t==='duchy'");
 D.run(
@@ -169,19 +169,24 @@ D.run(
 );
 D.run("s.family.push(person(s,'child','m',24));delete s.adv27;delete s.hist26.kammer27");
 D.run(`diplomacy26('${t2}','marriage')`);
-assert.ok(!D.run(`s.hist26.w.t['${t2}'].r.me`), 'Normalmodus: Bündnis ohne Vereinigung');
+assert.ok(D.run(`s.hist26.w.t['${t2}'].r.me`), 'Normalmodus: Bündnis vereint die Länder');
+assert.ok(
+  D.run(`s.hist26.chron.some(e=>/Vereinigung durch Heirat.*Fiktiver Spielverlauf/.test(e.t))`),
+  'Chronik: fiktiv',
+);
 
-// --- 5. Normalmodus: Heirat vereint keine Länder ---
+// --- 5. Normalmodus (ab 27.4): Heirat vereint ebenfalls ---
 D = count();
 const nd = find(D, "t.t==='duchy'");
 const nk = bride(D, nd, 29);
 D.run('delete s.adv27;delete s.hist26.kammer27');
 const nc = `({key:'${nk}',tid:'${nd}',n:'Agnes',g:'w',b:eraYear(s)-29,h:'Testhaus',rank:terrRank26('${nd}',histYear26(s))-6})`;
-assert.ok(!D.run(`unionOk27(s,${nc})`), 'Normalmodus: keine Vereinigung');
-assert.ok(!J(D, `matchCheck26(s,${nc})`).union27, 'Normalmodus: kein Hinweis');
+assert.ok(D.run(`unionOk27(s,${nc})`), 'Normalmodus: Vereinigung möglich');
+assert.ok(J(D, `matchCheck26(s,${nc})`).union27, 'Normalmodus: Hinweis');
+assert.ok(!/Abenteuer/.test(J(D, `matchCheck26(s,${nc})`).checks.find(([a]) => a === 'Vereinigung')[1]));
 D.run(`(()=>{const c=${nc};marryMatch26(s,c,matchCheck26(s,c),0)})()`);
 assert.ok(D.run('s.married'), 'Hochzeit fand statt');
-assert.ok(!D.run(`s.hist26.w.t['${nd}'].r.me`), 'Normalmodus: Land bleibt beim bisherigen Herrscher');
-assert.ok(!J(D, 's.hist26.united27||[]').length);
+assert.ok(D.run(`s.hist26.w.t['${nd}'].r.me`), 'Normalmodus: Land gehört jetzt dem Brautpaar');
+assert.ok(J(D, 's.hist26.united27||[]').includes(nd));
 
 console.log('Landesvereinigung: alle Prüfungen bestanden');

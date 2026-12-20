@@ -1,7 +1,8 @@
 // Version 27.1: Grafenstand im Abenteuermodus (js/51-grafenstand.js) – Kammergut-Einkünfte für den regierenden
 // Grafen (ein Viertel der Grafschaftseinnahmen, getrennt von der Staatskasse), Güter und Lehen für den
 // Reichsgrafen ohne Grafschaft, Titel der Kinder nach Stand der Eltern
-// (Erbgraf, Junggraf/Graf, Komtess/Gräfin, Freiherr/Freiin, Edler/Edle). Andere Modi bleiben unverändert.
+// (Erbgraf, Junggraf/Graf, Komtess/Gräfin, Freiherr/Freiin, Edler/Edle). Andere Abenteuer bleiben unverändert;
+// ab 27.4 gilt das System auch im Normalmodus (tests/grafenstand-normalmodus.cjs).
 const assert = require('assert');
 const { device } = require('./hilfen/geraet.cjs');
 
@@ -142,15 +143,22 @@ for (const id of ['fuerst', 'hanse']) {
   assert.ok(!/·/.test(D.run(`role(s.family.find(p=>p.id==='${k}'))`)) || id === 'fuerst', id + ' Titel');
 }
 
-// Ein gewöhnlicher Graf im Normalmodus (ohne Abenteuer-Herkunft) bleibt bei der Zivilliste
+// Ab 27.4 gilt das System auch im Normalmodus: ein Graf ohne Abenteuer bekommt ebenfalls das Kammergut
 D = start('bauer');
 climb(D, 5);
 D.run(`s.cash=advMoney27(s,1e7);advBuyCounty27(advCounties27(s)[0].t.id);forceClose()`);
 D.run('delete s.adv27;delete s.hist26.kammer27');
 assert.ok(D.run('iRule26(s)'));
-assert.equal(D.run('kammerEur27(s)'), 0, 'Normalmodus: kein Kammergut');
-assert.ok(!year(D).some((f) => /Kammergut|Lehen/.test(f.label)), 'Normalmodus unverändert');
+assert.ok(D.run('kammerEur27(s)') > 0, 'Normalmodus: Kammergut');
+assert.ok(
+  year(D).some((f) => /Kammergut/.test(f.label)),
+  'Normalmodus: Kammergut im Jahr',
+);
 const nk = kid(D, 'm', 4);
-assert.equal(D.run(`role(s.family.find(p=>p.id==='${nk}'))`), 'Sohn', 'Normalmodus: Rolle unverändert');
+assert.match(
+  D.run(`role(s.family.find(p=>p.id==='${nk}'))`),
+  /Erbgraf|Junggraf/,
+  'Normalmodus: Titel des Kindes',
+);
 
 console.log('Grafenstand: alle Prüfungen bestanden');
