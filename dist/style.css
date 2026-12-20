@@ -6089,3 +6089,225 @@ body {
 .lineage26 li.emp b::before {
   content: '🦅 ';
 }
+
+/* Version 27 – Abenteuermodus */
+.mode27 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.mode27-b {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.mode27-b b {
+  font-size: 16px;
+}
+.mode27-i {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.adv27-h {
+  margin: 18px 0 4px;
+}
+.mode27-b small {
+  color: var(--sub);
+  font-size: 12.5px;
+}
+.mode27-b.on {
+  border-color: var(--green);
+  background: #e5f7ef;
+}
+.setup-form.adv27-on > :not(.mode27):not(.adv27-box) {
+  display: none !important;
+}
+.adv27-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.adv27-pick {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.adv27-pick > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.adv27-pick.on {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #147d6322;
+}
+.adv27-teaser {
+  margin-top: 4px;
+  color: var(--ink) !important;
+}
+.adv27-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--mint);
+  font-size: 24px;
+}
+.adv27-stars {
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.adv27-card {
+  border: 2px solid var(--gold);
+}
+.adv27-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.adv27-head h2 {
+  margin: 2px 0 0;
+  font-size: 19px;
+}
+.adv27-goals {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 5px;
+}
+.adv27-goals li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.adv27-goals li.bonus {
+  color: var(--sub);
+}
+.adv27-goals li.ok {
+  background: #e5f7ef;
+  color: #146448;
+}
+.adv27-goals i {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.adv27-rep {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.adv27-bar {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+.adv27-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.adv27-ladder {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 14px;
+  display: grid;
+  gap: 6px;
+}
+.adv27-ladder li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  opacity: 0.65;
+}
+.adv27-ladder li b {
+  flex: 1 1 100%;
+}
+.adv27-ladder li .small {
+  flex: 1 1 60%;
+}
+.adv27-ladder li.ok {
+  opacity: 1;
+  background: #e5f7ef;
+}
+.adv27-ladder li.cur {
+  opacity: 1;
+  border: 2px solid var(--gold);
+}
+.adv27-venture {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.adv27-venture .button-row {
+  margin: 4px 0 0;
+}
+.adv27-result {
+  text-align: center;
+}
+.adv27-result .adv27-stars {
+  display: block;
+  font-size: 40px;
+  margin: 4px 0 8px;
+}
+.adv27-result .adv27-goals {
+  text-align: left;
+}
+:root[data-theme='dark'] .mode27-b,
+:root[data-theme='dark'] .adv27-pick {
+  background: #263640;
+  border-color: #41555a;
+}
+:root[data-theme='dark'] .mode27-b.on,
+:root[data-theme='dark'] .adv27-pick.on {
+  background: #21493f;
+  border-color: #70c8a9;
+}
+:root[data-theme='dark'] .adv27-icon {
+  background: #21493f;
+}
+:root[data-theme='dark'] .adv27-goals li {
+  background: #263640;
+}
+:root[data-theme='dark'] .adv27-goals li.ok,
+:root[data-theme='dark'] .adv27-ladder li.ok {
+  background: #21493f;
+  color: #a6eccf;
+}
+:root[data-theme='dark'] .adv27-bar {
+  background: #41555a;
+}

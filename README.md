@@ -1,4 +1,4 @@
-# Lebenssimulator – Version 26
+# Lebenssimulator – Version 27
 
 Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als Progressive Web App (PWA) auf Android.
 Nach dem ersten Aufruf läuft das Spiel auch ohne Internetverbindung.
@@ -73,6 +73,16 @@ besteht über 1806 hinaus) und als Kaiser neue Institutionen. Bildung nach Epoch
 Zunftmeistern bis zur Gewerbefreiheit 1869, Universitäten nach Gründungs- und Schließungsjahr, Frauenstudium ab 1900,
 Studiengänge erst ab ihrer Einführung. Herrscher können zugunsten eines volljährigen Kindes abdanken; die Hofchronik
 verzeichnet zusätzlich Firmengründungen.
+
+**Neu in Version 27 – Abenteuermodus, Etappe 1:** Beim Start gibt es zwei Knöpfe. Der **Normalmodus** bleibt wie
+bisher: alles frei wählbar. Der **Abenteuermodus** bietet fertige Szenarien mit Haupt- und Bonuszielen, einem
+Zeitlimit und einer Bewertung mit bis zu drei Sternen; die beste Wertung je Szenario bleibt auf dem Gerät.
+Szenarien: „Vom Bauernsohn zum Reichsgrafen“ (1495, Ständeleiter vom Bürgerrecht bis zur eigenen Grafschaft),
+„Rette das verschuldete Fürstentum“ (1715, Reformen und Schuldentilgung), „Ein Handelshaus der Hanse“ (1440,
+Fahrten, Koggen, Rat und Bürgermeisteramt), „Überlebe den Dreißigjährigen Krieg“ (1618–1648, Vorräte, Flucht,
+Wachen, Verstecke, Seuchen) und „Vom Tellerwäscher zum Millionär“ (Gegenwart). Ansehen, Unternehmungen mit Risiko,
+Betriebskapital und Arztbesuche gehören zu den Abenteuer-Aktionen. Ein Abenteuer-Leben läuft sonst wie ein normales
+Leben weiter.
 
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
