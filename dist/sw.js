@@ -50,10 +50,10 @@ const APP_FILES = [
   'world-v19.js',
   'family-v20.js',
   'royal-union-v21.js',
-  'royal-succession-v22.js'
+  'royal-succession-v22.js',
 ];
 
-const appUrl = file => new URL(file, self.location).href;
+const appUrl = (file) => new URL(file, self.location).href;
 const APP_URLS = new Set(APP_FILES.map(appUrl));
 const INDEX_URL = appUrl('index.html');
 
@@ -67,29 +67,37 @@ function cacheKey(url) {
   return href === appUrl('./') ? INDEX_URL : href;
 }
 
-const isAppFile = url => APP_URLS.has(cacheKey(url));
+const isAppFile = (url) => APP_URLS.has(cacheKey(url));
 
-self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    // cache: 'reload' umgeht den HTTP-Cache des Browsers, damit der Vorrat aktuell ist.
-    await Promise.all(APP_FILES.filter(f => f !== './').map(async file => {
-      const response = await fetch(new Request(appUrl(file), { cache: 'reload' }));
-      if (!response.ok) throw new Error('Offline-Vorrat unvollständig: ' + file);
-      await cache.put(cacheKey(appUrl(file)), response);
-    }));
-    await self.skipWaiting();
-  })());
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      // cache: 'reload' umgeht den HTTP-Cache des Browsers, damit der Vorrat aktuell ist.
+      await Promise.all(
+        APP_FILES.filter((f) => f !== './').map(async (file) => {
+          const response = await fetch(new Request(appUrl(file), { cache: 'reload' }));
+          if (!response.ok) throw new Error('Offline-Vorrat unvollständig: ' + file);
+          await cache.put(cacheKey(appUrl(file)), response);
+        }),
+      );
+      await self.skipWaiting();
+    })(),
+  );
 });
 
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names
-      .filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE)
-      .map(name => caches.delete(name)));
-    await self.clients.claim();
-  })());
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(
+        names
+          .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE)
+          .map((name) => caches.delete(name)),
+      );
+      await self.clients.claim();
+    })(),
+  );
 });
 
 async function networkFirst(request) {
@@ -98,18 +106,22 @@ async function networkFirst(request) {
     const response = await fetch(request);
     if (response.ok && response.type === 'basic') {
       const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put(key, copy)).catch(() => {});
+      caches
+        .open(CACHE)
+        .then((cache) => cache.put(key, copy))
+        .catch(() => {});
     }
     return response;
   } catch (error) {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(key) || (request.mode === 'navigate' && await cache.match(INDEX_URL));
+    const cached =
+      (await cache.match(key)) || (request.mode === 'navigate' && (await cache.match(INDEX_URL)));
     if (cached) return cached;
     throw error;
   }
 }
 
-self.addEventListener('fetch', event => {
+self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);

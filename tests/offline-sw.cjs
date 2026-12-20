@@ -1,21 +1,42 @@
 // Prüft den Offline-Service-Worker (dist/sw.js) mit einer nachgebildeten Browser-Umgebung.
-const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
+const fs = require('fs'),
+  vm = require('vm'),
+  assert = require('assert'),
+  path = require('path');
 const dir = process.argv[2] || path.resolve(__dirname, '../dist');
 const ORIGIN = 'https://spiel.example';
 
 class Res {
-  constructor(body, { status = 200, type = 'basic' } = {}) { this.body = body; this.status = status; this.ok = status >= 200 && status < 300; this.type = type; }
-  clone() { return new Res(this.body, { status: this.status, type: this.type }); }
+  constructor(body, { status = 200, type = 'basic' } = {}) {
+    this.body = body;
+    this.status = status;
+    this.ok = status >= 200 && status < 300;
+    this.type = type;
+  }
+  clone() {
+    return new Res(this.body, { status: this.status, type: this.type });
+  }
 }
 const stores = new Map();
 const caches = {
   async open(name) {
     if (!stores.has(name)) stores.set(name, new Map());
     const m = stores.get(name);
-    return { async put(k, r) { m.set(typeof k === 'string' ? k : k.url, r); }, async match(k) { return m.get(typeof k === 'string' ? k : k.url); } };
+    return {
+      async put(k, r) {
+        m.set(typeof k === 'string' ? k : k.url, r);
+      },
+      async match(k) {
+        return m.get(typeof k === 'string' ? k : k.url);
+      },
+    };
   },
-  async keys() { return [...stores.keys()]; },
-  async delete(name) { return stores.delete(name); },
+  async keys() {
+    return [...stores.keys()];
+  },
+  async delete(name) {
+    return stores.delete(name);
+  },
 };
 let online = true;
 const served = [];
@@ -31,40 +52,68 @@ const listeners = {};
 const self = {
   location: new URL(ORIGIN + '/sw.js'),
   addEventListener: (t, fn) => (listeners[t] = fn),
-  skipWaiting: async () => {}, clients: { claim: async () => {} },
+  skipWaiting: async () => {},
+  clients: { claim: async () => {} },
 };
-class Request { constructor(url, opts = {}) { this.url = url; this.method = opts.method || 'GET'; this.mode = opts.mode || 'cors'; } }
-vm.runInNewContext(fs.readFileSync(path.join(dir, 'sw.js'), 'utf8'), { self, caches, fetch, Request, URL, Promise, Set, Error, TypeError });
+class Request {
+  constructor(url, opts = {}) {
+    this.url = url;
+    this.method = opts.method || 'GET';
+    this.mode = opts.mode || 'cors';
+  }
+}
+vm.runInNewContext(fs.readFileSync(path.join(dir, 'sw.js'), 'utf8'), {
+  self,
+  caches,
+  fetch,
+  Request,
+  URL,
+  Promise,
+  Set,
+  Error,
+  TypeError,
+});
 
-const lifecycle = async type => { let p; listeners[type]({ waitUntil: x => (p = x) }); await p; };
+const lifecycle = async (type) => {
+  let p;
+  listeners[type]({ waitUntil: (x) => (p = x) });
+  await p;
+};
 const request = async (url, opts) => {
   let p = null;
-  listeners.fetch({ request: new Request(ORIGIN + url, opts), respondWith: x => (p = x) });
-  return p && (await p.then(r => r, e => ({ error: e })));
+  listeners.fetch({ request: new Request(ORIGIN + url, opts), respondWith: (x) => (p = x) });
+  return (
+    p &&
+    (await p.then(
+      (r) => r,
+      (e) => ({ error: e }),
+    ))
+  );
 };
 
 (async () => {
   // 1) Alle Skripte und Styles aus index.html stehen im Offline-Vorrat.
   const swSrc = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
   const index = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-  const referenced = [...index.matchAll(/(?:src|href)="([^"?#:]+)(?:\?[^"]*)?"/g)].map(m => m[1]);
+  const referenced = [...index.matchAll(/(?:src|href)="([^"?#:]+)(?:\?[^"]*)?"/g)].map((m) => m[1]);
   for (const f of referenced) assert(swSrc.includes("'" + f + "'"), 'sw.js APP_FILES fehlt: ' + f);
-  for (const f of fs.readdirSync(dir).filter(f => f !== 'sw.js'))
+  for (const f of fs.readdirSync(dir).filter((f) => f !== 'sw.js'))
     assert(swSrc.includes("'" + f + "'"), 'Datei in dist/ nicht im Offline-Vorrat: ' + f);
 
   // 2) Installation füllt den Cache, Aktivierung räumt alte Lebensmanager-Caches auf, fremde bleiben.
-  stores.set('lebensmanager-alt', new Map()); stores.set('fremd', new Map());
+  stores.set('lebensmanager-alt', new Map());
+  stores.set('fremd', new Map());
   await lifecycle('install');
   await lifecycle('activate');
   const names = await caches.keys();
   assert(!names.includes('lebensmanager-alt') && names.includes('fremd'));
-  const own = names.find(n => n.startsWith('lebensmanager-'));
+  const own = names.find((n) => n.startsWith('lebensmanager-'));
   assert.equal(stores.get(own).size, fs.readdirSync(dir).length - 1);
 
   // 3) Online: frisch vom Netz, Kopie wird aktualisiert (auch mit ?v=-Parameter).
   online = 'v2';
   assert.equal((await request('/engine.js?v=20')).body, 'v2:engine.js');
-  await new Promise(r => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 0));
 
   // 4) Offline: Spieldateien, Startseite und Navigation kommen aus dem Cache.
   online = false;
@@ -83,5 +132,10 @@ const request = async (url, opts) => {
   assert.equal([...stores.get(own).keys()].length, notFoundCache);
   assert.equal(stores.get(own).get(ORIGIN + '/game.js').body, before);
 
-  console.log('PASS: Offline-Service-Worker – Vorrat vollständig, alte Caches entfernt, online frisch, offline aus dem Cache, fremde Seiten unberührt.');
-})().catch(e => { console.error(e); process.exit(1); });
+  console.log(
+    'PASS: Offline-Service-Worker – Vorrat vollständig, alte Caches entfernt, online frisch, offline aus dem Cache, fremde Seiten unberührt.',
+  );
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

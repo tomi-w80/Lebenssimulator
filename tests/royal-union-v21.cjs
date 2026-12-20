@@ -1,12 +1,71 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
-const nodes=new Map();
-const mk=()=>({innerHTML:'',textContent:'',dataset:{},style:{},classList:{add(){},remove(){},toggle(){}},insertAdjacentHTML(pos,html){this.innerHTML+=html},addEventListener(){},setAttribute(){},getContext(){return null}});
-const document={documentElement:mk(),body:mk(),querySelector(q){if(!nodes.has(q))nodes.set(q,mk());return nodes.get(q)},createElement(){return mk()},addEventListener(){}};
-const storage=new Map();
-const context=vm.createContext({document,window:{addEventListener(){},scrollTo(){},matchMedia(){return {matches:false}}},navigator:{},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},setTimeout(){},clearTimeout(){},console,Intl,Math,Date,JSON,assert});
-const dir=process.argv[2]||path.resolve(__dirname, "../dist");const index=fs.readFileSync(path.join(dir,'index.html'),'utf8');
-for(const m of index.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g)){try{vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}catch(e){console.error(m[1],e);process.exit(1);}}
-const run=(code)=>vm.runInContext(code,context);
+const fs = require('fs'),
+  vm = require('vm'),
+  assert = require('assert'),
+  path = require('path');
+const nodes = new Map();
+const mk = () => ({
+  innerHTML: '',
+  textContent: '',
+  dataset: {},
+  style: {},
+  classList: { add() {}, remove() {}, toggle() {} },
+  insertAdjacentHTML(pos, html) {
+    this.innerHTML += html;
+  },
+  addEventListener() {},
+  setAttribute() {},
+  getContext() {
+    return null;
+  },
+});
+const document = {
+  documentElement: mk(),
+  body: mk(),
+  querySelector(q) {
+    if (!nodes.has(q)) nodes.set(q, mk());
+    return nodes.get(q);
+  },
+  createElement() {
+    return mk();
+  },
+  addEventListener() {},
+};
+const storage = new Map();
+const context = vm.createContext({
+  document,
+  window: {
+    addEventListener() {},
+    scrollTo() {},
+    matchMedia() {
+      return { matches: false };
+    },
+  },
+  navigator: {},
+  localStorage: {
+    getItem: (k) => storage.get(k) || null,
+    setItem: (k, v) => storage.set(k, v),
+    removeItem: (k) => storage.delete(k),
+  },
+  setTimeout() {},
+  clearTimeout() {},
+  console,
+  Intl,
+  Math,
+  Date,
+  JSON,
+  assert,
+});
+const dir = process.argv[2] || path.resolve(__dirname, '../dist');
+const index = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+for (const m of index.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g)) {
+  try {
+    vm.runInContext(fs.readFileSync(path.join(dir, m[1]), 'utf8'), context, { filename: m[1] });
+  } catch (e) {
+    console.error(m[1], e);
+    process.exit(1);
+  }
+}
+const run = (code) => vm.runInContext(code, context);
 run(`
 finish=function(){save()};modal=function(t,h){document.querySelector('.modal').innerHTML=h;};toast=function(){};forceClose=function(){};
 const cfg={name:'Karl Test',country:'DE',city:'Quedlinburg',cash:1e9,age:30,gender:'m',royalMode:'heir'};
