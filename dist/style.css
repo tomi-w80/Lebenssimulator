@@ -5705,3 +5705,32 @@ body {
     font-size: 12px;
   }
 }
+
+/* Lebensgeschichten (js/37-lebensgeschichten.js) */
+.story-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.story-facts div {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--soft, #eef3f0);
+  min-width: 0;
+}
+.story-facts dt {
+  font-size: 12px;
+  color: var(--sub);
+}
+.story-facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.story-timeline small {
+  color: var(--sub);
+}
+.story-card > button {
+  margin-top: 4px;
+}

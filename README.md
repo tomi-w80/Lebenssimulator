@@ -8,6 +8,11 @@ Nach dem ersten Aufruf läuft das Spiel auch ohne Internetverbindung.
 Staatsformen und Wahlrecht richten sich nach dem Kalenderjahr und entwickeln sich Jahr für Jahr weiter;
 Erfindungen schalten neue Möglichkeiten frei. Spielstände aus früheren Versionen bleiben unverändert in der Gegenwart.
 
+**Etappe 2 – Lebensgeschichten:** Eltern, Großeltern, Geschwister, Freunde, Partner und Schwiegerfamilie führen ein
+eigenes Leben mit Ausbildung oder Studium, Beruf, Beförderung, Arbeitslosigkeit, Liebe, Ehe, Kindern, Umzug,
+Auswanderung, Krankheit, Ruhestand und Tod – passend zur Epoche. Jede Profilseite zeigt die Lebensgeschichte,
+unter _Beziehungen → Lebensgeschichten_ stehen die Neuigkeiten aus dem Umfeld.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
