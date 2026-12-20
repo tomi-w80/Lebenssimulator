@@ -6376,3 +6376,153 @@ body {
 :root[data-theme='dark'] .adv28-person.rival {
   border-color: #7a4646;
 }
+
+/* Version 27, Etappe 3: Lebensrückblick und Vorfahren (js/48-optik.js) */
+.review-btn27 {
+  margin-left: auto;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface, #fff);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.review27 {
+  display: grid;
+  gap: 14px;
+}
+.review-head27 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.review-head27 .portrait {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+}
+.review-head27 > div {
+  display: grid;
+  gap: 2px;
+}
+.review-head27 b {
+  font-size: 18px;
+}
+.review-head27 small {
+  color: var(--sub);
+}
+.review-facts27 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.review-facts27 > div {
+  display: grid;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+.review-facts27 b {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.review-facts27 small {
+  color: var(--sub);
+  font-size: 11px;
+}
+.review-curve27 {
+  margin: 0;
+}
+.review-curve27 svg {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+.review-curve27 .line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.review-curve27 .area {
+  fill: var(--green);
+  opacity: 0.12;
+  stroke: none;
+}
+.review-curve27 figcaption {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.timeline27 {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.timeline27 .phase27 {
+  margin: 8px 0 0 -26px;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.timeline27 .phase27 span {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface, #fff);
+  border: 2px solid var(--line);
+  font-size: 12px;
+}
+.timeline27 .moment27 {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.timeline27 .dot27 {
+  flex: 0 0 auto;
+  width: 24px;
+  text-align: center;
+}
+.timeline27 .moment27 small {
+  color: var(--sub);
+  font-size: 11px;
+}
+.timeline27 .moment27 p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.timeline27 .moment27.good p {
+  color: var(--ink);
+}
+.timeline27 .moment27.bad p {
+  color: #b4534f;
+}
+.ancestors27 .tree-avatar25 {
+  width: 56px;
+  height: 56px;
+}
+.ancestors27 .tree-node25.dead {
+  opacity: 0.9;
+}
+.ancestors27 .tree-avatar25 .portrait {
+  width: 100%;
+  height: 100%;
+}
+.ancestors27 .ruler27 {
+  border-color: var(--gold);
+}
+:root[data-theme='dark'] .timeline27 .moment27.bad p {
+  color: #e39a96;
+}
