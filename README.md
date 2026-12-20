@@ -18,6 +18,13 @@ Sondertilgung; Sparpläne (Sparbuch, ab 1950 Fonds). Historische Wirtschaftskris
 Hyperinflation 1923, Weltwirtschaftskrise 1929, Finanzkrise 2008) und nach der Gegenwart zufällige Krisen. Benannte
 Konkurrenzunternehmen mit Preiskämpfen, Pleiten, eigenen Übernahmen und Übernahmeangeboten.
 
+**Etappe 4 – Politik und Königshaus:** Nach jeder Wahl bildet sich eine Regierung; ist deine Partei nicht dabei,
+bist du in der Opposition (Anfragen, Gegenentwürfe, Misstrauensvotum). Koalitionsverhandlungen mit Forderungen
+und Koalitionsvertrag, Regierungskrisen bis zum Koalitionsbruch, Minderheitsregierung und Neuwahl, Vertrauensfrage.
+Staatsbesuche in die Staaten der jeweiligen Epoche mit Gegenbesuchen, Hofämter mit eigenem Personal (manche nur in
+ihrer Zeit, z. B. Hofnarr bis 1790), Regentschaft für minderjährige Monarchen, Abdankung zugunsten eines gewählten
+Kindes und Thronverzicht.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

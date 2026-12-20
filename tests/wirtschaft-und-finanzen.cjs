@@ -137,7 +137,7 @@ W.run('go("money","economy");render();');
 assert.match(W.node('#gameContent').innerHTML, /Weltwirtschaftskrise/);
 const X = device();
 life(X, { startYear: 1922, cash: 20000 });
-X.run('s.bank=1000;s.loan=500;');
+X.run('s.cash=20000;s.bank=1000;s.loan=500;'); // Startgeld fest setzen: Erbschaften im selben Jahr verfälschen sonst die Prüfung
 const cashBefore = X.run('s.cash');
 years(X, 1);
 assert.equal(X.run('s.crises25[0].title'), 'Hyperinflation');
