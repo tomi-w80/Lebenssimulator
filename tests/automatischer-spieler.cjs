@@ -278,7 +278,18 @@ function play(seed) {
     );
     return 'NEUES HISTORISCHES LEBEN ' + JSON.stringify({ ...cfg, ...life });
   };
+  // Abenteuermodus (Version 27): ein zufälliges Szenario.
+  const ADV = run('typeof ADV27!=="undefined"?ADV27.map(x=>x.id):[]');
+  const startAdvLife = () => {
+    const id = ADV[Math.floor(rng() * ADV.length)],
+      g = ['m', 'w'][Math.floor(rng() * 2)];
+    run(
+      `advStart27(${JSON.stringify(id)},'Testperson','',${JSON.stringify(g)});if(typeof shellMounted!=="undefined")shellMounted=false;view="home";tab="";forceClose();render();`,
+    );
+    return 'NEUES ABENTEUER ' + id + ' ' + g;
+  };
   const startLife = () => {
+    if (ADV.length && rng() < 0.2) return startAdvLife();
     if (HIST && rng() < 0.3) return startHistLife();
     const startYear = rng() < 0.6 ? [1500, 1700, 1800, 1900, 1950, 2000][Math.floor(rng() * 6)] : undefined;
     const countries = COUNTRIES.filter((k) => !startYear || (FOUNDED[k] || 0) <= startYear);
