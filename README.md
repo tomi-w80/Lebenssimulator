@@ -39,8 +39,9 @@ frisch geladen und die Offline-Kopie dabei aktualisiert; ohne Verbindung startet
 **Wird eine neue Datei in `dist/` angelegt, muss sie in `APP_FILES` in `dist/sw.js` eingetragen werden** –
 `tests/offline-modus.cjs` schlägt sonst fehl.
 
-Spielstände werden im Local Storage des jeweiligen Browsers gespeichert und lassen sich in den Einstellungen als
-Datei exportieren. Sie sind nicht Bestandteil des Repositories.
+Spielstände werden im Local Storage des jeweiligen Browsers gespeichert. In den Einstellungen lassen sie sich als
+Datei herunterladen und auf einem anderen Gerät oder unter einer anderen Adresse wieder importieren. Vor dem Import
+wird ein aktives Leben als Sicherung abgelegt. Spielstände sind nicht Bestandteil des Repositories.
 
 ## Tests und Formatierung
 

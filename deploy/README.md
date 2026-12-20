@@ -129,5 +129,7 @@ es ersetzt die Compose-Datei durch die aktuelle Version aus dem Repository.
 
 **Achtung Spielstände:** Spielstände liegen im Browser und gehören zur jeweiligen Webadresse.
 Lief die App bisher unter einer anderen Adresse, startet sie unter der neuen Adresse ohne die alten Spielstände.
-Die alte App erst deinstallieren, wenn die Spielstände nicht mehr gebraucht werden. In den Einstellungen
-lässt sich ein Spielstand als Datei herunterladen; ein Import dieser Datei ist noch nicht eingebaut.
+Spielstände umziehen: In der alten App unter ⚙️ Einstellungen → **Datei herunterladen**, in der neuen App
+unter ⚙️ Einstellungen → **Datei importieren** und die Datei auswählen. Ein dort laufendes Leben wird vorher als
+Sicherung abgelegt (Einstellungen → **Sicherung laden**). Die alte App erst deinstallieren, wenn alle
+Spielstände übertragen sind.

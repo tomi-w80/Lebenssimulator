@@ -460,6 +460,7 @@ function settingsModal() {
       '</p></div><div class="button-row">' +
       btn('Sicherung erstellen', 'backupCurrentLife()', 'secondary', !s) +
       btn('Datei herunterladen', 'downloadLife()', 'secondary', !s) +
+      btn('Datei importieren', 'importLifeChooser()', 'secondary') +
       (backup ? btn('Sicherung laden', 'restoreBackupModal()', 'secondary') : '') +
       btn('Spielstände wechseln', 'slotModal()', 'secondary') +
       btn('Schwierigkeit', 'difficultyModal()', 'secondary', !s) +
@@ -553,6 +554,113 @@ function downloadLife() {
   } catch (e) {
     toast('Der Export ist auf diesem Gerät nicht verfügbar.');
   }
+}
+// --- Spielstand aus einer Datei importieren (Gegenstück zu downloadLife) ---
+const IMPORT_MAX_BYTES = 25 * 1024 * 1024;
+let importPending = null;
+
+// Prüft, ob die Daten ein Lebensmanager-Spielstand sind, und bringt sie mit ensureLife auf den
+// aktuellen Stand. Gibt den fertigen Spielstand zurück oder null.
+function importableLife(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  if (data.version !== 3 || !COUNTRIES[data.country]) return null;
+  if (!Array.isArray(data.family) || !Array.isArray(data.log)) return null;
+  if (typeof data.name !== 'string' || !Number.isFinite(data.age)) return null;
+  try {
+    ensureLife(data);
+  } catch (e) {
+    return null;
+  }
+  return data;
+}
+function importLifeChooser() {
+  try {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.hidden = true;
+    input.onchange = () => {
+      const file = input.files && input.files[0];
+      input.remove();
+      if (!file) return;
+      if (file.size > IMPORT_MAX_BYTES) {
+        toast('Die Datei ist zu groß für einen Spielstand.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => importLifeText(String(reader.result || ''));
+      reader.onerror = () => toast('Die Datei konnte nicht gelesen werden.');
+      reader.readAsText(file);
+    };
+    document.body.appendChild(input);
+    input.click();
+  } catch (e) {
+    toast('Der Import ist auf diesem Gerät nicht verfügbar.');
+  }
+}
+function importLifeText(text) {
+  let life = null;
+  try {
+    life = importableLife(JSON.parse(text));
+  } catch (e) {}
+  if (!life) {
+    importPending = null;
+    toast('Diese Datei ist kein gültiger Lebensmanager-Spielstand.');
+    return false;
+  }
+  importPending = life;
+  const c = COUNTRIES[life.country];
+  modal(
+    'Spielstand importieren?',
+    '<p><b>' +
+      esc(life.name) +
+      '</b> · ' +
+      life.age +
+      ' Jahre · ' +
+      c.flag +
+      ' ' +
+      esc(c.name) +
+      (life.alive ? '' : ' · verstorben') +
+      '</p><p>' +
+      (s
+        ? 'Dein aktives Leben (' +
+          esc(s.name) +
+          ', ' +
+          s.age +
+          ' Jahre) wird vorher als Sicherung gespeichert und dann ersetzt.'
+        : 'Der Spielstand wird auf diesem Gerät gespeichert.') +
+      '</p><div class="button-row">' +
+      btn('Importieren', 'confirmImportLife()', 'primary') +
+      btn('Abbrechen', 'importPending=null;settingsModal()') +
+      '</div>',
+  );
+  return true;
+}
+function confirmImportLife() {
+  const life = importPending;
+  importPending = null;
+  if (!life) return;
+  if (s) {
+    try {
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(s));
+    } catch (e) {
+      toast('Sicherung des aktiven Lebens fehlgeschlagen. Import abgebrochen.');
+      return;
+    }
+  }
+  s = life;
+  view = 'home';
+  tab = '';
+  journalLimit = 45;
+  journalFilter = 'all';
+  shellMounted = false;
+  forceClose();
+  render(); // speichert den importierten Spielstand
+  toast(
+    lastSaveError
+      ? 'Achtung: Der importierte Spielstand konnte nicht gespeichert werden.'
+      : 'Spielstand importiert.',
+  );
 }
 const JOURNAL_FILTERS = [
   ['all', 'Alle'],
