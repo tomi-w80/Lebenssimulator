@@ -28,12 +28,19 @@ function incomeParts27(l) {
   const gross = grossPay(l) || 0,
     job = jobName27(l);
   own.push({ i: '💼', n: job ? 'Beruf: ' + job : 'Beruf: keine Anstellung', v: round2(gross) });
-  if (l.hist26 && typeof iRule26 === 'function' && iRule26(l)) {
-    const t = myTerr26(l),
-      st = l.hist26.w.t[t.id],
-      inc = terrIncome26(st, t, eraYear(l));
-    est('👑', 'Zivilliste · ' + t.n, price(l, Math.round(inc * 0.04)));
-    if (typeof kammerEur27 === 'function') est('🏰', 'Kammergut · ' + t.n, price(l, kammerEur27(l)));
+  if (l.hist26 && typeof myLands26 === 'function') {
+    const y = histYear26(l),
+      lands = myLands26(l)
+        .map((id) => terrAt26(id, y))
+        .filter(Boolean),
+      civil = lands.reduce(
+        (n, t) => n + Math.round(terrIncome26(l.hist26.w.t[t.id], t, eraYear(l)) * 0.04),
+        0,
+      ),
+      names = lands.length > 1 ? 'vereinte Länder' : lands[0]?.n;
+    if (lands.length) est('👑', 'Zivilliste · ' + names, price(l, civil));
+    if (typeof kammerEur27 === 'function' && kammerEur27(l))
+      est('🏰', 'Kammergut · ' + kammerName27(l).replace(/^vereinten/, 'vereinte'), price(l, kammerEur27(l)));
   }
   if (typeof lehenEur27 === 'function' && l.hist26) est('🌾', 'Güter und Lehen', price(l, lehenEur27(l)));
   const ownSum = round2(own.reduce((n, x) => n + x.v, 0));

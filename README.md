@@ -136,6 +136,17 @@ das Spiel das Bruttoeinkommen Schritt für Schritt zusammen: **Beruf** + **Herrs
 Jahresbruttoeinkommen**; dazu das **Einkommen von Ehepartner/in** = **Jahres-Gesamtbruttoeinkommen des
 Haushalts**, auch als Monatsdurchschnitt. Der Finanzbericht zeigt beide Summen ebenfalls. Gilt in beiden Modi.
 
+### Version 27.3 – Länder durch Heirat vereinen
+
+Im **Abenteuermodus** kann ein regierender Graf (oder seine Erbin) mit einem anderen Herrscherhaus die Länder
+vereinen: durch die Heirat mit der **Tochter oder dem Sohn eines Herrschers** (bis etwa 8 Jahre Altersunterschied)
+oder durch ein **Heiratsbündnis eines eigenen Kindes** (Reich → Diplomatie). Voraussetzung: Das andere Land ist
+erblich, **gleich groß oder größer** (Grafschaft bis Erzherzogtum) und kein Kurfürstentum, Königreich oder geistliches
+Land. Danach trägt man den Titel des größten Landes mit allen Namen („Herzog von Lothringen und Henneberg“), die
+**Staatskassen und Schulden werden zusammengelegt**, Zivilliste und Kammergut kommen aus allen Ländern, und die Kinder
+erben alles gemeinsam. Beziehungen unter −25 verhindern die Heirat. Im Normalmodus bleiben Ehen ohne Landvereinigung
+(Personalunion wie bisher). Die Vereinigung ist ein **fiktiver Spielverlauf** und wird so in der Chronik vermerkt.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

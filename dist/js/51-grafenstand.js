@@ -18,23 +18,42 @@ function myCounty27(l) {
   const t = myTerr26(l);
   return t && t.t === 'county' ? t : null;
 }
+// Länder mit Kammergut: die eigene Grafschaft und (ab 27.3) durch Heirat vereinte Länder
+function kammerLands27(l) {
+  if (!grafLine27(l) || !iRule26(l)) return [];
+  const y = histYear26(l),
+    united = l.hist26.united27 || [],
+    main = myCounty27(l);
+  return [
+    ...(main ? [main] : []),
+    ...myLands26(l)
+      .filter((id) => united.includes(id))
+      .map((id) => terrAt26(id, y))
+      .filter(Boolean),
+  ];
+}
+const kammerName27 = (l) => {
+  const lands = kammerLands27(l);
+  return lands.length > 1 ? 'vereinten Länder' : lands[0] ? lands[0].n : '';
+};
 // Jährliche Kammergut-Einkünfte in heutigen Euro (vor Schwankungen)
 function kammerEur27(l) {
-  const t = myCounty27(l),
-    st = t && l.hist26.w.t[t.id];
-  return st ? Math.round(terrIncome26(st, t, eraYear(l)) * KAMMER_SHARE27) : 0;
+  return kammerLands27(l).reduce((n, t) => {
+    const st = l.hist26.w.t[t.id];
+    return n + (st ? Math.round(terrIncome26(st, t, eraYear(l)) * KAMMER_SHARE27) : 0);
+  }, 0);
 }
 const lehenEur27 = (l) => (l?.adv27?.id === 'bauer' && advRung27(l) >= 5 && !iRule26(l) ? LEHEN_EUR27 : 0);
 
 function grafYear27(l) {
   if (!l?.alive || !grafLine27(l)) return;
-  const t = myCounty27(l);
-  if (t) {
+  const name = kammerName27(l);
+  if (name) {
     const amt = advMoney27(l, kammerEur27(l) * (0.85 + Math.random() * 0.3));
-    advGet28(l, amt, 'Kammergut der ' + t.n);
+    advGet28(l, amt, 'Kammergut der ' + name);
     addLog(
       l,
-      '🏰 Einkünfte aus dem Kammergut der ' + t.n + ' (Domänen, Forste, Mühlen, Zehnt): ' + fmt(amt) + '.',
+      '🏰 Einkünfte aus dem Kammergut der ' + name + ' (Domänen, Forste, Mühlen, Zehnt): ' + fmt(amt) + '.',
       'Grafschaft',
       'good',
     );
