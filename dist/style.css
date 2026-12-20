@@ -5506,3 +5506,115 @@ body {
 .royal-banner {
   border: 2px solid #d9ad47;
 }
+
+/* Erfolge (js/34-erfolge.js) */
+.achievement-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.achievement-trigger span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.achievement-toast {
+  position: fixed;
+  top: 20px;
+  left: 16px;
+  right: 16px;
+  z-index: 45;
+  width: fit-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  padding: 12px 18px;
+  color: var(--ink);
+  background: var(--surface, #fff);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: 0 14px 32px #172b2c33;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-16px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.achievement-toast.show {
+  opacity: 1;
+  transform: none;
+}
+.achievement-toast small {
+  display: block;
+  color: #a06a12;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+}
+.achievement-toast b,
+.achievement-toast span span {
+  display: block;
+}
+.achievement-toast span span {
+  color: var(--sub);
+  font-size: 14px;
+}
+.achievement-icon {
+  flex: 0 0 auto;
+  font-size: 28px;
+  line-height: 1;
+}
+.achievement-group {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  color: var(--sub);
+}
+.achievement-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--surface-alt, #f8faf9);
+  opacity: 0.62;
+}
+.achievement.done {
+  opacity: 1;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+.achievement b,
+.achievement .small {
+  display: block;
+}
+.achievement em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 8px;
+  margin-left: 4px;
+}
+.achievement-by {
+  color: #a06a12;
+}
+.achievement-summary {
+  margin-top: 16px;
+}
+.achievement-summary .pill {
+  margin: 0 4px 6px 0;
+}
+:root[data-theme='dark'] .achievement-toast small,
+:root[data-theme='dark'] .achievement-by {
+  color: var(--gold);
+}
+:root[data-theme='dark'] .achievement-toast {
+  color: #fff;
+}

@@ -87,13 +87,17 @@ Folgen für Änderungen:
 | 31 | `reichstag-und-regierung.js` | Reichstag, Minister, Staatsverträge, Hofzeremonien |
 | 32 | `holding-und-firmen.js` | Mehrere Firmen, Holding, getrennte Buchhaltung, Unternehmensnachfolge, Mietmodelle |
 | 33 | `familie-bildung-und-ereignisse.js` | Berufe, Schulen, Internate, Nachhilfe, Abitur, Stipendien, Familienbetreuung, Presse, Ereignisse |
+| 34 | `erfolge.js` | Erfolge: Katalog, Prüfung nach jedem `render`, Einblendung, Übersicht, geräteweiter Speicher |
 
 ## Eine neue Funktion hinzufügen
 
-1. Neue Datei `dist/js/34-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+1. Neue Datei `dist/js/35-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
 2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
 3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
-4. `npm run format` und `npm test` ausführen.
+4. Soll die Funktion Erfolge freischalten, einen Eintrag in `ACHIEVEMENTS` (`js/34-erfolge.js`) ergänzen.
+   Erfolge lesen nur den Spielstand und dürfen ihn nicht verändern.
+5. `npm run format` und `npm test` ausführen. Für einen eigenen Test simuliert `tests/hilfen/geraet.cjs`
+   ein Browser-Gerät mit allen Spielskripten (siehe `tests/erfolge.cjs`).
 
 ## Tests
 
