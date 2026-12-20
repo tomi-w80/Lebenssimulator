@@ -1,0 +1,114 @@
+# Aufbau des Lebenssimulators
+
+Der Lebenssimulator ist eine Web-App aus reinem HTML, CSS und JavaScript. Es gibt keinen Build-Schritt
+und kein Framework: `dist/` wird genau so ausgeliefert, wie es im Repository liegt.
+
+## Verzeichnisse
+
+```
+dist/                     ← wird ausgeliefert (Docker-Image, Webserver)
+  index.html              ← lädt die Skripte in fester Reihenfolge
+  style.css
+  sw.js                   ← Service Worker (Offline-Modus)
+  manifest.webmanifest, icon-*.png
+  js/01-…33-*.js          ← Spielcode, Nummer = Ladereihenfolge
+tests/                    ← Node-Tests, laufen ohne Browser
+deploy/                   ← Server-Betrieb (nginx, Docker Compose, Watchtower, Caddy)
+.github/workflows/        ← Tests + Docker-Image bei jeder Änderung auf main
+```
+
+## Wie der Code zusammenspielt
+
+Alle Skripte sind klassische `<script>`-Dateien und teilen sich einen gemeinsamen globalen Bereich.
+Der Spielstand liegt in der globalen Variable `s`, gespeichert wird er im `localStorage`
+(Schlüssel `lebenswege-v3`).
+
+**Die Reihenfolge ist wichtig.** Spätere Dateien erweitern Funktionen früherer Dateien nach diesem Muster:
+
+```js
+const ensureBase22 = ensureLife; // bisherige Version merken
+ensureLife = function (l) {
+  ensureBase22(l); // bisheriges Verhalten ausführen
+  syncCrown22(l); // und ergänzen
+};
+```
+
+So entsteht für wichtige Funktionen eine Kette, die durch viele Dateien läuft – zum Beispiel
+`ensureLife` (Spielstand ergänzen/migrieren), `yearAdvance` (ein Jahr simulieren),
+`continueChild` (als Kind weiterspielen) oder die Seitenfunktionen wie `careerView`.
+Manche Seitenfunktionen ergänzen das HTML der vorherigen Version per `html.replace(...)`.
+
+Folgen für Änderungen:
+
+- Eine Datei darf sich nur auf Funktionen aus Dateien **mit kleinerer Nummer** verlassen, wenn sie diese
+  beim Laden direkt verwendet (z. B. `const xBase = x`). Innerhalb von Funktionskörpern gilt immer die
+  zuletzt geladene Version.
+- Dateien lassen sich deshalb **nicht beliebig umsortieren oder zusammenlegen**.
+- Gespeicherte Spielstände müssen weiter funktionieren. Eigenschaften im Spielstand (z. B. `s.family20`,
+  `retiredCrown22`) nie umbenennen – neue Felder in `ensureLife` mit Standardwerten ergänzen.
+- Ein angehängter Versionsname an Funktionen (z. B. `royalPageV12`, `endReign16`) zeigt, aus welcher
+  Ausbaustufe sie stammen. Viele davon werden in `onclick`-Texten aufgerufen; Umbenennen daher nur mit
+  Suche über alle Dateien.
+
+## Die Dateien
+
+| Nr. | Datei | Inhalt |
+| --- | --- | --- |
+| 01 | `grunddaten.js` | Länder, Namen, Berufe, Studiengänge, Aussehen – reine Daten |
+| 02 | `simulation.js` | Kern der Simulation: neues Leben, Geld, Jahreswechsel (`yearAdvance`), Ereignisse, Wahlen |
+| 03 | `oberflaeche.js` | Grundoberfläche: Start, Dialoge (`modal`), Knöpfe (`btn`), Seiten für Schule, Beruf, Familie, Geld, Politik |
+| 04 | `schule-und-alltag.js` | Schulfächer, Noten, Klassenkameraden, Vereine; erste `ensureLife`-Migration |
+| 05 | `design-und-freizeit.js` | Hell/Dunkel, Eigenschaften, Freizeit, soziale Medien, Ausflüge, Testament |
+| 06 | `beruf-und-zeitplan.js` | Teilzeit, Nebenjobs, Stress, Wochenplan, Startseite |
+| 07 | `beziehungen.js` | Dating, Verlobung, Hochzeit, Familienplanung, Schwangerschaft |
+| 08 | `studium.js` | Studiengänge mit Semestern, Prüfungen und passenden Berufen |
+| 09 | `finanzen-und-kontakte.js` | Finanzübersicht, Personenprofile und Aktionen mit Kontakten |
+| 10 | `besitz-und-haustiere.js` | Inventar, Einkaufen, Erbstücke, Haustiere |
+| 11 | `aussehen.js` | Charakter-Editor und Porträts |
+| 12 | `installation.js` | App-Installation, Service Worker, Online/Offline-Hinweis |
+| 13 | `unternehmen.js` | Eigene Firma: Produkte, Mitarbeitende, Buchhaltung |
+| 14 | `erbe-und-gemeinschaftskonto.js` | Gemeinsames Konto, Ehevertrag, Erbe, nächste Generation, Investoren |
+| 15 | `boerse-gesundheit-reisen.js` | Börse, Vermietung, Haushaltsbudget, Versicherung, Gesundheit, Reisen |
+| 16 | `portraits.js` | Gemalte Porträts (Canvas) |
+| 17 | `ereignisse.js` | Situationsabhängige Ereignisse mit Folgen |
+| 18 | `wirtschaft.js` | Konjunktur, Zinsen, Steuern |
+| 19 | `bildschirm-und-einstellungen.js` | Stabile Bildschirmbereiche, `render`, Einstellungen, Sicherung/Export, Lebenschronik |
+| 20 | `navigation.js` | Vereinfachte Menüs der Bereiche |
+| 21 | `koenigshaus.js` | Königshaus: Titel, Budget, Pflichten, Thronfolge |
+| 22 | `berufskatalog.js` | Erweiterter Berufskatalog |
+| 23 | `koenigshaus-bildung-und-hof.js` | Privatschule, Hofpersonal, Krönung |
+| 24 | `kaiserreich-und-wahlen.js` | Bund aus 16 Königreichen, Kaiserwahl, Regierung |
+| 25 | `kaiserreich-regierungsende.js` | Ende einer Regentschaft als Ereignis |
+| 26 | `thronfolge.js` | Bestimmung der Thronerben |
+| 27 | `welt-und-diplomatie.js` | Nachrichten, Diplomatie, Parteien, Schlösser, Abdankung |
+| 28 | `familien-und-dynastien.js` | Eigenständige Familien, Hochzeiten der Kinder, Enkel |
+| 29 | `koenigliche-ehen.js` | Königliche Partnerwahl, Gemahlschaft, Personalunion |
+| 30 | `kronenuebergabe.js` | Kronenübergabe bei Hochzeit, Herzogtümer |
+| 31 | `reichstag-und-regierung.js` | Reichstag, Minister, Staatsverträge, Hofzeremonien |
+| 32 | `holding-und-firmen.js` | Mehrere Firmen, Holding, getrennte Buchhaltung, Unternehmensnachfolge, Mietmodelle |
+| 33 | `familie-bildung-und-ereignisse.js` | Berufe, Schulen, Internate, Nachhilfe, Abitur, Stipendien, Familienbetreuung, Presse, Ereignisse |
+
+## Eine neue Funktion hinzufügen
+
+1. Neue Datei `dist/js/34-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
+3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
+4. `npm run format` und `npm test` ausführen.
+
+## Tests
+
+```sh
+npm test                                   # alle Tests
+node tests/automatischer-spieler.cjs       # klickt sich durch tausende zufällige Spielzüge
+```
+
+Der **automatische Spieler** klickt mit festem Zufallsstartwert nur sichtbare, aktive Knöpfe und meldet
+Fehler. Mit `--trace datei.txt` schreibt er ein Protokoll mit einer Prüfsumme über Spielstand und Bildschirm
+pro Schritt. So lässt sich bei Umbauten nachweisen, dass sich nichts am Verhalten geändert hat:
+
+```sh
+node tests/automatischer-spieler.cjs --steps 6000 --seeds 1,2,3,4 --trace vorher.txt
+# … Umbau …
+node tests/automatischer-spieler.cjs --steps 6000 --seeds 1,2,3,4 --trace nachher.txt
+cmp vorher.txt nachher.txt   # keine Ausgabe = identisches Verhalten
+```

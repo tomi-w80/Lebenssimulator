@@ -1,6 +1,10 @@
 # Lebenssimulator – Version 23
 
 Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als Progressive Web App (PWA) auf Android.
+Nach dem ersten Aufruf läuft das Spiel auch ohne Internetverbindung.
+
+- **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
+- **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
 ## Lokal starten
 
@@ -8,32 +12,44 @@ Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als P
 python3 -m http.server 8000 --directory dist
 ```
 
-Anschließend http://localhost:8000 im Browser öffnen. Es sind keine zusätzlichen Pakete erforderlich.
+Anschließend http://localhost:8000 im Browser öffnen. Das Spiel selbst braucht keine Pakete.
+
+## Auf dem eigenen Server (Docker)
+
+Die App wird als Docker-Image `ghcr.io/tomi-w80/lebenssimulator` gebaut (GitHub Actions bei jeder Änderung auf
+`main`) und auf dem Server von Watchtower automatisch aktualisiert.
+
+```sh
+docker build -t lebenssimulator .
+docker run --rm -p 8088:8088 lebenssimulator
+```
 
 ## Projektstruktur
 
-- `dist/index.html`: Einstieg und Skriptreihenfolge
-- `dist/style.css`: Layout und Darstellungsstile
-- `dist/game.js`, `dist/engine.js`, `dist/data.js`: Spielmechanik und Grunddaten
-- `dist/world-v19.js`: Erweiterungen in Version 19
-- `dist/government-v23.js`: Reichstag, Minister, Staatsverträge und Hofzeremonien
-- `dist/holding-v23.js`: Mehrere Firmen, Holding, getrennte Buchhaltung, Unternehmensnachfolge, Mietmodelle
-- `dist/life-v23.js`: Berufe, Schulen, Internate, Nachhilfe, Abitur, Stipendien, Familienbetreuung, Presse und Ereignisse
-- `dist/royal-succession-v22.js`: simultane Kronenübergabe bei Heirat zweier Thronerben, normale Thronfolge bei herzoglichen Ehen
-- `dist/royal-union-v21.js`: Königliche Partnerwahl, Gemahlschaften, Personalunionen und gemeinsame Thronfolge (fiktive Spielregeln; 16 Wahlstimmen bleiben erhalten)
-- `dist/family-v20.js`: Hochzeiten der Kinder, Enkelkinder und dynastische Thronfolge
-- `dist/manifest.webmanifest`, `dist/sw.js`: PWA-Installation und Service Worker
-- Weitere Skripte in `dist/` enthalten die zuvor integrierten Spielmodule.
+- `dist/`: die ausgelieferte App – `index.html`, `style.css`, `sw.js` (Offline-Modus), Manifest und Icons
+- `dist/js/01-…33-*.js`: Spielcode, thematisch benannt; die Nummer ist die Ladereihenfolge (siehe `ARCHITEKTUR.md`)
+- `tests/`: automatisierte Tests (Node.js, ohne Browser)
+- `Dockerfile`, `deploy/`: Docker-Image (nginx), Server-Compose mit Watchtower und optionalem Caddy (HTTPS)
+- `.github/workflows/docker.yml`: Tests, Image bauen und nach ghcr.io veröffentlichen
 
-Spielstände werden über Local Storage im jeweiligen Browser gespeichert. Sie sind nicht Bestandteil des Repositories. Das Repository enthält die Quelldateien des Spiels, keinen nativen Android-APK-Build.
+## Offline-Modus
 
-## Automatisierte Spieltests
+Beim ersten Besuch legt `dist/sw.js` alle Spieldateien im Browser-Cache ab. Online werden die Dateien weiterhin
+frisch geladen und die Offline-Kopie dabei aktualisiert; ohne Verbindung startet das Spiel aus dem Cache.
+**Wird eine neue Datei in `dist/` angelegt, muss sie in `APP_FILES` in `dist/sw.js` eingetragen werden** –
+`tests/offline-modus.cjs` schlägt sonst fehl.
+
+Spielstände werden im Local Storage des jeweiligen Browsers gespeichert und lassen sich in den Einstellungen als
+Datei exportieren. Sie sind nicht Bestandteil des Repositories.
+
+## Tests und Formatierung
 
 ```sh
-node tests/family-v20.cjs
-node tests/royal-union-v21.cjs
-node tests/royal-succession-v22.cjs
-node tests/features-v23.cjs
+npm install          # einmalig, nur für die Formatierung (Prettier)
+npm test             # alle Tests
+npm run format       # Code einheitlich formatieren
 ```
+
+Die Tests laufen auch einzeln ohne `npm install`, z. B. `node tests/automatischer-spieler.cjs`.
 
 Alle Wirtschafts-, Bildungs-, Familien- und Staatsregeln sind vereinfachte, fiktive Spielmechaniken.

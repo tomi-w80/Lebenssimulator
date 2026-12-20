@@ -1,0 +1,56 @@
+# Lebenssimulator auf dem eigenen Server
+#
+#   docker compose up -d                  # App + automatische Updates
+#   docker compose --profile https up -d  # zusätzlich Caddy mit automatischem HTTPS
+#
+# Anleitung: deploy/README.md
+
+services:
+  lebenssimulator:
+    image: ghcr.io/tomi-w80/lebenssimulator:latest
+    container_name: lebenssimulator
+    restart: unless-stopped
+    ports:
+      # Nur lokal erreichbar; nach außen geht es über den Reverse-Proxy (Caddy unten oder ein vorhandener).
+      - "127.0.0.1:${APP_PORT:-8088}:8088"
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  # Prüft regelmäßig, ob ein neues Image veröffentlicht wurde, und startet die App damit neu.
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: lebenssimulator-watchtower
+    restart: unless-stopped
+    environment:
+      WATCHTOWER_LABEL_ENABLE: "true"       # nur Container mit dem Label oben aktualisieren
+      WATCHTOWER_POLL_INTERVAL: "300"       # alle 5 Minuten nachsehen
+      WATCHTOWER_CLEANUP: "true"            # alte Images löschen
+      TZ: Europe/Berlin
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Zugangsdaten für ghcr.io (privates Repository), angelegt mit `docker login ghcr.io`
+      - ${DOCKER_CONFIG_FILE:-/root/.docker/config.json}:/config.json:ro
+
+  # Optional: HTTPS-Reverse-Proxy mit automatischem Let's-Encrypt-Zertifikat.
+  # Nur verwenden, wenn auf dem Server noch kein Reverse-Proxy (nginx, Traefik, …) auf Port 80/443 läuft.
+  caddy:
+    image: caddy:2-alpine
+    container_name: lebenssimulator-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:-lebenssimulator.warnecke.cloud}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - lebenssimulator
+
+volumes:
+  caddy_data:
+  caddy_config:
