@@ -6526,3 +6526,77 @@ body {
 :root[data-theme='dark'] .timeline27 .moment27.bad p {
   color: #e39a96;
 }
+
+/* Version 27, Etappe 4: Spielmomente (js/49-spielmomente.js) */
+.m29-meter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0 10px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.m29-meter i {
+  display: block;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+.m29-meter b {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transition: width 0.3s;
+}
+.m29-meter.bad b {
+  background: #d76b6b;
+}
+.m29-lines {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--line);
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.m29-lines .good {
+  color: var(--green);
+}
+.m29-lines .bad {
+  color: #b4534f;
+}
+.m29-prompt {
+  font-weight: 600;
+  margin: 8px 0;
+}
+.m29-result {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  margin: 8px 0 12px;
+}
+.m29-result span {
+  font-size: 34px;
+}
+.m29-result p {
+  margin: 0;
+  font-size: 15px;
+}
+.m29-result.good {
+  border-color: var(--green);
+}
+.m29-result.bad {
+  border-color: #d76b6b;
+}
+.m29-hint {
+  margin: 0 0 10px;
+}
+:root[data-theme='dark'] .m29-lines .bad {
+  color: #e39a96;
+}

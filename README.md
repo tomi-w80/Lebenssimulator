@@ -101,6 +101,15 @@ der Lebenschronik und nach dem Tod): Eckdaten, Vermögenskurve und eine Zeitleis
 Lebensphasen. Im **Stammbaum** haben die Vorfahren jetzt ein Bild in der Mode ihrer Lebensmitte, Lebensdaten,
 Epoche und Titel (bis zu zwölf Generationen). Ältere Spielstände zeigen für frühere Vorfahren weiter die Schriftrolle.
 
+**Etappe 4 – Spielmomente (beide Modi):** Kurze Szenen über drei Runden unter „Aktivitäten“ → „Spielmomente“.
+Beim **Turnier** (vor 1600 Tjost, danach Fechten) liest man die Haltung der Gegner und wählt die passende Antwort –
+meist verrät sie, was kommt. Bei der **Heiratsverhandlung** (nach der Verlobung, auch aus der Hochzeitsplanung)
+geht es um Mitgift bzw. Hochzeitszuschuss: annehmen, mehr verlangen oder als Geste verzichten, solange die
+Familie Geduld hat. Die **mündliche Prüfung** (vor 1800 Disputation) beginnt mit einer Fachfrage, danach zählt der
+richtige Ton für den jeweiligen Prüfer. Gelegentlich kommt eine **Vorladung** – bei Hof oder bei der Polizei: drei
+Fragen, ein Verdachtsmesser, mit Fürsprecher oder Anwalt startet man besser. Im Abenteuermodus bringen die
+Momente Ansehen, und auch der Rivale kann dich anzeigen.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

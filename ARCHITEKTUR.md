@@ -102,6 +102,7 @@ Folgen für Änderungen:
 | 46  | `abenteuer.js`                      | Abenteuermodus: Modus-Schalter beim Start (`setMode27`), Szenarien (`ADV27`) mit Zielen, Sternen und Bestwerten (`advBest27`), Ständeleiter, Unternehmungen, Fürstentum-Reformen, Hanse, Krieg; Zustand in `s.adv27`                                                                                                                        |
 | 47  | `abenteuer-geschichten.js`          | Geschichten im Abenteuermodus: Figuren (`s.adv27.story.cast`, Freunde mit `ADV_TRAITS28`, Rivale mit Einfluss/Beweisen), Ereignisketten (`ADV_STARTS28`, `ADV_FOLLOW28`, fällig über `chains`), Intrigen (`advIntrigue28`), eigene Ereignisart `kind: "adv28"` mit Wirkungen in `ADV_FX28`; Beträge cent-genau über `advPay28`/`advGet28`   |
 | 48  | `optik.js`                          | Optik in beiden Modi: Falten und Epochenkleidung im Porträt (`portraitExtrasV27`, Hook am Ende von `paintPortraitV11`; Schlüssel `portraitKeyV27` im Porträt-Zwischenspeicher), Lebensrückblick (`lifeReview27`, `reviewHighlights27`), Vorfahren mit Bild im Stammbaum (Dynastie-Eintrag um `app`, `g`, `title`, `dress`, `ruler` ergänzt) |
+| 49  | `spielmomente.js`                   | Spielmomente in beiden Modi: Szenen-Rahmen (`MOMENT29.cur`, `m29Start`/`m29Pick`/`m29Show`, Geld erst am Ende über `book`), Turnier (`tourney29`), Heiratsverhandlung (`weddingTalk29`, `s.negotiated29`), mündliche Prüfung (`exam29`), Verhör (Ereignis `kind: "moment29"`, `trial29`, `s.summons29Age`)                                  |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
@@ -110,7 +111,7 @@ Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sic
 
 ## Eine neue Funktion hinzufügen
 
-1. Neue Datei `dist/js/49-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+1. Neue Datei `dist/js/50-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
 2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
 3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
 4. Soll die Funktion Erfolge freischalten, einen Eintrag in `ACHIEVEMENTS` (`js/34-erfolge.js`) ergänzen.
