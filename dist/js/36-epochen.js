@@ -368,6 +368,11 @@ function eraText(l, text) {
     t = t
       .replace(/\bGrundschule\b/g, school.primary)
       .replace(/\bGymnasium\b/g, school.secondary)
+      .replace(
+        /\bdein Abitur\b/g,
+        (/abschluss/i.test(school.exam) ? 'deinen ' : /prüfung$/.test(school.exam) ? 'deine ' : 'dein ') +
+          school.exam,
+      )
       .replace(/\bAbitur\b/g, school.exam);
   if (!hasTech(l, 'car'))
     t = t

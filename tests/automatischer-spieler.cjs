@@ -242,7 +242,44 @@ function play(seed) {
   const FOUNDED = run(
     'typeof ERA_COUNTRIES==="undefined"?{}:Object.fromEntries(Object.entries(ERA_COUNTRIES).map(([k,v])=>[k,v.founded]))',
   );
+  const HIST = run('typeof HIST_EPOCHS26!=="undefined"');
+  // Historisches Leben (Version 26): Epoche, Stand und Herrschaft zufällig, wie im Startformular.
+  const startHistLife = () => {
+    const year = run('HIST_EPOCHS26.map(e=>e.year)').filter((y) => y < 2000),
+      age = [0, 0, 6, 18, 30][Math.floor(rng() * 5)],
+      at = year[Math.floor(rng() * year.length)],
+      pickEstate = ['peasant', 'burgher', 'gentry', 'heir', 'ruler'][Math.floor(rng() * 5)],
+      // Nach 1918 gibt es keine erblichen Herrschaften mehr.
+      estate = at >= 1919 && (pickEstate === 'heir' || pickEstate === 'ruler') ? 'burgher' : pickEstate,
+      ruling = estate === 'heir' || estate === 'ruler',
+      terrs = run(
+        `activeTerrs26(${at}).filter(id=>${ruling ? 'hereditary26(terrAt26(id,' + at + '))' : 'true'})`,
+      ),
+      terr = terrs[Math.floor(rng() * terrs.length)],
+      cfg = {
+        birth: at - (estate === 'ruler' ? Math.max(age, 18) : age),
+        estate,
+        terr,
+        house: ruling ? run(`terrAt26(${JSON.stringify(terr)},${at}).h`) : 'Krämer',
+        alt: rng() < 0.3,
+      },
+      life = {
+        name: 'Testperson ' + Math.floor(rng() * 1000),
+        country: 'DE',
+        city: 'X',
+        cash: 0,
+        age: estate === 'ruler' ? Math.max(age, 18) : age,
+        gender: ['m', 'w'][Math.floor(rng() * 2)],
+      };
+    ctx.__cfg = life;
+    ctx.__hist = cfg;
+    run(
+      'histCreating26=__hist;try{s=newLife(__cfg)}finally{histCreating26=null}ensureLife(s);if(typeof shellMounted!=="undefined")shellMounted=false;view="home";tab="";forceClose();render();',
+    );
+    return 'NEUES HISTORISCHES LEBEN ' + JSON.stringify({ ...cfg, ...life });
+  };
   const startLife = () => {
+    if (HIST && rng() < 0.3) return startHistLife();
     const startYear = rng() < 0.6 ? [1500, 1700, 1800, 1900, 1950, 2000][Math.floor(rng() * 6)] : undefined;
     const countries = COUNTRIES.filter((k) => !startYear || (FOUNDED[k] || 0) <= startYear);
     const cfg = {
@@ -291,7 +328,7 @@ function play(seed) {
       action = options[i];
       tried.set(kind(action), (tried.get(kind(action)) || 0) + 1);
     }
-    if (!action.startsWith('NEUES LEBEN')) {
+    if (!action.startsWith('NEUES ')) {
       ctx.__code = action;
       try {
         run(

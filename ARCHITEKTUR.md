@@ -94,6 +94,8 @@ Folgen für Änderungen:
 | 38  | `wirtschaft-und-finanzen.js`        | Kreditverträge und Sparpläne (`l.finance25`), Krisen (`CRISES25`, `l.crisis25`), Konkurrenz und Übernahmen (`company.rivals25`, `company.bid25`)                                                                                                                          |
 | 39  | `politik-und-koenigshaus.js`        | Regierung/Opposition (`gov.govt25`), Koalitionsverhandlungen (`gov.talks25`, `gov.contract25`), Regierungskrisen (`gov.crisis25`), Staatsbesuche (`l.visits25`), Hofämter (`royal.court25`), Regentschaft (`royal.regency25`), Abdankung                                  |
 | 40  | `familie-beruf-und-rekorde.js`      | Weitere Berufe (`NEW_JOBS25`), Bewerbungs-/Beförderungsgespräche (`interview25`), Familienstammbaum (`familyTree25`), Familienunternehmen (`company.family25`), Staatsbürgerschaft (`l.citizen25`), Lebensrekorde (`lebensmanager-rekorde-v25`), Erfolge „Epochen & Welt“ |
+| 41  | `reich-daten.js`                    | Nur Daten (Version 26): Epochen ab 1000, Typen und Titel, Territorien des Reiches mit Jahreszeilen (`HIST_TERRITORIES26`), Kurfürsten, Kaiserhäuser, Bundesrat, Stände, Namen; mittelalterliche Ergänzungen der Epochendaten                                              |
+| 42  | `historisches-reich.js`             | Historischer Modus (`l.hist26`): Startformular, Staatenwelt (`hist26.w`), Thronfolge, Regentschaft, Kaiserwürde, Epochenwechsel 1806/1918, alternativer Verlauf, Reich-Seite, Karte, Hofchronik, eigene Herrschaft                                                        |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
@@ -102,7 +104,7 @@ Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sic
 
 ## Eine neue Funktion hinzufügen
 
-1. Neue Datei `dist/js/41-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+1. Neue Datei `dist/js/43-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
 2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
 3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
 4. Soll die Funktion Erfolge freischalten, einen Eintrag in `ACHIEVEMENTS` (`js/34-erfolge.js`) ergänzen.

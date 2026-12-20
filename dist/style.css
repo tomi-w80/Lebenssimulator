@@ -5846,3 +5846,112 @@ body {
   color: var(--sub);
   font-size: 12px;
 }
+
+/* Version 26: historischer Modus – Reich, Karte, Chronik */
+.hist-setup .form-grid {
+  grid-template-columns: 1fr 1fr;
+}
+.hist-setup .field:has(#hist26Epoch),
+.hist-setup .field:has(#hist26Estate),
+.hist-setup .field:has(#hist26Terr) {
+  grid-column: 1 / -1;
+}
+.hist-card h2 {
+  margin: 10px 0 4px;
+}
+.hist-home {
+  margin: 0 0 16px;
+}
+.hist-home .button-row,
+.hist-home > button {
+  margin-top: 8px;
+}
+.pill.hist-alt {
+  background: #f6e3c4;
+  color: #6b4a12;
+}
+:root[data-theme='dark'] .pill.hist-alt {
+  background: #4a3a1f;
+  color: #f3d79f;
+}
+.hist-source {
+  margin: 10px 4px 20px;
+  opacity: 0.85;
+}
+.chips26 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.chip26 {
+  border: 1px solid var(--line);
+  background: var(--surface-alt, #f8faf9);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip26.on {
+  background: var(--accent, #147d63);
+  border-color: var(--accent, #147d63);
+  color: #fff;
+}
+:root[data-theme='dark'] .chip26.on {
+  color: #10241f;
+}
+.map26 {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: var(--surface-alt, #f8faf9);
+  border: 1px solid var(--line);
+}
+.map26 text {
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface-alt, #f8faf9);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+.map-dot26 {
+  cursor: pointer;
+}
+.map-dot26.dim circle {
+  opacity: 0.2;
+}
+.chron26 {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.chron26 li {
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.4;
+}
+/* Sechs Bereiche in der unteren Leiste (historischer Modus) passen in eine Zeile. */
+@media (max-width: 900px) {
+  :root .nav-v7:has(> button:nth-child(6)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding-inline: 2px;
+  }
+  :root .nav-v7:has(> button:nth-child(6)) > button {
+    font-size: 8.5px !important;
+    padding-inline: 0;
+  }
+  :root .nav-v7:has(> button:nth-child(6)) .ico {
+    font-size: 21px !important;
+  }
+}

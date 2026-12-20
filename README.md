@@ -1,4 +1,4 @@
-# Lebenssimulator – Version 25
+# Lebenssimulator – Version 26
 
 Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als Progressive Web App (PWA) auf Android.
 Nach dem ersten Aufruf läuft das Spiel auch ohne Internetverbindung.
@@ -30,6 +30,17 @@ Antworten, Bildung, Ruf und Erfahrung), Beförderungsgespräche gegen Konkurrenz
 Uhrmacherin bis zur Klimaforschung. Interaktiver Familienstammbaum mit Vorfahren bis zu den Enkeln, Familienunternehmen
 mit mitarbeitenden Angehörigen und gewählter Nachfolge. Staatsbürgerschaften mit Einbürgerung, Doppelpass (je nach Land
 und Jahr) und Geburtsortprinzip. Persönliche Lebensrekorde über alle Leben hinweg und zehn neue Erfolge.
+
+**Neu in Version 26 – „Zeitalter der Kaiser und Dynastien“, Etappe 1:** Ein eigener historischer Modus
+(📜 _Historisches Leben_ im Startformular) neben dem normalen Leben und der fiktiven Monarchie, die beide unverändert
+bleiben. Start in zehn Epochen von 1000 bis 1950, als Bauer, Bürger, Landadel, Thronfolge oder regierende Herrschaft
+in einem von über 90 Territorien des Reiches; historisch orientierter oder deutlich gekennzeichneter alternativer
+Verlauf. Die Staatenwelt ändert sich Jahr für Jahr (Kurfürsten nach der Goldenen Bulle 1356 und ihre Änderungen,
+Ende des Reiches 1806, Kaiserreich 1871, Ende der Monarchien 1918). Jede Herrschaft hat eine Profilseite mit
+Herrscher, Haus, Bevölkerung, Staatskasse und Thronfolge; dazu eine vereinfachte Karte mit Filtern, eine Hofchronik,
+Thronfolge nach Erbrecht, Regentschaft für Minderjährige und für regierende Spieler eine eigene Herrschaft mit
+getrennter Staatskasse. Bevölkerung, Geld und Personen sind Spielwerte; Gebiete, Titel und Häuser folgen der
+Geschichte in vereinfachter Form.
 
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
