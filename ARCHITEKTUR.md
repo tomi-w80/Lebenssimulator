@@ -11,7 +11,7 @@ dist/                     ← wird ausgeliefert (Docker-Image, Webserver)
   style.css
   sw.js                   ← Service Worker (Offline-Modus)
   manifest.webmanifest, icon-*.png
-  js/01-…30-*.js          ← Spielcode, Nummer = Ladereihenfolge
+  js/01-…33-*.js          ← Spielcode, Nummer = Ladereihenfolge
 tests/                    ← Node-Tests, laufen ohne Browser
 deploy/                   ← Server-Betrieb (nginx, Docker Compose, Watchtower, Caddy)
 .github/workflows/        ← Tests + Docker-Image bei jeder Änderung auf main
@@ -84,10 +84,13 @@ Folgen für Änderungen:
 | 28 | `familien-und-dynastien.js` | Eigenständige Familien, Hochzeiten der Kinder, Enkel |
 | 29 | `koenigliche-ehen.js` | Königliche Partnerwahl, Gemahlschaft, Personalunion |
 | 30 | `kronenuebergabe.js` | Kronenübergabe bei Hochzeit, Herzogtümer |
+| 31 | `reichstag-und-regierung.js` | Reichstag, Minister, Staatsverträge, Hofzeremonien |
+| 32 | `holding-und-firmen.js` | Mehrere Firmen, Holding, getrennte Buchhaltung, Unternehmensnachfolge, Mietmodelle |
+| 33 | `familie-bildung-und-ereignisse.js` | Berufe, Schulen, Internate, Nachhilfe, Abitur, Stipendien, Familienbetreuung, Presse, Ereignisse |
 
 ## Eine neue Funktion hinzufügen
 
-1. Neue Datei `dist/js/31-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+1. Neue Datei `dist/js/34-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
 2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
 3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
 4. `npm run format` und `npm test` ausführen.

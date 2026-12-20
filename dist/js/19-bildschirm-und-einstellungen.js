@@ -466,7 +466,7 @@ function settingsModal() {
       btn('Neues Leben', 'newGameModal()', 'danger', !s) +
       '</div></section><div class="button-row">' +
       btn('Fertig', 'closeModal()', 'primary') +
-      '</div><p class="small">Lebensmanager · Version 22</p>',
+      '</div><p class="small">Lebensmanager · Version 23</p>',
   );
 }
 function newGameModal() {

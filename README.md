@@ -27,7 +27,7 @@ docker run --rm -p 8088:8088 lebenssimulator
 ## Projektstruktur
 
 - `dist/`: die ausgelieferte App – `index.html`, `style.css`, `sw.js` (Offline-Modus), Manifest und Icons
-- `dist/js/01-…30-*.js`: Spielcode, thematisch benannt; die Nummer ist die Ladereihenfolge (siehe `ARCHITEKTUR.md`)
+- `dist/js/01-…33-*.js`: Spielcode, thematisch benannt; die Nummer ist die Ladereihenfolge (siehe `ARCHITEKTUR.md`)
 - `tests/`: automatisierte Tests (Node.js, ohne Browser)
 - `Dockerfile`, `deploy/`: Docker-Image (nginx), Server-Compose mit Watchtower und optionalem Caddy (HTTPS)
 - `.github/workflows/docker.yml`: Tests, Image bauen und nach ghcr.io veröffentlichen
@@ -51,3 +51,5 @@ npm run format       # Code einheitlich formatieren
 ```
 
 Die Tests laufen auch einzeln ohne `npm install`, z. B. `node tests/automatischer-spieler.cjs`.
+
+Alle Wirtschafts-, Bildungs-, Familien- und Staatsregeln sind vereinfachte, fiktive Spielmechaniken.
