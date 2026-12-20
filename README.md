@@ -1,4 +1,4 @@
-# Lebenssimulator – Version 23
+# Lebenssimulator – Version 24
 
 Browserbasierter Lebenssimulator (HTML, CSS und JavaScript), installierbar als Progressive Web App (PWA) auf Android.
 Nach dem ersten Aufruf läuft das Spiel auch ohne Internetverbindung.
@@ -38,6 +38,9 @@ Beim ersten Besuch legt `dist/sw.js` alle Spieldateien im Browser-Cache ab. Onli
 frisch geladen und die Offline-Kopie dabei aktualisiert; ohne Verbindung startet das Spiel aus dem Cache.
 **Wird eine neue Datei in `dist/` angelegt, muss sie in `APP_FILES` in `dist/sw.js` eingetragen werden** –
 `tests/offline-modus.cjs` schlägt sonst fehl.
+
+Erfolge (🏆 oben rechts) sammeln Meilensteine über alle Leben auf einem Gerät, von „Volljährig“ bis
+„Kaiserkrone“.
 
 Spielstände werden im Local Storage des jeweiligen Browsers gespeichert. In den Einstellungen lassen sie sich als
 Datei herunterladen und auf einem anderen Gerät oder unter einer anderen Adresse wieder importieren. Vor dem Import

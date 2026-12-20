@@ -227,6 +227,7 @@ function headerPanel() {
     logo() +
     '</div><div class="right">' +
     actualSaveIndicator() +
+    (typeof achievementButton === 'function' ? achievementButton() : '') + // aus js/34-erfolge.js
     '<button class="ghost settings-trigger" onclick="settingsModal()" aria-label="Einstellungen" title="Einstellungen">⚙</button><button class="ghost" onclick="help()" aria-label="Spielhilfe">ⓘ</button></div></div>' +
     profilePanel()
   );
@@ -463,11 +464,12 @@ function settingsModal() {
       btn('Datei importieren', 'importLifeChooser()', 'secondary') +
       (backup ? btn('Sicherung laden', 'restoreBackupModal()', 'secondary') : '') +
       btn('Spielstände wechseln', 'slotModal()', 'secondary') +
+      btn('🏆 Erfolge', 'achievementsModal()', 'secondary') +
       btn('Schwierigkeit', 'difficultyModal()', 'secondary', !s) +
       btn('Neues Leben', 'newGameModal()', 'danger', !s) +
       '</div></section><div class="button-row">' +
       btn('Fertig', 'closeModal()', 'primary') +
-      '</div><p class="small">Lebensmanager · Version 23</p>',
+      '</div><p class="small">Lebensmanager · Version 24</p>',
   );
 }
 function newGameModal() {
