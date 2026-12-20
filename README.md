@@ -110,6 +110,13 @@ richtige Ton für den jeweiligen Prüfer. Gelegentlich kommt eine **Vorladung** 
 Fragen, ein Verdachtsmesser, mit Fürsprecher oder Anwalt startet man besser. Im Abenteuermodus bringen die
 Momente Ansehen, und auch der Rivale kann dich anzeigen.
 
+**Etappe 5 – Komfort (Abenteuermodus):** Auf der Abenteuer-Karte spult **„⏩ Bis zu 5 Jahre vorspulen“** die Zeit
+vor und trifft Alltagsentscheidungen mit der vernünftigsten Wahl. Er hält an, sobald es wichtig wird: bei
+Geschichten mit Wahl, Intrigen, Vorladungen und anderen Entscheidungen, bei Fortschritt bei den Zielen, bei
+angeschlagener Gesundheit und am Lebensende. Beim ersten Abenteuer führt eine kurze **Einführung** in vier
+Seiten durch Ziele, Fortschritt, Geschichten und Zeit; danach genügt eine Kurzfassung, und über „❓ Einführung“
+auf der Karte lässt sie sich jederzeit wieder öffnen.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

@@ -6600,3 +6600,27 @@ body {
 :root[data-theme='dark'] .m29-lines .bad {
   color: #e39a96;
 }
+
+/* Version 27, Etappe 5: Einführung im Abenteuermodus (js/50-komfort.js) */
+.intro29-list {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.4;
+}
+.intro29-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+.intro29-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.intro29-dots i.on {
+  background: var(--green);
+}
