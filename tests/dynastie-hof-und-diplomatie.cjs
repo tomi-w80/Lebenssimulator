@@ -108,8 +108,11 @@ assert.match(text(D), /Aussicht auf Zustimmung/);
 // Verwandtschaft: gleiches Haus ist ausgeschlossen
 D.run(`s.hist26.w.t['${land}'].r.h='Wettiner'`);
 assert.ok(D.run(`matchCheck26(s,matchByKey26(s,'${key}')).blocked`), 'gleiches Haus: zu nah verwandt');
-D.run(`s.hist26.w.t['${land}'].r.h='Testhaus';s.hist26.w.t['${land}'].rel=-40`);
-assert.ok(D.run(`matchCheck26(s,matchByKey26(s,'${key}')).blocked`), 'verfeindete Häuser');
+// Kandidatin vorher merken: Mit schlechter Beziehung rutscht sie in der Liste (nur neun Plätze) nach hinten.
+D.run(
+  `s.hist26.w.t['${land}'].r.h='Testhaus';globalThis.cand26=matchByKey26(s,'${key}');s.hist26.w.t['${land}'].rel=-40`,
+);
+assert.ok(D.run(`matchCheck26(s,cand26).blocked`), 'verfeindete Häuser');
 D.run(`s.hist26.w.t['${land}'].rel=30`);
 assert.ok(!D.run(`matchCheck26(s,matchByKey26(s,'${key}')).blocked`));
 // Ablehnung
