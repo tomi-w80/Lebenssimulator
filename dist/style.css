@@ -6311,3 +6311,68 @@ body {
 :root[data-theme='dark'] .adv27-bar {
   background: #41555a;
 }
+
+/* V27 Etappe 2: Geschichten im Abenteuermodus */
+.adv28-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+.adv28-opt small {
+  color: var(--sub);
+  font-weight: 400;
+}
+.adv28-cast {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adv28-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.adv28-person > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.adv28-person small {
+  color: var(--sub);
+}
+.adv28-person.rival {
+  border-color: #e0a3a3;
+}
+.adv28-person .button-row {
+  margin: 0;
+}
+.adv28-bar {
+  display: block;
+  height: 7px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+.adv28-bar i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+.adv28-bar.bad i {
+  background: #d76b6b;
+}
+.adv28-bar.gold i {
+  background: #e0b062;
+}
+:root[data-theme='dark'] .adv28-person.rival {
+  border-color: #7a4646;
+}

@@ -84,6 +84,14 @@ Wachen, Verstecke, Seuchen) und „Vom Tellerwäscher zum Millionär“ (Gegenwa
 Betriebskapital und Arztbesuche gehören zu den Abenteuer-Aktionen. Ein Abenteuer-Leben läuft sonst wie ein normales
 Leben weiter.
 
+**Etappe 2 – Geschichten im Abenteuermodus:** Jedes Abenteuer hat jetzt Figuren: einen Weggefährten mit Charakter
+(treu, klug, ehrgeizig oder leichtsinnig) und einen Rivalen mit Namen, dessen Einfluss wächst. Ereignisketten machen
+Entscheidungen folgenreich – der aufgenommene Fremde kommt Jahre später als reicher Mann zurück oder bestiehlt dich,
+ein Darlehen an einen Freund kommt je nach Charakter mit Zinsen zurück oder gar nicht, ein geförderter Schützling
+wird zum Verbündeten, Hilfe nach einem Unglück wird nicht vergessen. Der Rivale spinnt Intrigen (am Fürstenhof als
+Hofintrige gegen die Zufriedenheit im Land); treue oder kluge Freunde warnen dich. Man kann Beweise sammeln, den
+Rivalen bloßstellen oder sich mit ihm versöhnen. Alle Figuren sind erfunden. Der Normalmodus bleibt unverändert.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
