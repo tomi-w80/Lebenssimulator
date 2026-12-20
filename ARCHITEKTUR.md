@@ -98,6 +98,7 @@ Folgen für Änderungen:
 | 42  | `historisches-reich.js`             | Historischer Modus (`l.hist26`): Startformular, Staatenwelt (`hist26.w`), Thronfolge, Regentschaft, Kaiserwürde, Epochenwechsel 1806/1918, alternativer Verlauf, Reich-Seite, Karte, Hofchronik, eigene Herrschaft                                                        |
 | 43  | `kaiserwahl-und-reichstag.js`       | Königswahl in neun Schritten (`hist26.w.el`), Krönung, Kaiserhof (`w.emp`: Reichsfinanzen, Ämter, Rangerhöhung), Reichstag mit drei Kollegien (`w.rt`, Reichschronik `hist26.rt`), Kaiserreich 1871 (Kanzler, Bundesrat, Laufbahn `hist26.kr`)                            |
 | 44  | `dynastie-hof-und-diplomatie.js`    | Prinzenerziehung (`hist26.edu26`), Heiratsverhandlungen mit Prüfungen, Erbansprüche (`claims26`) und Personalunion (`unions26`, getrennte Kassen), Herrscherliste der Familie (`rulers26`), Diplomatie (`dip26`, `pacts26`), Hofstaat (`court26`), Schlösser (`castles26`, `res26`) |
+| 45  | `geschichte-und-bildung.js`         | Historische Ereignisse (`HIST_EVENTS26`, `hist26.ev26`), Bekenntnisse (`CONF26`, `conf26`), alternativer Verlauf (`hist26.alt26`, `inst26`, stets „Fiktiv“), Universitäten nach Jahr (`HIST_UNIS26`), Lehre vor 1869, Abdankung, Firmen in der Hofchronik |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
@@ -106,7 +107,7 @@ Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sic
 
 ## Eine neue Funktion hinzufügen
 
-1. Neue Datei `dist/js/45-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+1. Neue Datei `dist/js/46-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
 2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
 3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
 4. Soll die Funktion Erfolge freischalten, einen Eintrag in `ACHIEVEMENTS` (`js/34-erfolge.js`) ergänzen.

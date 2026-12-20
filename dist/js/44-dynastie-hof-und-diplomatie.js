@@ -571,6 +571,10 @@ function heirsForFam26(l, dead, t) {
       { id: 'me', gender: l.gender, age: l.age, name: l.name },
       ...l.family.filter((p) => p.role === 'sibling' && p.alive),
     ].sort((a, b) => b.age - a.age);
+  else if (dead && dead.role === 'child')
+    list = l.family
+      .filter((p) => p.role === 'grandchild' && p.parent === dead.id && p.alive)
+      .sort((a, b) => b.age - a.age);
   else if (dead && dead.role === 'sibling')
     list = l.family.filter((p) => p.role === 'nephew' && p.alive).sort((a, b) => b.age - a.age);
   return order(list);
@@ -582,7 +586,7 @@ function famLandsYear26(l) {
   for (const id of Object.keys(h.w.t)) {
     const st = h.w.t[id],
       t = terrAt26(id, y);
-    if (!t || !st?.r?.fam || id === h.terr) continue;
+    if (!t || !st?.r?.fam || (id === h.terr && ['heir', 'child'].includes(h.role))) continue;
     const p = l.family.find((x) => x.id === st.r.fam);
     if (p?.alive) continue;
     const snap = st.r.snap || {
@@ -742,7 +746,7 @@ function dynastyModal26() {
         ? '<h3>Erbansprüche</h3><p class="small">' +
           Object.entries(h.claims26)
             .filter(([id]) => terrAt26(id, y))
-            .map(([id, c]) => esc(terrAt26(id, y).n) + ' (über ' + esc(c.n) + ')')
+            .map(([id, c]) => esc(terrName26(id, y)) + ' (über ' + esc(c.n) + ')')
             .join(', ') +
           '</p>'
         : '') +
@@ -750,7 +754,7 @@ function dynastyModal26() {
         ? '<h3>Familienbündnisse</h3><p class="small">' +
           h.allies26
             .filter((id) => terrAt26(id, y))
-            .map((id) => esc(terrAt26(id, y).n))
+            .map((id) => esc(terrName26(id, y)))
             .join(', ') +
           '</p>'
         : '') +
