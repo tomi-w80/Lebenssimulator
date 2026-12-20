@@ -25,6 +25,12 @@ Staatsbesuche in die Staaten der jeweiligen Epoche mit Gegenbesuchen, Hofämter 
 ihrer Zeit, z. B. Hofnarr bis 1790), Regentschaft für minderjährige Monarchen, Abdankung zugunsten eines gewählten
 Kindes und Thronverzicht.
 
+**Etappe 5 – Familie, Beruf, Auswanderung und Rekorde:** Bewerbungsgespräche mit drei Fragen je Epoche (Ergebnis aus
+Antworten, Bildung, Ruf und Erfahrung), Beförderungsgespräche gegen Konkurrenz und neun weitere Berufe von der
+Uhrmacherin bis zur Klimaforschung. Interaktiver Familienstammbaum mit Vorfahren bis zu den Enkeln, Familienunternehmen
+mit mitarbeitenden Angehörigen und gewählter Nachfolge. Staatsbürgerschaften mit Einbürgerung, Doppelpass (je nach Land
+und Jahr) und Geburtsortprinzip. Persönliche Lebensrekorde über alle Leben hinweg und zehn neue Erfolge.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
