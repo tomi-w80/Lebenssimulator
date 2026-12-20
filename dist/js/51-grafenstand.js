@@ -4,8 +4,8 @@
  *   Grafschaftseinnahmen aus dem Kammergut (Domänen, Forste, Mühlen, Zehnt) ins Privatvermögen – zusätzlich
  *   zur Zivilliste. Die Steuern bleiben in der Staatskasse. Ein Reichsgraf ohne Grafschaft lebt von Gütern
  *   und Lehen. Beides sind Spielwerte, keine exakten historischen Zahlen.
- * - Titel der Kinder: Erbgraf/Erbgräfin für den Erben, sonst Graf/Gräfin; darunter Freiherr/Freiin und
- *   Edler/Edle – je nach erreichter Stufe der Eltern.
+ * - Titel der Kinder: Erbgraf für den Erben, weitere Söhne als Kind Junggraf, ab 18 Graf; Töchter
+ *   unverheiratet Komtess, verheiratet Gräfin; darunter Freiherr/Freiin und Edler/Edle.
  * Zustand: l.hist26.kammer27 = true, sobald die Familie im Abenteuer eine Grafschaft erworben hat. Der
  * Merker bleibt beim Generationswechsel erhalten (hist26 wird an das Kind weitergegeben).
  */
@@ -65,16 +65,24 @@ yearAdvance = function (l, ...args) {
 };
 
 // --- Titel der Kinder ---
+// Grafenkinder: Erbe = Erbgraf; weitere Söhne als Kind Junggraf, ab 18 Graf;
+// Töchter unverheiratet Komtess, nach der Hochzeit Gräfin.
+function countKid27(p, by) {
+  if (p.gender === 'w') return (p.married26 || p.spouse ? 'Gräfin' : 'Komtess') + by;
+  return (p.age < 18 ? 'Junggraf' : 'Graf') + by;
+}
 function childTitle27(l, p) {
   if (p.role !== 'child' || !grafLine27(l)) return '';
   const t = myCounty27(l),
     w = p.gender === 'w';
   if (t) {
     const heir = myHeirs26(l, t)[0];
-    return p.alive && heir?.id === p.id ? heirTitle26(t, p.gender, histYear26(l)) : kidTitle26(t, p.gender);
+    return p.alive && heir?.id === p.id
+      ? heirTitle26(t, p.gender, histYear26(l))
+      : countKid27(p, ' von ' + shortName26(t.n));
   }
   const r = l.adv27?.id === 'bauer' ? advRung27(l) : 0;
-  if (r >= 5) return w ? 'Gräfin' : 'Graf';
+  if (r >= 5) return countKid27(p, '');
   if (r >= 4) return w ? 'Freiin' : 'Freiherr';
   if (r >= 2) return w ? 'Edle' : 'Edler';
   return '';

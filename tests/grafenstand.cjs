@@ -1,6 +1,7 @@
 // Version 27.1: Grafenstand im Abenteuermodus (js/51-grafenstand.js) – Kammergut-Einkünfte für den regierenden
 // Grafen (ein Viertel der Grafschaftseinnahmen, getrennt von der Staatskasse), Güter und Lehen für den
-// Reichsgrafen ohne Grafschaft, Titel der Kinder nach Stand der Eltern. Andere Modi bleiben unverändert.
+// Reichsgrafen ohne Grafschaft, Titel der Kinder nach Stand der Eltern
+// (Erbgraf, Junggraf/Graf, Komtess/Gräfin, Freiherr/Freiin, Edler/Edle). Andere Modi bleiben unverändert.
 const assert = require('assert');
 const { device } = require('./hilfen/geraet.cjs');
 
@@ -41,7 +42,7 @@ assert.ok(!year(D).some((f) => /Kammergut|Lehen/.test(f.label)), 'Bauer bekommt 
 assert.equal(D.run(`role(s.family.find(p=>p.id==='${k0}'))`), 'Sohn');
 
 // --- 2. Titel der Kinder auf der Ständeleiter ---
-const titles = { 2: ['Edler', 'Edle'], 4: ['Freiherr', 'Freiin'], 5: ['Graf', 'Gräfin'] };
+const titles = { 2: ['Edler', 'Edle'], 4: ['Freiherr', 'Freiin'], 5: ['Junggraf', 'Komtess'] };
 for (const [rung, [m, w]] of Object.entries(titles)) {
   D = start('bauer');
   climb(D, +rung);
@@ -98,8 +99,21 @@ const son = kid(D, 'm', 6),
   dau = kid(D, 'w', 8);
 const short = D.run('shortName26(myTerr26(s).n)');
 assert.equal(D.run(`role(s.family.find(p=>p.id==='${son}'))`), 'Sohn · Erbgraf von ' + short);
-assert.equal(D.run(`role(s.family.find(p=>p.id==='${son2}'))`), 'Sohn · Graf von ' + short);
-assert.equal(D.run(`role(s.family.find(p=>p.id==='${dau}'))`), 'Tochter · Gräfin von ' + short);
+assert.equal(D.run(`role(s.family.find(p=>p.id==='${son2}'))`), 'Sohn · Junggraf von ' + short);
+assert.equal(D.run(`role(s.family.find(p=>p.id==='${dau}'))`), 'Tochter · Komtess von ' + short);
+D.run(`s.family.find(p=>p.id==='${son}').age=30;s.family.find(p=>p.id==='${son2}').age=20`);
+assert.equal(
+  D.run(`role(s.family.find(p=>p.id==='${son2}'))`),
+  'Sohn · Graf von ' + short,
+  'erwachsen: Graf',
+);
+D.run(`s.family.find(p=>p.id==='${dau}').married26={n:'Hans von Mansfeld'}`);
+assert.equal(
+  D.run(`role(s.family.find(p=>p.id==='${dau}'))`),
+  'Tochter · Gräfin von ' + short,
+  'verheiratet: Gräfin',
+);
+D.run(`s.family.find(p=>p.id==='${son2}').age=4;delete s.family.find(p=>p.id==='${dau}').married26`);
 
 // --- 6. Auch nach dem Ende des Abenteuers und in der nächsten Generation ---
 assert.ok(D.run('!!s.adv27.end'), 'Abenteuer mit der Grafschaft geschafft');
