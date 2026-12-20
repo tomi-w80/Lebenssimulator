@@ -52,6 +52,12 @@ function financialReport() {
       ['Investitionsportfolio', fmt(f.invest)],
       ['Immobilien & Fahrzeuge', fmt(f.assets)],
       ['Jahresbrutto', fmt(f.gross)],
+      ...(f.totalGross27 !== undefined
+        ? [
+            ['Dein Jahresbrutto gesamt (mit Herrschaft)', fmt(f.ownGross27)],
+            ['Jahres-Gesamtbrutto Haushalt', fmt(f.totalGross27)],
+          ]
+        : []),
       ['Geschätztes Jahresnetto', fmt(f.net)],
       ['Geschätztes Monatsnetto', fmt(f.net / 12)],
       ['Abgabensatz im Spiel', Math.round(f.tax * 1000) / 10 + ' %'],
