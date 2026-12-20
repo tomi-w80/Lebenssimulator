@@ -20,6 +20,7 @@ const hist = (cfg, life = {}) => {
       `histCreating26=null;ensureLife(s);s.event=null;s.eventQueue=[];render();forceClose()`,
   );
   assert.ok(!D.run('!!s.adv27'), 'Normalmodus');
+  D.run('s.cash=price(s,5e6)'); // Hochzeiten kosten Geld – das Startvermögen ist zufällig
   return D;
 };
 const year = (D) =>

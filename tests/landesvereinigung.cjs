@@ -25,10 +25,10 @@ const count = (g = 'm') => {
   assert.ok(D.run('iRule26(s)'));
   return D;
 };
-// Eine heiratsfähige Tochter in einem bestimmten Land anlegen (feste Testfigur, unabhängig vom Zufall)
+// Eine heiratsfähige Tochter in einem bestimmten Land anlegen (feste Testfigur und Beziehung, unabhängig vom Zufall)
 const bride = (D, tid, age = 29, g = 'w') =>
   D.run(
-    `(()=>{const st=s.hist26.w.t['${tid}'];const y=eraYear(s);st.r={n:'Karl',g:'m',b:y-57,h:'Testhaus',k:[]};delete st.r.me;delete st.r.fam;st.r.k.push({n:'Agnes',g:'${g}',b:y-${age}});return 'k:${tid}:0'})()`,
+    `(()=>{const st=s.hist26.w.t['${tid}'];const y=eraYear(s);st.r={n:'Karl',g:'m',b:y-57,h:'Testhaus',k:[]};st.rel=40;delete st.r.me;delete st.r.fam;st.r.k.push({n:'Agnes',g:'${g}',b:y-${age}});return 'k:${tid}:0'})()`,
   );
 const find = (D, cond) =>
   D.run(
