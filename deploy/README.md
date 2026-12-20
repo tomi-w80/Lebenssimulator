@@ -25,7 +25,7 @@ Die Dienste liegen unter `/root/docker/<dienst>`; die Compose-Datei direkt aus d
 
 ```sh
 mkdir -p /root/docker/lebenssimulator && cd /root/docker/lebenssimulator
-# Variante A und C:
+# Variante A, C und D:
 curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/tomi-w80/Lebenssimulator/main/deploy/docker-compose.yml
 curl -fsSLO https://raw.githubusercontent.com/tomi-w80/Lebenssimulator/main/deploy/Caddyfile
 # Variante B (Nginx Proxy Manager):
@@ -65,7 +65,21 @@ In Nginx Proxy Manager unter *Hosts → Proxy Hosts → Add Proxy Host*:
   Forward Port `8088`, „Block Common Exploits“ an
 - **SSL:** „Request a new SSL Certificate“, „Force SSL“ und „HTTP/2 Support“ an
 
-**Variante C – anderer Reverse-Proxy direkt auf dem Server (nginx, Caddy, Traefik ohne Docker):**
+**Variante C – Reverse-Proxy auf einem anderen Rechner im Netz (z. B. 192.168.0.1 → 192.168.0.13:8088):**
+
+Die App muss dann auf der Netzwerkadresse des Docker-Servers lauschen, nicht nur auf `127.0.0.1`:
+
+```sh
+cd /root/docker/lebenssimulator
+echo "APP_BIND=192.168.0.13" > .env
+docker compose up -d
+```
+
+Im Reverse-Proxy `lebenssimulator.warnecke.cloud` mit HTTPS auf `http://192.168.0.13:8088` weiterleiten.
+Der Docker-Server sollte eine feste IP-Adresse haben; ändert sie sich, startet der Container nicht mehr
+(dann `APP_BIND=0.0.0.0` – lauscht auf allen Adressen des Servers).
+
+**Variante D – anderer Reverse-Proxy direkt auf dem Docker-Server (nginx, Caddy, Traefik ohne Docker):**
 
 ```sh
 cd /root/docker/lebenssimulator
