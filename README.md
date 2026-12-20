@@ -63,6 +63,17 @@ Bankett, Handelsabkommen, Kulturaustausch, Vermittlung, Heiratsbündnis, Wahlzus
 Jahr), stellen Hofstaat mit Kompetenz, Loyalität und Gehalt ein und verwalten Schlösser je nach Epoche (Burg,
 Renaissance-, Barockschloss …) mit Zustand, Unterhalt, Prestige, Gärten und neuen Anlagen.
 
+**Etappe 4 – Geschichte, Glaube und Bildung:** Im historisch orientierten Verlauf treten bedeutende Ereignisse zu
+ihrer Zeit ein – von der Pest 1348 über Reformation, Bauernkrieg, Augsburger Religionsfrieden, Dreißigjährigen
+Krieg und Westfälischen Frieden bis zu Revolutionen, Weltkriegen und Wiedervereinigung – mit Folgen für die
+betroffenen Länder, Gesundheit und Besitz. Ab 1517 haben Länder ein (vereinfachtes) Bekenntnis; ab 1555 bestimmt der
+Landesherr den Glauben seines Landes, das beeinflusst Ehen und Diplomatie. Im alternativen Verlauf bleiben reale
+Ereignisse aus; stattdessen gibt es erfundene, stets mit „Fiktiv“ gekennzeichnete Entwicklungen (z. B. das Reich
+besteht über 1806 hinaus) und als Kaiser neue Institutionen. Bildung nach Epoche: Kloster- und Domschulen, Lehre bei
+Zunftmeistern bis zur Gewerbefreiheit 1869, Universitäten nach Gründungs- und Schließungsjahr, Frauenstudium ab 1900,
+Studiengänge erst ab ihrer Einführung. Herrscher können zugunsten eines volljährigen Kindes abdanken; die Hofchronik
+verzeichnet zusätzlich Firmengründungen.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

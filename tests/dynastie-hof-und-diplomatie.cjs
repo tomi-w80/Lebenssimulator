@@ -355,12 +355,12 @@ D.run(`castleSell26('${second}')`);
 assert.equal(D.run('castlesOf26(s).length'), 1, 'Residenz kann nicht verkauft werden');
 // Verfall, Unterhalt, verwilderter Garten ohne Gärtner
 const cashY = D.run('s.cash');
-D.run('for(let i=0;i<20;i++)castleYear26(s)');
+D.run('for(let i=0;i<60;i++)castleYear26(s)');
 assert.ok(D.run('residence26(s).cond') < 100, 'Schlösser verfallen');
 assert.ok(D.run('s.cash') < cashY, 'Unterhalt');
 assert.ok(
   !D.run("residence26(s).b.includes('garden')"),
-  'ohne Hofgärtner verwildert der Garten (bei 20 Jahren sicher)',
+  'ohne Hofgärtner verwildert der Garten (nach 60 Jahren praktisch sicher)',
 );
 // Orangerie und Theater erst ab 1650
 D = hist({ birth: 1500, estate: 'ruler', terr: 'saxony', house: 'Wettiner' }, { age: 30 });

@@ -50,6 +50,23 @@ const HIST_BURGHERS26 = [
 
 const isHist26 = (l) => !!l?.hist26;
 const histYear26 = (l) => (l?.hist26?.alt ? Math.min(eraYear(l), l.hist26.start) : eraYear(l));
+// "im Herzogtum …", "in der Grafschaft …", "in der Freien Reichsstadt …".
+const FEM_TERR26 =
+  /^(Mark|Pfalzgrafschaft|Kurpfalz|Grafschaft|Markgrafschaft|Landgrafschaft|Herrschaft|Reichsabtei|Reichsstadt|Freie)\b/;
+const NEUT_TERR26 =
+  /^(Herzogtum|Königreich|Erzherzogtum|Kurfürstentum|Erzstift|Großherzogtum|Fürstentum|Reichsstift|Hochstift|Fürststift|Reichsland|Kaiserreich|Bistum|Erzbistum)\b/;
+function inTerr26(n) {
+  if (NEUT_TERR26.test(n)) return 'im ' + n;
+  if (FEM_TERR26.test(n)) return 'in der ' + n.replace(/^Freie /, 'Freien ');
+  return 'in ' + n;
+}
+// Name eines Gebiets, auch wenn es im Jahr schon aufgelöst ist (letzter bekannter Name).
+function terrName26(id, year) {
+  const t = terrAt26(id, year);
+  if (t) return t.n;
+  const rows = HIST_DEF26[id]?.rows || [];
+  return (rows.filter((r) => r.y <= year).pop() || rows[0])?.n || id;
+}
 function terrAt26(id, year) {
   const d = HIST_DEF26[id];
   if (!d) return null;
@@ -329,8 +346,8 @@ function successor26(l, id, t, year, reason) {
   if (law === 'elective') {
     next = makeRuler26(l, t, year);
     text =
-      'Neue Wahl in ' +
-      t.n +
+      'Neue Wahl ' +
+      inTerr26(t.n) +
       ': ' +
       rulerName26(next) +
       ' wird ' +
@@ -358,8 +375,8 @@ function successor26(l, id, t, year, reason) {
       text = extinct
         ? 'Die herrschende Linie (' +
           houseLabel26(old?.h) +
-          ') stirbt in ' +
-          t.n +
+          ') stirbt ' +
+          inTerr26(t.n) +
           ' aus. Das Erbe fällt an ' +
           houseTo26(next.h) +
           '.'
@@ -1431,7 +1448,7 @@ function empireModal26() {
         ? '<h3>Bundesrat</h3><p class="small">' +
           Object.entries(HIST_BUNDESRAT26)
             .filter(([id]) => w.t[id])
-            .map(([id, v]) => esc(shortName26(terrAt26(id, y).n)) + ' ' + v)
+            .map(([id, v]) => esc(shortName26(terrName26(id, y))) + ' ' + v)
             .join(' · ') +
           ' · übrige Staaten je 1</p>'
         : '') +
@@ -1553,7 +1570,7 @@ function histProgram26(k) {
   st.tr -= cost;
   for (const [key, v] of Object.entries(p[4])) st[key] = clamp(st[key] + v);
   s.used['p26' + k] = true;
-  chron26(s, p[1], p[2] + ' in ' + t.n + '.', true);
+  chron26(s, p[1], p[2] + ' ' + inTerr26(t.n) + '.', true);
   myRealmModal26();
   finish(p[2] + ': beschlossen.');
 }

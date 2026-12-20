@@ -187,7 +187,7 @@ function voters26(l) {
   if (ok.length >= 5) return ok;
   return Object.keys(w.t)
     .filter((id) => ['kingdom', 'duchy', 'principality', 'church'].includes(typeOf26(terrAt26(id, y)).group))
-    .sort((a, b) => terrAt26(b, y).w - terrAt26(a, y).w)
+    .sort((a, b) => (terrAt26(b, y)?.w || 0) - (terrAt26(a, y)?.w || 0))
     .slice(0, 7);
 }
 function canRun26(l) {
@@ -230,7 +230,7 @@ function startElection26(l, year, reason) {
     add(npcCandidate26(l, data[2]), { hist: true });
   for (const c of cands) if (!h.alt && data?.[1] && c.house === data[1]) c.hist = true;
   // 3. Die mächtigsten übrigen Fürsten
-  const pool = [...new Set([...voters, ...Object.keys(w.t).filter((id) => terrAt26(id, y).w >= 55)])]
+  const pool = [...new Set([...voters, ...Object.keys(w.t).filter((id) => (terrAt26(id, y)?.w || 0) >= 55)])]
     .map((id) => npcCandidate26(l, id))
     .filter((c) => c && !c.me)
     .sort((a, b) => b.inf - a.inf);
@@ -848,7 +848,7 @@ function kaiserElevateModal26() {
       (list.length
         ? list
             .map((id) =>
-              simpleItem('🎖️', terrAt26(id, y).n, rulerName26(w.t[id].r), "kaiserElevate26('" + id + "')"),
+              simpleItem('🎖️', terrName26(id, y), rulerName26(w.t[id].r), "kaiserElevate26('" + id + "')"),
             )
             .join('')
         : '<p class="small">Keine Grafschaft wartet auf eine Rangerhöhung.</p>') +
@@ -1062,7 +1062,7 @@ function reichstagModal26() {
   const billCard = (b, action, label) => {
     const top = Object.values(m)
       .flat()
-      .sort((a, c) => terrAt26(c, y).w - terrAt26(a, y).w)
+      .sort((a, c) => (terrAt26(c, y)?.w || 0) - (terrAt26(a, y)?.w || 0))
       .slice(0, 5);
     const yes = Object.values(m)
         .flat()
@@ -1088,7 +1088,7 @@ function reichstagModal26() {
       ' % · ' +
       top
         .map(
-          (id) => shortName26(terrAt26(id, y).n) + (billLean26(s, id, b, false) > 0 ? ' dafür' : ' dagegen'),
+          (id) => shortName26(terrName26(id, y)) + (billLean26(s, id, b, false) > 0 ? ' dafür' : ' dagegen'),
         )
         .join(', ') +
       '</span>' +
