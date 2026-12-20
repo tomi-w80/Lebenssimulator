@@ -504,7 +504,7 @@ const TRIP_LEVELS = [
   ['Komfortreise', 1600, 12],
   ['Luxusurlaub', 6000, 20],
 ];
-vacationModal = function () {
+function vacationModal() {
   if (s.age < 18 || s.used.vacation) return;
   modal(
     'Reise planen',
@@ -523,7 +523,7 @@ vacationModal = function () {
       btn('Buchen', 'bookTrip()', 'primary'),
   );
   previewTrip();
-};
+}
 function tripPlan() {
   const dest = COUNTRIES[$('#vacdest')?.value],
     lv = TRIP_LEVELS[Number($('#tripLevel')?.value)],

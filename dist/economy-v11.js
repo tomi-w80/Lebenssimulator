@@ -203,10 +203,9 @@ financeSnapshot = function (l) {
   f.tax = f.gross > 0 ? (f.gross - f.net) / f.gross : 0;
   return f;
 };
-const oldModelTaxV11 = modeledTax;
-modeledTax = function (l) {
+function modeledTax(l) {
   return taxRateV11(l, grossPay(l), jobTaxKindV11(l));
-};
+}
 const oldMoneyV11 = moneyView;
 moneyView = function () {
   const t = tab || 'overview';

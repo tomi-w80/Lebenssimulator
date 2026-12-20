@@ -11,9 +11,6 @@ function setTheme(mode) {
   } catch (e) {}
 }
 setTheme(colorMode);
-function toggleTheme() {
-  setTheme(colorMode === 'dark' ? 'light' : 'dark');
-}
 const originalSetup = setup;
 let specialTalent = 'none',
   setupAttributes = null;
@@ -223,107 +220,6 @@ yearAdvance = function (l, opts = {}) {
     }
   }
 };
-const PET_TYPES = [
-  ['🐇', 'Kaninchen', 160, 600, 10],
-  ['🐈', 'Katze', 250, 850, 17],
-  ['🐕', 'Hund', 380, 1200, 14],
-  ['🐦', 'Wellensittich', 80, 240, 9],
-  ['🐠', 'Fische', 90, 250, 6],
-];
-function petPage() {
-  return (
-    '<div class="card"><div class="section-title"><h2>Haustiere</h2><span class="pill">' +
-    s.pets.filter((p) => p.alive).length +
-    ' Tiere</span></div><p class="muted" style="margin-bottom:15px">Adoptiere ein Haustier und kümmere dich darum. Tiere werden mit dir älter.</p>' +
-    (s.pets.length
-      ? '<div class="list">' +
-        s.pets
-          .map(
-            (p) =>
-              '<div class="club-card"><div class="club-heading"><span class="item-icon">' +
-              p.icon +
-              '</span><div><h3>' +
-              esc(p.name) +
-              '</h3><p class="small">' +
-              p.type +
-              ' · ' +
-              p.age +
-              ' Jahre · ' +
-              (p.alive ? 'Lebt' : 'Verstorben') +
-              '</p></div></div>' +
-              meter('Gesundheit', p.health) +
-              meter('Zufriedenheit', p.happy) +
-              (p.alive
-                ? '<div class="button-row">' +
-                  btn('Pflegen', "carePet('" + p.id + "',false)", 'primary', !!s.used['care' + p.id]) +
-                  btn('Spielen', "carePet('" + p.id + "',true)", 'secondary', !!s.used['play' + p.id]) +
-                  '</div>'
-                : '') +
-              '</div>',
-          )
-          .join('') +
-        '</div>'
-      : '<div class="empty">Du hast noch keine Haustiere.</div>') +
-    '<div class="button-row" style="margin-top:15px">' +
-    btn(
-      'Haustier adoptieren',
-      'petModal()',
-      'primary',
-      s.age < 6 || s.pets.filter((x) => x.alive).length >= 5,
-    ) +
-    '</div></div>'
-  );
-}
-function petModal() {
-  modal(
-    'Tierheim & Tiervermittlung',
-    '<p>Wähle ein Haustier aus.</p><div class="list">' +
-      PET_TYPES.map(([icon, name, fee, cost], i) =>
-        row(
-          icon,
-          name,
-          'Adoptionsgebühr ' + fmt(price(s, fee)) + ' · Pflege ' + fmt(price(s, cost)) + '/Jahr',
-          'adoptPetModal(' + i + ')',
-          'Ansehen',
-          s.age >= 18 && s.cash < price(s, fee),
-        ),
-      ).join('') +
-      '</div><p class="small">Unter 18 übernehmen deine Eltern die modellierten Kosten.</p>',
-  );
-}
-function adoptPetModal(i) {
-  const a = PET_TYPES[i];
-  if (!a) return;
-  modal(
-    'Adoption · ' + a[1],
-    '<div class="field"><label>Name</label><input id="petname" maxlength="35" placeholder="Name des Tieres"></div><p>Du übernimmst die Verantwortung für dein Haustier.</p>' +
-      btn('Adoptieren', 'adoptPet(' + i + ')', 'primary'),
-  );
-}
-function adoptPet(i) {
-  const a = PET_TYPES[i];
-  if (!a || s.age < 6 || s.pets.filter((p) => p.alive).length >= 5) return;
-  const fee = price(s, a[2]);
-  if (s.age >= 18 && s.cash < fee) return;
-  const n = $('#petname').value.trim().slice(0, 35) || pick(['Milo', 'Nala', 'Flocke', 'Luna', 'Klopfer']);
-  if (s.age >= 18) spend(s, fee, 'Haustieradoption');
-  s.pets.push({
-    id: id(),
-    name: n,
-    type: a[1],
-    icon: a[0],
-    age: 0,
-    health: 93,
-    happy: 87,
-    alive: true,
-    cost: a[3],
-    maxAge: a[4] + rand(-2, 2),
-  });
-  changeStat('happy', 8);
-  addLog(s, 'Du hast ein Haustier adoptiert: ' + n + ' (' + a[1] + ').', 'Haustier', 'good');
-  forceClose();
-  finish('Willkommen, ' + n + '!');
-}
 function carePet(pid, play) {
   const key = (play ? 'play' : 'care') + pid,
     p = s.pets.find((x) => x.id === pid && x.alive);
@@ -478,53 +374,6 @@ const GOODS = [
   ['⌚', 'Luxusuhr', 6500],
   ['🖼️', 'Kunstsammlung', 12500],
 ];
-function shoppingPage() {
-  return (
-    '<div class="card"><h2>Einkaufen</h2><div class="list" style="margin-top:15px">' +
-    GOODS.map(([ico, n, val], i) =>
-      row(ico, n, fmt(price(s, val)), 'buyGoods(' + i + ')', 'Kaufen', s.age < 10 || s.cash < price(s, val)),
-    ).join('') +
-    '</div></div><div class="card"><h2>Deine Gegenstände</h2>' +
-    (s.items.length
-      ? '<div class="list" style="margin-top:15px">' +
-        s.items.map((a) => row(a.icon, esc(a.name), fmt(a.price) + ' · ' + a.year)).join('') +
-        '</div>'
-      : '<div class="empty">Noch keine Gegenstände.</div>') +
-    '</div>'
-  );
-}
-function buyGoods(i) {
-  const a = GOODS[i];
-  if (!a || s.age < 10 || s.cash < price(s, a[2])) return;
-  modal(
-    'Kaufen · ' + a[1],
-    '<p>Preis: ' +
-      fmt(price(s, a[2])) +
-      '</p>' +
-      btn('Kauf bestätigen', 'confirmGoods(' + i + ')', 'primary'),
-  );
-}
-function confirmGoods(i) {
-  const a = GOODS[i],
-    fee = price(s, a[2]);
-  if (s.cash < fee) return;
-  spend(s, fee, a[1]);
-  s.items.push({ id: id(), icon: a[0], name: a[1], price: fee, year: birthYear(s) });
-  changeStat('happy', 4);
-  addLog(s, 'Du hast ' + a[1] + ' gekauft.', 'Besitz', 'good');
-  forceClose();
-  finish('Gekauft.');
-}
-function childInheritance(l, pid) {
-  const children = l.family.filter((p) => p.alive && p.role === 'child'),
-    estate = Math.max(0, netWorth(l)),
-    chosen = l.family.find((p) => p.id === l.will && p.alive);
-  if (!children.length) return 0;
-  if (!chosen) return Math.round(estate / children.length);
-  if (chosen.role === 'child' && children.length === 1) return estate;
-  if (chosen.id === pid) return Math.round(estate * 0.7);
-  return Math.round((estate * 0.3) / Math.max(1, children.length - (chosen.role === 'child' ? 1 : 0)));
-}
 function willModal() {
   if (s.age < 18) return;
   const heirs = s.family.filter(
@@ -618,42 +467,3 @@ function activityNav() {
     '</div>'
   );
 }
-const oldRender3 = render;
-render = function () {
-  oldRender3();
-  if (!s) return;
-  const head = document.querySelector('.topbar .right');
-  if (head?.insertAdjacentHTML)
-    head.insertAdjacentHTML(
-      'beforeend',
-      '<button class="ghost theme-switch" onclick="toggleTheme()" aria-label="Hell/Dunkel umschalten">☀</button>',
-    );
-  const profile = document.querySelector('.profile');
-  if (profile?.insertAdjacentHTML)
-    profile.insertAdjacentHTML(
-      'afterend',
-      '<div class="mobile-stats">' +
-        [
-          ['❤️', 'Gesundheit', s.health],
-          ['☺', 'Glück', s.happy],
-          ['📖', 'Bildung', s.edu],
-          ['✨', 'Aussehen', s.looks],
-        ]
-          .map(
-            ([ico, lab, v]) =>
-              '<div class="mobile-stat"><span>' +
-              ico +
-              ' ' +
-              lab +
-              '</span><strong>' +
-              v +
-              '%</strong><div class="progress color-meter ' +
-              gradeColor(v) +
-              '"><i style="width:' +
-              v +
-              '%"></i></div></div>',
-          )
-          .join('') +
-        '</div>',
-    );
-};

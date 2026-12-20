@@ -142,7 +142,7 @@ function saveAgreement() {
   forceClose();
   finish('Vereinbarung gespeichert.');
 }
-confirmWedding = function (i) {
+function confirmWedding(i) {
   const w = WEDDINGS[i],
     p = currentPartner();
   if (!w || !adultsTogether() || !s.engaged || s.married || s.cash < price(s, w.cost) || p.relation < 74)
@@ -163,8 +163,8 @@ confirmWedding = function (i) {
       btn('Zurück', 'weddingModal()') +
       '<p class="small">Bei geschützten Anfangseinlagen wird ein späterer Überschuss halbiert; ist weniger Geld vorhanden, werden Anfangseinlagen verhältnismäßig aufgeteilt. Die Regel gilt nur für die gemeinsamen Geldkonten (Spielmodell).</p>',
   );
-};
-completeWedding = function (i) {
+}
+function completeWedding(i) {
   const w = WEDDINGS[i],
     p = currentPartner();
   if (!w || !adultsTogether() || !s.engaged || s.married || p.relation < 74 || s.cash < price(s, w.cost))
@@ -184,13 +184,13 @@ completeWedding = function (i) {
   forceClose();
   finish('Herzlichen Glückwunsch!');
   jointAccountModal();
-};
-marriageInfo = function () {
+}
+function marriageInfo() {
   if (!s.married) return;
   jointAccountModal();
-};
+}
 const breakupDynBase = breakUp;
-breakUpModal = function () {
+function breakUpModal() {
   const p = currentPartner();
   if (!p) return;
   if (!s.married) {
@@ -216,7 +216,7 @@ breakUpModal = function () {
       btn('Scheidung bestätigen', 'breakUp()', 'danger') +
       btn('Abbrechen', 'closeModal()'),
   );
-};
+}
 function withdrawJoint(l, amount) {
   let cash = Math.min(Math.max(0, l.cash), amount);
   l.cash -= cash;
@@ -289,9 +289,9 @@ function inheritanceFraction(l, pid) {
   if (chosen.id === pid) return 0.7;
   return 0.3 / Math.max(1, children.length - (chosen.role === 'child' ? 1 : 0));
 }
-childInheritance = function (l, pid) {
+function childInheritance(l, pid) {
   return Math.floor(estateValue(l) * inheritanceFraction(l, pid));
-};
+}
 function dynastyCard() {
   const list = s.dynasty || [];
   return (
@@ -341,7 +341,7 @@ function nextCompanyShare(old, pid, amount) {
     ),
   );
 }
-continueChild = function (pid) {
+function continueChild(pid) {
   if (s.alive) return;
   const p = s.family.find((x) => x.id === pid && x.alive && x.role === 'child');
   if (!p) return;
@@ -477,7 +477,7 @@ continueChild = function (pid) {
   tab = '';
   forceClose();
   finish('Willkommen in Generation ' + s.generation + '!');
-};
+}
 const statusDynBase = status;
 status = function (l) {
   return l.company && l.age < 18 && l.alive
@@ -543,7 +543,7 @@ function investorQuote(b, pct) {
     score: clamp(score + [3, 0, -4][i]),
   }));
 }
-findInvestorModal = function () {
+function findInvestorModal() {
   const b = s.company;
   if (!b || s.age < 18 || b.lastFundAge === s.age || b.share <= 1100) return;
   const max = Math.floor(Math.min(4500, ((b.share - 1000) * 10000) / b.share) / 100);
@@ -560,7 +560,7 @@ findInvestorModal = function () {
       '"></div><p class="small">Der Investor erhält diesen Anteil am Unternehmen und bei Ausschüttungen denselben Anteil am Gewinn – nicht am gesamten Umsatz. Die Firma bekommt dafür Kapital auf ihr eigenes Konto.</p>' +
       btn('Investorenangebote finden', 'showFlexibleOffers()', 'primary'),
   );
-};
+}
 function showFlexibleOffers() {
   const b = s.company,
     pct = Number($('#investorPct').value);

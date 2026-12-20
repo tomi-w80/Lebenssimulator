@@ -1348,62 +1348,6 @@ function investOwn() {
   forceClose();
   finish('Kapital eingezahlt.');
 }
-function findInvestorModal() {
-  const b = s.company;
-  if (!b || b.lastFundAge === s.age || b.share <= 1100) return;
-  if (b.offerAge !== s.age) {
-    b.offerAge = s.age;
-    let v = Math.max(price(s, 10000), companyValue(s)),
-      score = clamp(
-        Math.round(
-          b.performance * 0.35 +
-            b.morale * 0.15 +
-            s.edu * 0.15 +
-            s.rep * 0.15 +
-            (b.reports[0]?.profit > 0 ? 25 : 5),
-        ),
-      );
-    b.offers = [
-      ['Gründerfonds Nord', 12, 0.85],
-      ['Wachstumspartner', 20, 1.05],
-      ['Vision Ventures', 30, 1.2],
-    ]
-      .map(([name, n, f]) => {
-        let share = Math.min(n * 100, Math.floor(((b.share - 1000) * 10000) / b.share));
-        let amount = Math.max(
-          price(s, 5000),
-          Math.round((((v * share) / (10000 - share)) * f * (0.65 + score / 140)) / 1000) * 1000,
-        );
-        return { name, share, amount, score };
-      })
-      .filter((x) => x.share >= 500);
-    save();
-  }
-  modal(
-    'Investoren gewinnen',
-    '<p>Wähle ein Angebot. Die Finanzierung fließt direkt in die Firma und alle bisherigen Anteile werden proportional verwässert. Du behältst mindestens 10%.</p>' +
-      (!b.offers.length
-        ? '<p>Keine passenden Angebote dieses Jahr.</p>'
-        : b.offers
-            .map(
-              (o, i) =>
-                '<div class="detail-card"><h3>' +
-                esc(o.name) +
-                '</h3><div class="metric-grid">' +
-                metric('Kapital', fmt(o.amount)) +
-                metric('Neuer Investor', (o.share / 100).toFixed(1) + '%') +
-                metric(
-                  'Dein Anteil danach',
-                  (Math.floor((b.share * (10000 - o.share)) / 10000) / 100).toFixed(1) + '%',
-                ) +
-                metric('Pitchbewertung', o.score + '%') +
-                '</div>' +
-                bizBtn('Angebot annehmen', 'acceptInvestor(' + i + ')', 'primary') +
-                '</div>',
-            )
-            .join('')),
-  );
-}
 function acceptInvestor(i) {
   const b = s.company,
     o = b?.offers[i];

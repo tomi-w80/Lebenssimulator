@@ -14,12 +14,6 @@ function heirLabel18(p) {
 function heirCrown18(l, p) {
   return localTitle16(0, p.gender, region16(l));
 }
-function heirChoices18(l) {
-  return l.family
-    .filter((p) => p.alive && p.role === 'child')
-    .slice()
-    .sort((a, b) => b.age - a.age);
-}
 const roleBase18 = role;
 role = function (p) {
   const label = roleBase18(p);

@@ -200,7 +200,7 @@ moneyView = function () {
   }
   return html;
 };
-shoppingPage = function () {
+function shoppingPage() {
   const goods = GOODS.map((g, i) => ({ g, i, cat: itemGroup({ name: g[1], category: g[3] }) })).filter(
     (x) => marketCategory === 'all' || marketCategory === x.cat,
   );
@@ -226,8 +226,8 @@ shoppingPage = function () {
     btn('Meine Besitztümer', "go('money','collections')", 'primary') +
     '</div></div>'
   );
-};
-buyGoods = function (i) {
+}
+function buyGoods(i) {
   const a = GOODS[i];
   if (!a || s.age < 10 || (s.age < 18 && a[2] > 500) || s.cash < price(s, a[2])) return;
   modal(
@@ -242,8 +242,8 @@ buyGoods = function (i) {
       '</div></div>' +
       btn('Kauf bestätigen', 'confirmGoods(' + i + ')', 'primary'),
   );
-};
-confirmGoods = function (i) {
+}
+function confirmGoods(i) {
   const a = GOODS[i];
   if (!a || s.age < 10 || (s.age < 18 && a[2] > 500) || s.cash < price(s, a[2])) return;
   const fee = price(s, a[2]);
@@ -261,7 +261,7 @@ confirmGoods = function (i) {
   addLog(s, 'Du hast ' + a[1] + ' gekauft.', 'Besitz', 'good');
   forceClose();
   finish('Gekauft.');
-};
+}
 function itemDetail(i) {
   const a = s.items.find((x) => x.id === i);
   if (!a) return;
@@ -546,10 +546,7 @@ function purchaseNamedPet(pid) {
   go('activity', 'pets');
   finish('Willkommen, ' + n + '!');
 }
-petModal = function () {
-  go('activity', 'pets');
-};
-petPage = function () {
+function petPage() {
   const owned = s.pets || [];
   return (
     '<div class="card"><div class="section-title"><h2>Meine Haustiere</h2><span class="pill">' +
@@ -602,7 +599,7 @@ petPage = function () {
     ).join('') +
     '</div><p class="small">Vermittlungsgebühren und Unterhaltskosten sind fiktive Spielwerte.</p></div>'
   );
-};
+}
 function petOwnProfile(pid) {
   const p = s.pets.find((x) => x.id === pid);
   if (!p) return;

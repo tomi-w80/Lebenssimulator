@@ -55,24 +55,6 @@ function validAppearance(a, gender = 'm') {
   }
   return def;
 }
-function portrait(a, age = 18) {
-  a = validAppearance(a);
-  let style = age < 2 ? 'buzz' : a.styles;
-  return (
-    '<span class="portrait ' +
-    style +
-    (age < 6 ? ' little' : '') +
-    '" style="--skin:' +
-    a.skin +
-    ';--hair:' +
-    a.hair +
-    ';--eye:' +
-    a.eyes +
-    ';--shirt:' +
-    a.clothes +
-    '"><span class="portrait-backhair"></span><span class="portrait-body"></span><span class="portrait-neck"></span><span class="portrait-ear l"></span><span class="portrait-ear r"></span><span class="portrait-head"><i class="portrait-eye l"></i><i class="portrait-eye r"></i><i class="portrait-nose"></i><i class="portrait-mouth"></i></span><span class="portrait-hair"></span></span>'
-  );
-}
 const baseSetup = setup;
 setup = function () {
   baseSetup();
@@ -98,93 +80,6 @@ newLife = function (cfg) {
   ensureLife(life);
   return life;
 };
-function appearanceModal(isSetup = false) {
-  appearanceDraft = {
-    ...validAppearance(isSetup ? setupAppearance : s?.appearance, isSetup ? setupGender : s?.gender),
-  };
-  const labels = {
-    skin: 'Hautfarbe',
-    hair: 'Haarfarbe',
-    styles: 'Frisur',
-    eyes: 'Augenfarbe',
-    clothes: 'Kleidung',
-  };
-  modal(
-    'Aussehen gestalten',
-    '<div class="appearance-preview"><span id="appearancePreview">' +
-      portrait(appearanceDraft, isSetup ? 18 : s.age) +
-      '</span><div><h3>Dein Avatar</h3><p>Wähle die Merkmale, die dir gefallen.</p></div></div><div class="appearance-fields">' +
-      Object.entries(APPEARANCE)
-        .map(
-          ([k, arr]) =>
-            '<div class="appearance-field"><label>' +
-            labels[k] +
-            '</label><div class="swatches">' +
-            arr
-              .map(
-                ([v, n]) =>
-                  '<button type="button" title="' +
-                  n +
-                  '" aria-label="' +
-                  labels[k] +
-                  ': ' +
-                  n +
-                  '" class="swatch ' +
-                  (k === 'styles' ? 'swatch-text' : '') +
-                  (appearanceDraft[k] === v ? ' selected' : '') +
-                  '" data-key="' +
-                  k +
-                  '" data-val="' +
-                  v +
-                  '" onclick="chooseAppearance(\'' +
-                  k +
-                  "','" +
-                  v +
-                  "'," +
-                  isSetup +
-                  ')">' +
-                  (k === 'styles' ? n : '<i style="background:' + v + '"></i>') +
-                  '</button>',
-              )
-              .join('') +
-            '</div></div>',
-        )
-        .join('') +
-      '</div>' +
-      (isSetup
-        ? ''
-        : '<div class="field"><label>Auftritt (Spielwert)</label><input id="lookScore" type="range" min="0" max="100" step="1" value="' +
-          s.looks +
-          '" oninput="document.getElementById(\'lookValue\').textContent=this.value+\'%\'"><span class="small" id="lookValue">' +
-          s.looks +
-          '%</span></div>') +
-      '<div class="button-row">' +
-      btn('Übernehmen', 'applyAppearance(' + isSetup + ')', 'primary') +
-      '</div>',
-  );
-}
-function chooseAppearance(k, v, isSetup) {
-  if (!APPEARANCE[k]?.some((x) => x[0] === v)) return;
-  appearanceDraft[k] = v;
-  $('#appearancePreview').innerHTML = portrait(appearanceDraft, isSetup ? 18 : s.age);
-  document
-    .querySelectorAll('.swatch[data-key="' + k + '"]')
-    .forEach((el) => el.classList.toggle('selected', el.dataset.val === v));
-}
-function applyAppearance(isSetup) {
-  if (isSetup) {
-    setupAppearance = { ...appearanceDraft };
-    const el = document.querySelector('.appearance-launch .mini-portrait');
-    if (el) el.innerHTML = portrait(setupAppearance, 18);
-    forceClose();
-    toast('Avatar gespeichert.');
-  } else {
-    s.appearance = { ...appearanceDraft };
-    s.looks = clamp(Number($('#lookScore').value) || 0);
-    forceClose();
-    finish('Aussehen angepasst.');
-  }
-}
 const SCHOOL_SUBJECTS = [
   {
     id: 'de',
@@ -543,9 +438,6 @@ function setSubject(id, delta) {
   const old = s.school.scores[id] ?? s.edu;
   s.school.scores[id] = clamp(old + delta);
   if (hasSchool()) s.edu = meanScore(s);
-}
-function tabHeading(t, d) {
-  return heading(t, d);
 }
 function meter(label, value, cls = gradeColor(value)) {
   return (
@@ -918,33 +810,6 @@ function finishTest(fid, i) {
       esc(f.q[1][f.q[2]]) +
       '</p>' +
       btn('Zurück zum Fach', "subjectModal('" + fid + "')", 'primary'),
-  );
-}
-function reportModal(i) {
-  const r = s.school.reports[i];
-  if (!r) return;
-  modal(
-    'Jahreszeugnis ' + r.year,
-    '<div class="detail-card"><h3>' +
-      esc(r.school) +
-      ' · Klasse ' +
-      r.grade +
-      '</h3><p>Notendurchschnitt: <b>' +
-      r.average +
-      '</b></p></div><table class="table-simple"><thead><tr><th>Fach</th><th>Note</th></tr></thead><tbody>' +
-      r.subjects
-        .map(
-          (x) =>
-            '<tr><td>' +
-            esc(x.name) +
-            '</td><td><span class="small-grade ' +
-            gradeColor(x.score) +
-            '">' +
-            x.grade +
-            '</span></td></tr>',
-        )
-        .join('') +
-      '</tbody></table>',
   );
 }
 function schoolPersonModal(kind, pid) {
@@ -1943,7 +1808,7 @@ applyEvent = function (life, i) {
   if (o.politicalSupport) life.politics.support = clamp(life.politics.support + o.politicalSupport);
   life.event = life.eventQueue?.shift() || null;
 };
-eventModal = function () {
+function eventModal() {
   const e = s.event;
   if (!e) return;
   modal(
@@ -1963,7 +1828,7 @@ eventModal = function () {
       '</div>',
     { locked: true },
   );
-};
+}
 /* Expanded work relationships and performance actions. */
 function ensureWorkContacts(life) {
   if (!life.job) return;
@@ -2451,13 +2316,5 @@ const baseResetGame = resetGame;
 resetGame = function () {
   setupAppearance = null;
   baseResetGame();
-};
-const baseRender = render;
-render = function () {
-  if (s) {
-    ensureLife(s);
-    save();
-  }
-  baseRender();
 };
 if (s) ensureLife(s);

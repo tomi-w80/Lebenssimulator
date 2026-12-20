@@ -116,7 +116,7 @@ validAppearance = function (a, gender = 'm') {
     if (choices.some((x) => x[0] === a?.[k])) def[k] = a[k];
   return def;
 };
-portrait = function (a, age = 18) {
+function portrait(a, age = 18) {
   a = validAppearance(a);
   const style = age < 2 ? 'buzz' : a.styles,
     beard = age < 14 ? 'none' : a.beard;
@@ -151,7 +151,7 @@ portrait = function (a, age = 18) {
     (a.beardColor === 'auto' ? a.hair : a.beardColor) +
     '" aria-hidden="true"><span class="portrait-backhair"></span><span class="portrait-body"></span><span class="portrait-neck"></span><span class="portrait-ear l"></span><span class="portrait-ear r"></span><span class="portrait-head"><i class="portrait-brow l"></i><i class="portrait-brow r"></i><i class="portrait-eye l"></i><i class="portrait-eye r"></i><i class="portrait-nose"></i><i class="portrait-beard"></i><i class="portrait-mustache"></i><i class="portrait-mouth"></i><i class="portrait-glasses l"></i><i class="portrait-glasses r"></i><i class="portrait-bridge"></i></span><span class="portrait-hair"></span></span>'
   );
-};
+}
 function npcAppearance(p) {
   let hash = 0;
   for (const ch of p.id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
@@ -172,9 +172,9 @@ function npcAppearance(p) {
     p.gender,
   );
 }
-portraitFor = function (p) {
+function portraitFor(p) {
   return p.alive ? portrait(npcAppearance(p), p.age, p.royalRank) : '🕊️';
-};
+}
 const LOOK_CATEGORIES = [
   ['face', 'Gesicht'],
   ['skin', 'Haut'],

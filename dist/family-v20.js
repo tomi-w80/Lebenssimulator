@@ -139,11 +139,11 @@ royalHeir = function (l) {
   const eligible = heirChoices18(l);
   return eligible.find((p) => p.id === l.royal.heirId18) || eligible[0] || null;
 };
-heirChoices18 = function (l) {
+function heirChoices18(l) {
   return homeHeirs20(l)
     .slice()
     .sort((a, b) => b.age - a.age || String(a.id).localeCompare(String(b.id)));
-};
+}
 const roleBase20 = role;
 role = function (p) {
   if (p.marriage20?.realm)

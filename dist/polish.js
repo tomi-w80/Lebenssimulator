@@ -41,7 +41,7 @@ function savePrefs() {
     toast('Einstellungen konnten nicht gespeichert werden.');
   }
 }
-save = function () {
+function save() {
   if (!s) return false;
   try {
     const data = JSON.stringify(s);
@@ -55,7 +55,7 @@ save = function () {
     lastSaveError = true;
     return false;
   }
-};
+}
 const previousEnsurePolish = ensureLife;
 ensureLife = function (l) {
   if (!l) return;
@@ -232,9 +232,6 @@ function headerPanel() {
   );
 }
 function render() {
-  // Function declaration is intentionally replaced below after older script layers load.
-}
-render = function () {
   if (!s) {
     shellMounted = false;
     setup();
@@ -276,13 +273,13 @@ render = function () {
     const dialog = $('#dialogs');
     if (!dialog?.innerHTML || !dialogLocked) eventModal();
   }
-};
-finish = function (msg) {
+}
+function finish(msg) {
   render();
   if (msg) toast(msg);
   else if (lastSaveError) toast('Achtung: Dein Spielstand konnte nicht gespeichert werden.');
-};
-go = function (v, t = '', scroll = true) {
+}
+function go(v, t = '', scroll = true) {
   if (!['home', 'school', 'career', 'family', 'money', 'politics', 'activity'].includes(v)) return;
   if (s?.event && dialogLocked) return;
   const old = view,
@@ -291,7 +288,7 @@ go = function (v, t = '', scroll = true) {
   tab = t;
   render();
   if (scroll && (old !== v || oldtab !== t)) window.scrollTo({ top: 0, behavior: 'instant' });
-};
+}
 const oldSelectGenderPolish = selectGender;
 selectGender = function (k, b) {
   const previous = setupGender;
@@ -600,7 +597,7 @@ function olderJournal() {
   journalLimit += 45;
   render();
 }
-timeline = function () {
+function timeline() {
   const filtered = s.log.filter(journalMatches),
     data = filtered.slice(0, journalLimit).reverse(),
     grouped = {};
@@ -640,8 +637,8 @@ timeline = function () {
     (!data.length ? '<p class="empty">Keine Ereignisse in dieser Kategorie.</p>' : '') +
     '</div>'
   );
-};
-homeView = function () {
+}
+function homeView() {
   const ph = phase(),
     entries = s.log.filter(journalMatches).length;
   return (
@@ -672,7 +669,7 @@ homeView = function () {
     btn(ph[3], "go('" + ph[2] + "')", 'primary') +
     '</div>'
   );
-};
+}
 const originalModalPolish = modal;
 modal = function (title, content, options = {}) {
   if (s?.event && dialogLocked && !options.locked) return;

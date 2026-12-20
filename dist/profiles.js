@@ -1,9 +1,4 @@
 /* Extended finance and individual relationship pages. */
-function modeledTax(l) {
-  return l.study?.kind === 'training' || (l.parttime && !l.job && l.politics.rank < 2 && !l.politics.paid)
-    ? 0.07
-    : ctry(l).tax;
-}
 function recurringOutflow(l) {
   const children = l.family.filter((p) => p.role === 'child' && p.alive && p.age < 18).length;
   const living =

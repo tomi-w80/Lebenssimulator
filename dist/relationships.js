@@ -138,7 +138,7 @@ personModal = function (pid) {
   );
 };
 let datingPreference = 'w';
-datingModal = function () {
+function datingModal() {
   if (s.age < 14 || s.partner || s.used.date) return;
   modal(
     'Jemanden kennenlernen',
@@ -149,7 +149,7 @@ datingModal = function () {
       '</p><div class="field"><label>Wen möchtest du kennenlernen?</label><select id="datePreference"><option value="w">Mädchen / Frau</option><option value="m">Junge / Mann</option><option value="any">Egal</option></select></div>' +
       btn('Personen entdecken', 'showDatingOptions()', 'primary'),
   );
-};
+}
 function showDatingOptions() {
   if (s.age < 14 || s.partner || s.used.date) return;
   const chosen = $('#datePreference')?.value || datingPreference;
@@ -189,7 +189,7 @@ function showDatingOptions() {
       '</div>',
   );
 }
-datePerson = function (i) {
+function datePerson(i) {
   const p = dates[i];
   if (!p || s.partner || s.used.date || s.age < 14) return;
   if (s.age < 18 && p.age !== s.age) return;
@@ -213,7 +213,7 @@ datePerson = function (i) {
         .map((a, j) => '<button class="option" onclick="dateResult(' + i + ',' + j + ')">' + a + '</button>')
         .join(''),
   );
-};
+}
 function dateResult(i, j) {
   const p = dates[i];
   if (
@@ -388,79 +388,7 @@ function weddingModal() {
       '</div>',
   );
 }
-function confirmWedding(i) {
-  const w = WEDDINGS[i],
-    p = currentPartner();
-  if (!w || !adultsTogether() || !s.engaged || s.married || s.cash < price(s, w.cost) || p.relation < 74)
-    return;
-  modal(
-    'Hochzeit bestätigen',
-    '<div class="milestone-box"><span class="milestone-icon">' +
-      w.icon +
-      '</span><h3>' +
-      esc(w.name) +
-      '</h3><p>' +
-      esc(s.name) +
-      ' & ' +
-      esc(p.name) +
-      '</p></div><div class="metric-grid">' +
-      metric('Hochzeitskosten', fmt(price(s, w.cost))) +
-      metric('Danach auf dem Konto', fmt(s.cash - price(s, w.cost))) +
-      '</div><p>Ihr habt euch beide für die Hochzeit entschieden.</p>' +
-      btn('Trauung feiern', 'completeWedding(' + i + ')', 'primary') +
-      ' ' +
-      btn('Zurück', 'weddingModal()'),
-  );
-}
-function completeWedding(i) {
-  const w = WEDDINGS[i],
-    p = currentPartner();
-  if (!w || !adultsTogether() || !s.engaged || s.married || p.relation < 74 || s.cash < price(s, w.cost))
-    return;
-  const cost = price(s, w.cost);
-  spend(s, cost, 'Hochzeitsfeier');
-  s.wedding = { age: s.age, year: birthYear(s), style: w.name, cost, partner: p.id };
-  s.engaged = false;
-  s.married = true;
-  p.relation = clamp(p.relation + 12);
-  changeStat('happy', 14);
-  addLog(s, 'Du hast ' + p.name + ' geheiratet. Eure Hochzeit kostet ' + fmt(cost) + '.', 'Familie', 'good');
-  forceClose();
-  finish();
-  modal(
-    'Herzlichen Glückwunsch!',
-    '<div class="milestone-box"><span class="milestone-icon">💒</span><h3>Ihr seid verheiratet!</h3><p>' +
-      esc(s.name) +
-      ' & ' +
-      esc(p.name) +
-      '</p></div><div class="metric-grid">' +
-      metric('Hochzeitskosten', fmt(cost)) +
-      metric('Jahr', birthYear(s)) +
-      '</div>' +
-      btn('Weiter', 'closeModal()', 'primary'),
-  );
-}
-function marriageInfo() {
-  const p = currentPartner();
-  if (!p || !s.married) return;
-  modal(
-    'Eure Ehe',
-    '<div class="partner-feature-heading"><span class="relationship-avatar">' +
-      portraitFor(p) +
-      '</span><div><h3>' +
-      esc(p.name) +
-      '</h3><p>Ehe · ' +
-      Math.max(0, s.age - (s.wedding?.age ?? s.age)) +
-      ' Jahre</p></div></div>' +
-      meter('Beziehung', p.relation) +
-      '<div class="metric-grid">' +
-      metric('Hochzeit', esc(s.wedding?.style || '–')) +
-      metric('Hochzeitskosten', fmt(s.wedding?.cost || 0)) +
-      '</div>' +
-      btn('Familienplanung', 'familyPlanningModal()', 'primary', !adultsTogether()),
-  );
-}
-partnerAction = function () {
+function partnerAction() {
   if (!currentPartner()) return;
   if (!adultsTogether()) {
     partnerDateModal();
@@ -475,11 +403,7 @@ partnerAction = function () {
     return;
   }
   engagementModal();
-};
-marry = function () {
-  if (!adultsTogether()) return;
-  s.engaged ? weddingModal() : engagementModal();
-};
+}
 const priorBreakUpR = breakUp;
 breakUp = function () {
   s.engaged = false;
@@ -720,12 +644,4 @@ yearAdvance = function (l, opts = {}) {
       l.eventQueue = prev;
     }
   }
-};
-const priorNextR = nextYear;
-nextYear = function () {
-  if (s?.pregnancy?.state === 'decision' && s.age >= 18) {
-    pregnancyDecisionModal();
-    return;
-  }
-  priorNextR();
 };

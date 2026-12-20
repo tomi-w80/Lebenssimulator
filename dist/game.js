@@ -9,7 +9,6 @@ let s = null,
   view = 'home',
   tab = '',
   setupGender = 'm',
-  setupAge = 0,
   dialogLocked = false,
   toastTimer,
   showAllLog = false,
@@ -18,13 +17,6 @@ try {
   const saved = JSON.parse(localStorage.getItem(STORE));
   if (saved?.version === 3 && saved.family && saved.log) s = saved;
 } catch (e) {}
-function save() {
-  try {
-    if (s) localStorage.setItem(STORE, JSON.stringify(s));
-  } catch (e) {
-    toast('Lokales Speichern ist nicht verfügbar.');
-  }
-}
 const NAV = [
   ['home', '🏠', 'Übersicht'],
   ['school', '🏫', 'Schule'],
@@ -136,17 +128,6 @@ function toast(t) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
 }
-function go(v, t = '', scroll = true) {
-  view = v;
-  tab = t;
-  render();
-  if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
-}
-function finish(msg) {
-  save();
-  render();
-  if (msg) toast(msg);
-}
 function modal(title, content, { locked = false } = {}) {
   dialogLocked = locked;
   $('#dialogs').innerHTML =
@@ -170,12 +151,6 @@ function forceClose() {
 }
 function changeStat(k, n) {
   s[k] = clamp(s[k] + n);
-}
-function ageIcon() {
-  if (s.age < 2) return '👶';
-  if (s.age < 12) return s.gender === 'w' ? '👧' : '👦';
-  if (s.age >= 65) return s.gender === 'w' ? '👵' : '👴';
-  return s.gender === 'w' ? '👩' : s.gender === 'x' ? '🧑' : '👨';
 }
 function face(p) {
   return p.alive
@@ -209,13 +184,6 @@ function role(p) {
         : 'Partner';
   if (p.role === 'friend' && p.side) return p.side;
   return relationLabel[p.role] || p.role;
-}
-function ageButton() {
-  return (
-    '<button class="age-button" onclick="nextYear()"' +
-    disabled(!s.alive || !!s.event) +
-    '><b>+</b> 1 Jahr</button>'
-  );
 }
 function stat(label, value, cls = '') {
   return (
@@ -296,53 +264,6 @@ function rightbar() {
     s.family.filter((p) => p.role === 'child').length +
     '</span></div></div></aside>'
   );
-}
-function render() {
-  if (!s) {
-    setup();
-    return;
-  }
-  const c = ctry(s),
-    title = NAV.find((x) => x[0] === view)?.[2] || 'Übersicht';
-  $('#app').innerHTML =
-    '<div class="shell"><aside class="sidebar">' +
-    logo() +
-    '<div><div class="nav-label">Dein Leben</div><nav class="nav">' +
-    navHTML() +
-    '</nav></div><div class="sidebar-footer"><div class="small">Spielstand auf diesem Gerät</div><button class="ghost" onclick="newGameModal()">＋ Neues Leben</button><button class="ghost" onclick="help()">ⓘ Spielhilfe</button></div></aside><main class="main"><div class="topbar"><div class="desktop-title"><div class="eyebrow">Lebenssimulation</div><strong>' +
-    esc(title) +
-    '</strong></div><div class="mobile-brand">' +
-    logo() +
-    '</div><div class="right"><span class="save">● Gespeichert</span><button class="ghost" onclick="help()" aria-label="Spielhilfe">ⓘ</button><button class="ghost" onclick="newGameModal()" aria-label="Neues Leben">⚙️</button></div></div><div class="profile"><button class="avatar avatar-button" onclick="appearanceModal()" title="Aussehen bearbeiten">' +
-    portrait(s.appearance, s.age, s.royal?.rank) +
-    '</button><div class="profile-info"><h2>' +
-    esc(s.name) +
-    '</h2><p>' +
-    c.flag +
-    ' ' +
-    esc(s.city) +
-    ', ' +
-    c.name +
-    ' · ' +
-    esc(status(s)) +
-    '</p></div><div class="profile-metrics"><div class="metric-a"><div class="small">Alter</div><div class="value">' +
-    s.age +
-    ' Jahre</div></div><div><div class="small">' +
-    s.age +
-    ' Jahre · Kontostand</div><div class="value" style="color:var(--green)">' +
-    fmt(s.cash) +
-    '</div></div></div>' +
-    ageButton() +
-    '</div><div class="layout"><div class="left">' +
-    (s.alive ? renderView() : deathView()) +
-    '</div>' +
-    rightbar() +
-    '</div></main></div><div class="mobile-age">' +
-    ageButton() +
-    '</div><nav class="mobile-nav">' +
-    navHTML() +
-    '</nav>';
-  if (s.event && s.alive) eventModal();
 }
 function renderView() {
   return (
@@ -461,102 +382,6 @@ function phase() {
     'Berufliche Zukunft',
   ];
 }
-function timeline() {
-  const grouped = {};
-  let data = showAllLog ? s.log : s.log.slice(0, 36);
-  data.forEach((e) => {
-    (grouped[e.age] ??= []).push(e);
-  });
-  return (
-    '<div class="timeline">' +
-    Object.keys(grouped)
-      .sort((a, b) => b - a)
-      .map(
-        (a) =>
-          '<div class="timeline-group"><div class="timeline-age ' +
-          (Number(a) === s.age ? 'last-year' : '') +
-          '">' +
-          a +
-          ' Jahre</div><div class="timeline-events">' +
-          grouped[a]
-            .map(
-              (e) =>
-                '<div class="timeline-event ' +
-                e.tone +
-                '">' +
-                esc(e.text) +
-                '<div class="event-type">' +
-                esc(e.type) +
-                '</div></div>',
-            )
-            .join('') +
-          '</div></div>',
-      )
-      .join('') +
-    '</div>'
-  );
-}
-function homeView() {
-  const ph = phase();
-  return (
-    '<div class="hero-panel"><div class="eyebrow">' +
-    birthYear(s) +
-    ' · Dein Lebensweg</div><h2>' +
-    ph[0] +
-    '</h2><p>' +
-    ph[1] +
-    '</p><div class="button-row">' +
-    btn(ph[3], "go('" + ph[2] + "')", 'primary') +
-    '</div><span class="year-big">' +
-    s.age +
-    '</span></div><div class="quick-grid">' +
-    (s.age >= 6 && s.age < 18
-      ? quick('🏫', 'Schule', 'Noten, Mitschüler & AGs', 'school')
-      : quick('🎓', 'Karriere', 'Studium & Arbeit', 'career')) +
-    quick('💬', 'Beziehungen', 'Freunde & Familie', 'family') +
-    quick('🏡', 'Besitz', 'Immobilien, Autos & Geld', 'money') +
-    '</div><div class="card"><div class="section-title"><h2>Lebenschronik</h2><span class="pill">' +
-    s.log.length +
-    ' Einträge</span></div>' +
-    timeline() +
-    (s.log.length > 36
-      ? '<div style="text-align:center;margin-top:16px">' +
-        btn(showAllLog ? 'Weniger anzeigen' : 'Ganze Chronik', 'showAllLog=!showAllLog;render()') +
-        '</div>'
-      : '') +
-    '</div>'
-  );
-}
-function nextYear() {
-  if (!s?.alive) return;
-  if (s.event) {
-    eventModal();
-    return;
-  }
-  yearAdvance(s);
-  save();
-  render();
-  if (!s.event) toast('Du bist jetzt ' + s.age + ' Jahre alt.');
-}
-function eventModal() {
-  const e = s.event;
-  if (!e) return;
-  modal(
-    e.title,
-    '<span class="pill green">Entscheidung · ' +
-      s.age +
-      ' Jahre</span><p>' +
-      esc(e.text) +
-      '</p><div>' +
-      e.opts
-        .map(
-          (o, i) => '<button class="option" onclick="resolveEvent(' + i + ')">' + esc(o.label) + '</button>',
-        )
-        .join('') +
-      '</div>',
-    { locked: true },
-  );
-}
 function resolveEvent(i) {
   applyEvent(s, i);
   forceClose();
@@ -566,15 +391,6 @@ function help() {
   modal(
     'So spielst du',
     '<div class="list"><div class="detail-card"><b>+ 1 Jahr</b><p>Du alterst, erhältst Einkommen, deine Familie entwickelt sich und neue Ereignisse treten auf. Aktionen kannst du zwischen den Jahren ausführen.</p></div><div class="detail-card"><b>Karriere</b><p>Lernen verbessert dein Abitur. Bewerbungen brauchen passende Abschlüsse oder Talente. Leistung im Job bringt Gehaltserhöhungen und Beförderungen.</p></div><div class="detail-card"><b>Politik</b><p>Du beantwortest Wahlkampffragen. Ansehen, Parteiarbeit und Antworten entscheiden über dein Ergebnis. Die Politik und Gehälter sind fiktiv und an Deutschland angelehnt.</p></div><div class="detail-card"><b>Vermögen & Familie</b><p>Kontostand, jährliche Netto-Einnahmen, Lebenshaltung und Wertänderungen werden berechnet. Großeltern vererben Vermögen an deine Eltern, danach gegebenenfalls an dich. Der Spielstand ist lokal gespeichert.</p></div></div>',
-  );
-}
-function newGameModal() {
-  modal(
-    'Neues Leben beginnen?',
-    '<p>Dein bisheriger Spielstand wird gelöscht. Möchtest du wirklich erneut von vorn anfangen?</p><div class="button-row">' +
-      btn('Abbrechen', 'closeModal()') +
-      btn('Neues Leben', 'resetGame()', 'danger') +
-      '</div>',
   );
 }
 function resetGame() {
@@ -621,54 +437,6 @@ function deathView() {
     timeline() +
     '</div>'
   );
-}
-function continueChild(pid) {
-  const p = s.family.find((x) => x.id === pid && x.alive && x.role === 'child');
-  if (!p) return;
-  const num = s.family.filter((x) => x.role === 'child' && x.alive).length;
-  const old = s;
-  let childCash = Math.max(0, childInheritance(old, p.id) + p.wealth);
-  s = newLife({
-    name: p.name,
-    gender: p.gender,
-    age: p.age,
-    country: old.country,
-    city: old.city,
-    cash: childCash,
-  });
-  s.baseYear = birthYear(old);
-  s.family = s.family.filter((x) => !['mother', 'father', 'gmom', 'gdad'].includes(x.role));
-  const parentRole = old.gender === 'w' ? 'mother' : 'father';
-  s.family.unshift(
-    person(s, parentRole, old.gender, old.age, old.name, 0, {
-      alive: false,
-      deathAge: old.age,
-      estate: netWorth(old),
-    }),
-  );
-  old.family
-    .filter((x) => x.id !== pid && ['partner', 'child', 'grandchild', 'mother', 'father'].includes(x.role))
-    .forEach((x) => {
-      let role =
-        x.role === 'partner'
-          ? parentRole === 'mother'
-            ? 'father'
-            : 'mother'
-          : x.role === 'child'
-            ? 'sibling'
-            : x.role === 'grandchild' && x.parent === pid
-              ? 'child'
-              : ['mother', 'father'].includes(x.role)
-                ? x.gender === 'w'
-                  ? 'gmom'
-                  : 'gdad'
-                : 'friend';
-      s.family.push({ ...x, role });
-    });
-  addLog(s, 'Du setzt das Leben deiner Familie als ' + p.name + ' fort.', 'Generation', 'good');
-  view = 'home';
-  tab = '';
-  finish();
 }
 function careerView() {
   let t = tab || 'current';
@@ -1196,38 +964,6 @@ function quitJob() {
   forceClose();
   finish();
 }
-function parttimeModal() {
-  modal(
-    'Nebenjob aussuchen',
-    '<div class="list">' +
-      [
-        ['Tutoring / Nachhilfe', 2400],
-        ['Zeitungen austragen', 1600],
-        ['Aushilfe im Café', 4200],
-        ['Supermarkt-Aushilfe', 5500],
-        ['Studentische Hilfskraft', 6500],
-      ]
-        .map(([n, a], i) =>
-          row('💼', n, fmt(salary(s, a)) + ' brutto / Jahr', 'takeParttime(' + i + ')', 'Starten'),
-        )
-        .join('') +
-      '</div>',
-  );
-}
-function takeParttime(i) {
-  const a = [
-    ['Nachhilfe', 2400],
-    ['Zeitungen austragen', 1600],
-    ['Café-Aushilfe', 4200],
-    ['Supermarkt-Aushilfe', 5500],
-    ['Studentische Hilfskraft', 6500],
-  ][i];
-  if (!a || s.job || s.parttime || s.age < 16) return;
-  s.parttime = { name: a[0], salary: a[1] };
-  addLog(s, 'Du beginnst deinen Nebenjob: ' + a[0] + '.', 'Beruf', 'good');
-  forceClose();
-  finish();
-}
 function endParttime() {
   s.parttime = null;
   addLog(s, 'Du hast deinen Nebenjob beendet.', 'Beruf');
@@ -1257,92 +993,6 @@ function retire() {
   addLog(s, 'Du bist in den Ruhestand gegangen.', 'Beruf', 'good');
   forceClose();
   finish();
-}
-function familyView() {
-  const t = tab || 'family',
-    groups =
-      t === 'friends'
-        ? [['Freunde & Bekannte', s.family.filter((p) => p.role === 'friend' || p.role === 'ex')]]
-        : t === 'tree'
-          ? [
-              ['Großeltern', s.family.filter((p) => ['gmom', 'gdad'].includes(p.role))],
-              ['Eltern', s.family.filter((p) => ['mother', 'father'].includes(p.role))],
-              ['Deine Generation', s.family.filter((p) => ['sibling', 'partner', 'ex'].includes(p.role))],
-              ['Kinder', s.family.filter((p) => p.role === 'child')],
-              ['Enkelkinder', s.family.filter((p) => p.role === 'grandchild')],
-            ]
-          : [
-              ['Eltern', s.family.filter((p) => ['mother', 'father'].includes(p.role))],
-              ['Großeltern', s.family.filter((p) => ['gmom', 'gdad'].includes(p.role))],
-              ['Geschwister', s.family.filter((p) => p.role === 'sibling')],
-              ['Partnerschaft', s.family.filter((p) => p.role === 'partner' || p.role === 'ex')],
-              ['Kinder & Enkel', s.family.filter((p) => ['child', 'grandchild'].includes(p.role))],
-            ];
-  let body = '';
-  if (t === 'family' || t === 'friends') {
-    body =
-      '<div class="card"><h2>' +
-      (t === 'friends' ? 'Dein Freundeskreis' : 'Dein Familienleben') +
-      '</h2><p class="muted" style="margin-top:5px">' +
-      (t === 'friends'
-        ? 'Lerne neue Leute kennen und pflege deine Freundschaften.'
-        : 'Führe Beziehungen, heirate und gründe eine Familie.') +
-      '</p><div class="button-row" style="margin-top:15px">' +
-      (t === 'friends'
-        ? btn('Neue Bekanntschaft', 'newFriend()', 'primary', (s.used.newFriend || 0) >= 2)
-        : s.age >= 18
-          ? s.partner
-            ? btn(s.married ? 'Ein Kind bekommen' : 'Heiratsantrag', 'partnerAction()', 'primary')
-            : btn('Partner/in kennenlernen', 'datingModal()', 'primary', !!s.used.date)
-          : '<span class="pill">Partnerschaften ab 18</span>') +
-      (t === 'family' && s.age >= 18
-        ? btn('Kind adoptieren', 'childModal(true)', 'secondary', !!s.used.child)
-        : '') +
-      '</div></div>';
-  }
-  groups.forEach(([g, people]) => {
-    if (!people.length && t !== 'tree' && g !== 'Partnerschaft' && g !== 'Kinder & Enkel' && t !== 'friends')
-      return;
-    body +=
-      '<div class="card"><div class="section-title"><h2>' +
-      g +
-      '</h2><span class="pill">' +
-      people.length +
-      '</span></div>' +
-      (people.length
-        ? '<div class="list">' +
-          people
-            .map((p) =>
-              row(
-                face(p),
-                esc(p.name) + ' ' + (!p.alive ? '<span class="small">†</span>' : ''),
-                esc(role(p)) +
-                  ' · ' +
-                  p.age +
-                  ' Jahre · ' +
-                  (p.alive ? 'Beziehung ' + p.relation + '%' : 'Verstorben') +
-                  (p.side ? ' · ' + esc(p.side) : ''),
-                "personModal('" + p.id + "')",
-                'Ansehen',
-              ),
-            )
-            .join('') +
-          '</div>'
-        : '<div class="empty">Noch keine Einträge.</div>') +
-      '</div>';
-  });
-  return (
-    heading('Familie & Beziehungen', 'Menschen begleiten dich ein Leben lang.') +
-    tabs(
-      [
-        ['family', 'Familie'],
-        ['friends', 'Freunde'],
-        ['tree', 'Generationen'],
-      ],
-      'family',
-    ) +
-    body
-  );
 }
 function personModal(pid) {
   const p = s.family.find((x) => x.id === pid);
@@ -1446,74 +1096,6 @@ function newFriend() {
   finish('Neue Bekanntschaft: ' + p.name);
 }
 let dates = [];
-function datingModal() {
-  if (s.age < 18 || s.partner || s.used.date) return;
-  dates = Array.from({ length: 3 }, () => {
-    let sex = pick(['m', 'w']);
-    return person(s, 'partner', sex, Math.max(18, s.age + rand(-4, 4)), null, price(s, rand(2000, 45000)), {
-      relation: 65,
-    });
-  });
-  modal(
-    'Eine Beziehung beginnen',
-    '<p>Wen möchtest du näher kennenlernen?</p><div class="list">' +
-      dates
-        .map((p, i) =>
-          row(
-            face(p),
-            esc(p.name),
-            p.age + ' Jahre · ' + esc(p.job),
-            'datePerson(' + i + ')',
-            'Kennenlernen',
-          ),
-        )
-        .join('') +
-      '</div><p class="small">Die Personen sind fiktiv.</p>',
-  );
-}
-function datePerson(i) {
-  const p = dates[i];
-  if (!p || s.partner || s.age < 18) return;
-  s.used.date = 1;
-  s.family.push(p);
-  s.partner = p.id;
-  changeStat('happy', 10);
-  addLog(s, 'Du bist mit ' + p.name + ' zusammengekommen.', 'Beziehungen', 'good');
-  forceClose();
-  finish('Ihr seid jetzt ein Paar!');
-}
-function partnerAction() {
-  const p = s.family.find((x) => x.id === s.partner && x.alive);
-  if (!p) return;
-  if (s.married) {
-    childModal(false);
-    return;
-  }
-  modal(
-    'Heiratsantrag',
-    '<p>Möchtest du ' +
-      esc(p.name) +
-      ' heiraten?</p><div class="detail-card">' +
-      stat('Beziehung', p.relation) +
-      '<p>Hochzeit im Spiel: ' +
-      fmt(price(s, 3500)) +
-      '</p></div>' +
-      btn('Heiratsantrag machen', 'marry()', 'primary', p.relation < 72 || s.cash < price(s, 3500)) +
-      (p.relation < 72 ? '<p class="small">Du benötigst mindestens 72% Beziehung.</p>' : '') +
-      (s.cash < price(s, 3500) ? '<p class="small">Du hast nicht genug Geld für die Hochzeit.</p>' : ''),
-  );
-}
-function marry() {
-  let p = s.family.find((x) => x.id === s.partner && x.alive);
-  if (!p || p.relation < 72 || s.married || s.cash < price(s, 3500)) return;
-  spend(s, price(s, 3500), 'Hochzeit');
-  s.married = true;
-  p.relation = clamp(p.relation + 12);
-  changeStat('happy', 12);
-  addLog(s, 'Du hast ' + p.name + ' geheiratet. Herzlichen Glückwunsch!', 'Familie', 'good');
-  forceClose();
-  finish('Ihr seid verheiratet!');
-}
 function childModal(adopt) {
   if (s.age < 18 || s.used.child) return;
   const p = s.family.find((x) => x.alive && x.id === s.partner);
@@ -1562,15 +1144,6 @@ function haveChild(adopt) {
   );
   forceClose();
   finish('Willkommen, ' + p.name + '!');
-}
-function breakUpModal() {
-  modal(
-    s.married ? 'Scheidung einreichen?' : 'Beziehung beenden?',
-    '<p>Diese Entscheidung beendet eure Partnerschaft. Bei einer Scheidung wird ein Teil deines verfügbaren Vermögens geteilt.</p><div class="button-row">' +
-      btn('Beziehung beenden', 'breakUp()', 'danger') +
-      btn('Abbrechen', 'closeModal()') +
-      '</div>',
-  );
 }
 function breakUp() {
   let p = s.family.find((x) => x.id === s.partner && x.alive);
@@ -2146,17 +1719,6 @@ function politicsView() {
     heading('Politik & Regierung', 'Arbeite dich von der Parteibasis bis zur Regierungsführung hoch.') + body
   );
 }
-function joinParty(pid) {
-  if (s.age < 18 || s.politics.party) return;
-  const p = PARTIES.find((x) => x.id === pid);
-  if (!p) return;
-  s.politics.party = pid;
-  s.politics.rank = 0;
-  s.politics.years = 0;
-  s.politics.support = 15;
-  addLog(s, 'Du bist der Partei ' + p.name + ' beigetreten.', 'Politik', 'good');
-  finish('Willkommen in der ' + p.name + '!');
-}
 function leavePartyModal() {
   modal(
     'Partei verlassen?',
@@ -2414,19 +1976,6 @@ function getLicense() {
   s.license = true;
   addLog(s, 'Du hast deine Fahrprüfung bestanden!', 'Meilenstein', 'good');
   finish('Führerschein erhalten!');
-}
-function vacationModal() {
-  modal(
-    'Urlaubsreise buchen',
-    '<div class="field"><label>Reiseziel</label><select id="vacdest">' +
-      Object.entries(COUNTRIES)
-        .map(([k, c]) => '<option value="' + k + '">' + c.flag + ' ' + c.name + '</option>')
-        .join('') +
-      '</select></div><p>Kosten: ' +
-      fmt(price(s, 900)) +
-      '</p>' +
-      btn('Reise buchen', 'vacation()', 'primary'),
-  );
 }
 function vacation() {
   if (s.age < 18 || s.cash < price(s, 900) || s.used.vacation) return;

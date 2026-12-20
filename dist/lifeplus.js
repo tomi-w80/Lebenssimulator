@@ -1099,21 +1099,6 @@ careerView = function () {
   return html;
 };
 /* Relationship lists: distinct character portraits, visible relationship meters and best friends. */
-function portraitFor(p) {
-  let hash = 0;
-  for (const ch of p.id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-  const a = {
-    skin: APPEARANCE.skin[hash % APPEARANCE.skin.length][0],
-    hair: APPEARANCE.hair[p.age >= 65 ? 4 : (hash >>> 3) % 4][0],
-    eyes: APPEARANCE.eyes[(hash >>> 7) % APPEARANCE.eyes.length][0],
-    styles:
-      p.gender === 'w'
-        ? ['long', 'curl', 'swept'][hash % 3]
-        : ['swept', 'short', 'curl', 'buzz'][(hash >>> 10) % 4],
-    clothes: APPEARANCE.clothes[(hash >>> 12) % APPEARANCE.clothes.length][0],
-  };
-  return p.alive ? portrait(a, p.age) : '🕊️';
-}
 const previousRole = role;
 role = function (p) {
   if (p.role === 'friend' && !p.side) {
@@ -1161,7 +1146,7 @@ function groupRelationships(title, people) {
         '</section>'
     : '';
 }
-familyView = function () {
+function familyView() {
   const t = tab || 'family',
     all = s.family,
     filter = (roles) => all.filter((p) => roles.includes(p.role)),
@@ -1229,7 +1214,7 @@ familyView = function () {
     (!sections.some((x) => x[1].length) ? '<div class="empty">Hier erscheinen deine Kontakte.</div>' : '') +
     '</div>'
   );
-};
+}
 const previousPersonModal4 = personModal;
 personModal = function (pid) {
   previousPersonModal4(pid);
@@ -1552,77 +1537,3 @@ schoolView = function () {
     : html;
 };
 /* Chronological journal and a focused compact home page. */
-timeline = function () {
-  const grouped = {};
-  let data = showAllLog ? [...s.log] : s.log.slice(0, 55);
-  data.reverse().forEach((e) => {
-    (grouped[e.age] ??= []).push(e);
-  });
-  return (
-    '<div class="journal-scroll" id="journalScroll" tabindex="0" aria-label="Lebenschronik">' +
-    Object.keys(grouped)
-      .sort((a, b) => a - b)
-      .map(
-        (a) =>
-          '<section class="journal-year ' +
-          (Number(a) === s.age ? 'current-year' : '') +
-          '"><div class="journal-year-header"><span class="journal-age">Alter ' +
-          a +
-          (a === '1' ? ' Jahr' : ' Jahre') +
-          '</span><span class="small">' +
-          (s.baseYear + Number(a) - s.startAge) +
-          '</span></div>' +
-          grouped[a]
-            .map(
-              (e) =>
-                '<div class="journal-entry ' +
-                e.tone +
-                '"><span class="journal-dot"></span><div>' +
-                esc(e.text) +
-                '<span class="journal-category">' +
-                esc(e.type) +
-                '</span></div></div>',
-            )
-            .join('') +
-          '</section>',
-      )
-      .join('') +
-    '</div>'
-  );
-};
-homeView = function () {
-  const ph = phase();
-  return (
-    '<div class="card life-journal"><div class="section-title"><div><div class="eyebrow">' +
-    birthYear(s) +
-    ' · Dein Lebensweg</div><h2>Deine Lebenschronik</h2></div><span class="pill green">' +
-    s.age +
-    ' Jahre</span></div>' +
-    timeline() +
-    (s.log.length > 55
-      ? '<div style="text-align:center;margin-top:12px">' +
-        btn(showAllLog ? 'Letzte Ereignisse' : 'Ganze Chronik', 'showAllLog=!showAllLog;render()') +
-        '</div>'
-      : '') +
-    '</div><div class="phase-strip"><div><h3>' +
-    ph[0] +
-    '</h3><p>' +
-    ph[1] +
-    '</p></div>' +
-    btn(ph[3], "go('" + ph[2] + "')", 'primary') +
-    '</div><div class="quick-grid">' +
-    (s.age >= 6 && s.age < 18
-      ? quick('🏫', 'Schule', 'Noten, Mitschüler & AGs', 'school')
-      : quick('🎓', 'Karriere', 'Studium & Arbeit', 'career')) +
-    quick('👥', 'Beziehungen', 'Freunde & Familie', 'family') +
-    quick('💰', 'Vermögen', 'Immobilien, Autos & Geld', 'money') +
-    '</div>'
-  );
-};
-const oldRender4 = render;
-render = function () {
-  oldRender4();
-  if (!s) return;
-  const j = $('#journalScroll');
-  if (j && typeof j.scrollHeight === 'number') j.scrollTop = j.scrollHeight;
-};
