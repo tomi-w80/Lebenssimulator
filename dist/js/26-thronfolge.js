@@ -153,11 +153,7 @@ deathView = function () {
     (h.age < 18 ? ' Eine Regentschaft übernimmt die Regierung bis zum 18. Geburtstag.' : '') +
     '</p>' +
     '<p class="small">Wenn du mit einem anderen Kind weiterspielst, bleibt dieses Prinz oder Prinzessin. Die privaten Erbanteile werden separat berechnet.</p>' +
-    btn(
-      'Als ' + esc(h.name) + ' weiterspielen',
-      'continueChild(' + JSON.stringify(h.id).replace(/"/g, '&quot;') + ')',
-      'primary',
-    ) +
+    btn('Als ' + esc(h.name) + ' weiterspielen', 'continueChild(' + JSON.stringify(h.id) + ')', 'primary') +
     '</section>' +
     html
   );

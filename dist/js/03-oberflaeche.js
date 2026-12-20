@@ -29,12 +29,14 @@ const NAV = [
 const logo = () => '<div class="logo"><span class="logo-mark">↗</span>Lebensmanager</div>';
 const checked = (cond) => (cond ? ' selected' : '');
 const disabled = (cond) => (cond ? ' disabled' : '');
+// action ist JavaScript-Code für onclick; er wird maskiert, damit auch Aktionen mit
+// doppelten Anführungszeichen (z. B. aus JSON.stringify) funktionieren.
 function btn(label, action, style = 'secondary', isDisabled = false) {
   return (
     '<button type="button" class="' +
     style +
     '" onclick="' +
-    action +
+    esc(action) +
     '"' +
     disabled(isDisabled) +
     '>' +
