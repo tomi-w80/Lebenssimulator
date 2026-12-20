@@ -52,6 +52,17 @@ Städtekollegium) entscheidet über Vorlagen mit Kosten, Vor- und Nachteilen, al
 Kaiserreich 1871–1918 ist die Kaiserwürde an Preußen gebunden; Reichskanzler, Bundesrat und Reichstag mit eigener
 Laufbahn als Abgeordneter (Diäten erst ab 1906) und Staatssekretär.
 
+**Etappe 3 – Dynastie, Hof und Diplomatie:** Prinzen und Prinzessinnen werden ab 6 Jahren von Privatlehrern
+unterrichtet (Sprachen, Geschichte, Diplomatie und Staatskunde, ab 12 militärische, dazu höfische Ausbildung);
+die Eltern tragen die Kosten. Hofbesuche bringen Kontakte, ab 1600 gibt es die Kavalierstour. Erwachsene Adelige
+führen Heiratsverhandlungen: Rang, Herkunft, Verwandtschaft, Beziehung der Häuser, Erbansprüche und Einverständnis
+werden geprüft. Eine Ehe schafft ein Familienbündnis, bei Erbinnen und Erben einen Erbanspruch; fällt ein Land an
+die Familie, entsteht eine Personalunion – jedes Land behält Regierung und Kasse, nichts wird verschmolzen. Die
+Dynastie-Seite zeigt alle Herrscher der Familie über die Generationen. Herrscher führen Diplomatie (Staatsbesuch,
+Bankett, Handelsabkommen, Kulturaustausch, Vermittlung, Heiratsbündnis, Wahlzusage, gemeinsames Projekt; drei pro
+Jahr), stellen Hofstaat mit Kompetenz, Loyalität und Gehalt ein und verwalten Schlösser je nach Epoche (Burg,
+Renaissance-, Barockschloss …) mit Zustand, Unterhalt, Prestige, Gärten und neuen Anlagen.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
