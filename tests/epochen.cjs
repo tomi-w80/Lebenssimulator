@@ -23,7 +23,12 @@ assert.equal(P.run('eraRate(s)'), 1);
 assert.equal(P.run('eraCurrency(s)'), null);
 assert.equal(P.run('money(s,1234)').replace(/\s/g, ' '), '1.234 €', 'heutiges Format');
 assert.equal(P.run('price(s,10)'), 10);
-assert.equal(P.run('JOBS.length'), allJobs + 0, 'Gegenwart: alle heutigen Berufe');
+// Gegenwart: alle heutigen Berufe plus die weiteren Berufe aus Etappe 5, die es heute gibt.
+assert.equal(
+  P.run('JOBS.length'),
+  allJobs + P.run('NEW_JOBS25.filter((j) => j[6] <= 2024 && j[7] > 2024).length'),
+  'Gegenwart: alle heutigen Berufe',
+);
 assert.ok(!P.run('JOBS.some(j=>j.id==="smith25")'), 'keine historischen Berufe in der Gegenwart');
 assert.equal(P.run('VEHICLES[0].name'), 'Gebrauchter Kleinwagen');
 assert.ok(!/Zeitgeschehen/.test(P.node('#gameContent').innerHTML), 'keine Zeitkarte in der Gegenwart');

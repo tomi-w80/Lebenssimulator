@@ -310,7 +310,8 @@ function syncEraCatalogs(l) {
           name,
           icon,
           salary: sal,
-          requires,
+          // Ohne Voraussetzung kein leeres Array: hasQualification() würde sonst nie zutreffen.
+          ...(requires.length ? { requires } : {}),
           levels,
           from25: from,
           to25: to,
