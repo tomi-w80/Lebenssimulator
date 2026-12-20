@@ -72,7 +72,7 @@ Folgen für Änderungen:
 | 16 | `portraits.js` | Gemalte Porträts (Canvas) |
 | 17 | `ereignisse.js` | Situationsabhängige Ereignisse mit Folgen |
 | 18 | `wirtschaft.js` | Konjunktur, Zinsen, Steuern |
-| 19 | `bildschirm-und-einstellungen.js` | Stabile Bildschirmbereiche, `render`, Einstellungen, Sicherung/Export, Lebenschronik |
+| 19 | `bildschirm-und-einstellungen.js` | Stabile Bildschirmbereiche, `render`, Einstellungen, Sicherung, Export/Import, Lebenschronik |
 | 20 | `navigation.js` | Vereinfachte Menüs der Bereiche |
 | 21 | `koenigshaus.js` | Königshaus: Titel, Budget, Pflichten, Thronfolge |
 | 22 | `berufskatalog.js` | Erweiterter Berufskatalog |
