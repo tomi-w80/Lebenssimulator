@@ -13,6 +13,11 @@ eigenes Leben mit Ausbildung oder Studium, Beruf, Beförderung, Arbeitslosigkeit
 Auswanderung, Krankheit, Ruhestand und Tod – passend zur Epoche. Jede Profilseite zeigt die Lebensgeschichte,
 unter _Beziehungen → Lebensgeschichten_ stehen die Neuigkeiten aus dem Umfeld.
 
+**Etappe 3 – Wirtschaft und Finanzen:** Ratenkredite und Hypotheken mit festem Zins, Laufzeit, Bonitätsprüfung und
+Sondertilgung; Sparpläne (Sparbuch, ab 1950 Fonds). Historische Wirtschaftskrisen je Land (z. B. Gründerkrach 1873,
+Hyperinflation 1923, Weltwirtschaftskrise 1929, Finanzkrise 2008) und nach der Gegenwart zufällige Krisen. Benannte
+Konkurrenzunternehmen mit Preiskämpfen, Pleiten, eigenen Übernahmen und Übernahmeangeboten.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
