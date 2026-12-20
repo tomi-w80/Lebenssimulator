@@ -107,6 +107,7 @@ Folgen für Änderungen:
 | 51  | `grafenstand.js`                    | Grafenstand im Abenteuer (V27.1) und ab V27.4 im Normalmodus (`grafLine27`, `GRAF_TYPES27`, Gut des Landadels `gutEur27`): Kammergut-Einkünfte für den regierenden Grafen (`kammerEur27`, Anteil `KAMMER_SHARE27` = 25 %, getrennt von der Staatskasse), Güter und Lehen ohne Grafschaft (`lehenEur27`), Merker `hist26.kammer27` (bleibt für die Erben), Titel der Kinder in `role()` (`childTitle27`) |
 | 52  | `einkommen.js`                      | Einkommensübersicht (V27.2, beide Modi): `incomeParts27` (Beruf über `grossPay`/`jobInfo`, Zivilliste, Kammergut, Lehen → `ownSum`; Partner über `partnerGrossV11` → `total`), Ansicht `incomeModal27`, Eintrag unter Vermögen (Hülle um `simpleMoney`), Zeile auf der Abenteuer-Karte, Summen im Finanzbericht                                                                                         |
 | 53  | `landesvereinigung.js`              | Länder durch Heirat vereinen (V27.3, ab V27.4 auch Normalmodus): `unionOk27` (erblich, gleich groß/größer, kein Kurfürst), Kandidaten in `matchList26` (Herrscherkinder zuerst), Prüfzeile in `matchCheck26`, `uniteLands27` nach `marryMatch26` bzw. Heiratsbündnis in `diplomacy26`, gemeinsame Kasse `mergeTreasury27`, Titel `unitedTitle27`/`myTitle26`/`childTitle27`, Zeilen `unitedRows27`      |
+| 54  | `startbildschirm-hinweise.js`       | Große Karten auf dem Startbildschirm (V27.5, beide Modi): offene Abstimmungen `pendingVotes27` (Königswahl `w.el`, Reichstag `w.rt`, Gesetze 1871 `krLawModal26`, Kaiserwahl der 16 Königreiche), Todesfälle mit Ursache `deathCause27` und Erbe (Hülle um `inherit`, Rückfall in `yearAdvance`), Zustand `l.news27`, Karte `homeCards27` vor `simpleHome`                                              |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
@@ -115,7 +116,7 @@ Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sic
 
 ## Eine neue Funktion hinzufügen
 
-1. Neue Datei `dist/js/54-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
+1. Neue Datei `dist/js/55-thema.js` anlegen und in `dist/index.html` **am Ende** einbinden.
 2. Die Datei in `APP_FILES` in `dist/sw.js` eintragen (sonst schlägt `tests/offline-modus.cjs` fehl).
 3. Neue Felder im Spielstand über die `ensureLife`-Kette mit Standardwerten anlegen.
 4. Soll die Funktion Erfolge freischalten, einen Eintrag in `ACHIEVEMENTS` (`js/34-erfolge.js`) ergänzen.
