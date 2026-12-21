@@ -183,6 +183,15 @@ Schwiegerkinds den Ehepartner. Ehen aus den Lebensgeschichten werden ebenfalls z
 Kinder werden nicht mehr zusätzlich verheiratet; frühere Doppelehen werden zugunsten des Heiratsbündnisses annulliert.
 Ältere Spielstände werden beim ersten Laden einmalig nachgebessert.
 
+### Version 28 – Längeres Leben und mehr zu tun
+
+**Etappe 1 – Lebenserwartung, Leibarzt und Kur (beide Modi):** Die Gesundheit erholt sich ohne Beschwerden langsam von
+selbst, abgeklungene Krankheiten geben einen Teil der Punkte zurück, und das Sterberisiko steigt sanft mit dem Alter
+statt ab 50 hart zu würfeln. Spielfiguren werden so im Abenteuer und früher meist 65–80, in der Gegenwart um 80 – mit
+guter Pflege deutlich älter. Neu im Gesundheitszentrum: geschätzte **Lebenserwartung**, ein **Leibarzt** (ab 1900
+Privatarzt; jährliche Kosten, Gesundheit +2 und eine Behandlung pro Jahr) und die **Badereise** bzw. **Kur** (einmal im
+Jahr).
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
