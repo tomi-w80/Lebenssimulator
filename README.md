@@ -245,7 +245,7 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
   Statthalter ein. Sie tragen dort einen eigenen Titel, z. B. „Sohn · Kronprinz von Osten · Herzog von Bayern
   (Statthalter)“, in einem Königreich „Vizekönig von Böhmen“. Ein treuer Statthalter bringt je nach Fähigkeit (Alter,
   Erziehung, Verhältnis zu dir) 4–10 % mehr Einnahmen und jedes Jahr etwas mehr Zufriedenheit; er erhält 2 % der
-  Landeseinnahmen als Apanage. Ein untreuer Statthalter (Verhältnis unter 25) bringt nichts, die Stimmung sinkt.
+  Landeseinnahmen als Apanage (seit 29.1: 3 %, der Thronfolger 5 % der Bruttoeinnahmen seines Landes). Ein untreuer Statthalter (Verhältnis unter 25) bringt nichts, die Stimmung sinkt.
 - **Residenz verlegen:** Der Hof zieht in eine andere Stadt deiner Länder, z. B. von Prag nach Wien (alle 5 Jahre,
   Kosten aus der Staatskasse). Neue Bauten der Residenzstadt entstehen dann dort; Hauptland, Kurstimme und Staatskasse
   bleiben, das bisherige Residenzland kann einen Statthalter bekommen.

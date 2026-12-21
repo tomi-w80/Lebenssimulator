@@ -69,6 +69,26 @@ const inc = (D, tid) =>
     tr0 = D.run('s.hist26.w.t[s.hist26.terr].tr');
   D.run('govYear29(s)');
   assert.ok(D.run(`s.family.find(p=>p.id==='${son}').wealth`) > w0, 'Apanage');
+  // 29.1: Thronfolger 5 %, andere Kinder 3 % der Bruttoeinnahmen ihres Landes
+  assert.ok(D.run(`govIsHeir29(s,s.family.find(p=>p.id==='${son}'))`), 'Philipp ist Thronfolger');
+  assert.ok(!D.run(`govIsHeir29(s,s.family.find(p=>p.id==='${dau}'))`));
+  const brutto = inc(D, 'wernigerode');
+  assert.equal(
+    D.run(`govApanage29(s,'wernigerode',s.family.find(p=>p.id==='${son}'))`),
+    Math.round(brutto * 0.05),
+  );
+  assert.equal(
+    D.run(`govApanage29(s,'wernigerode',s.family.find(p=>p.id==='${dau}'))`),
+    Math.round(brutto * 0.03),
+  );
+  const w1 = D.run(`s.family.find(p=>p.id==='${son}').wealth`);
+  D.run('govYear29(s)');
+  assert.equal(
+    D.run(`s.family.find(p=>p.id==='${son}').wealth`) - w1,
+    D.run(`Math.round(price(s,Math.round(${inc(D, 'wernigerode')}*0.05)))`),
+    'Apanage des Thronfolgers: 5 %',
+  );
+  D.run("s.hist26.w.t['wernigerode'].sat=51");
   assert.ok(D.run('s.hist26.w.t[s.hist26.terr].tr') < tr0, 'aus der Staatskasse');
   assert.equal(D.run("s.hist26.w.t['wernigerode'].sat"), 51);
   // Untreue: kein Bonus, Stimmung sinkt
