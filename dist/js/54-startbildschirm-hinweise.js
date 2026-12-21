@@ -148,7 +148,7 @@ function pendingVotes27(l) {
     w = h?.w;
   if (w?.el && typeof electionModal26 === 'function') {
     const el = w.el,
-      voter = el.voters.includes(h.terr) && iRule26(l) && !underRegency26(l),
+      voter = iRule26(l) && !underRegency26(l) && el.voters.some((v) => myLands26(l).includes(v)),
       cand = typeof canRun26 === 'function' && canRun26(l);
     if (voter || cand)
       out.push({

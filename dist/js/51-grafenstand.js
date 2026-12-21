@@ -45,7 +45,8 @@ function kammerLands27(l) {
   if (!grafLine27(l) || !iRule26(l)) return [];
   const y = histYear26(l),
     united = l.hist26.united27 || [],
-    main = myCounty27(l);
+    // nach einer Vereinigung bringt auch ein ranghöheres Hauptland (Herzogtum, Königreich) Kammergut
+    main = myCounty27(l) || (united.some((id) => myLands26(l).includes(id)) ? myTerr26(l) : null);
   return [
     ...(main ? [main] : []),
     ...myLands26(l)
