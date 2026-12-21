@@ -12,6 +12,7 @@
 const REALM_MAX28 = 30;
 // „Königreich“, „Erzherzogtum“ … nach dem ranghöchsten Land
 const realmKind28 = (l) => {
+  if (l.hist26?.emp29) return 'Kaiserreich';
   const top = unitedLands27(l)[0];
   return top ? typeOf26(top).label : 'Reich';
 };
@@ -34,7 +35,11 @@ function realmNameModal28() {
     return toast('Erst mit mehreren vereinten Ländern möglich.');
   const kind = realmKind28(l),
     cur = l.hist26.realm28 || '',
-    word = rulerTitle26(unitedLands27(l)[0], l.gender, histYear26(l)).split(' von ')[0].split(' in ')[0];
+    word = l.hist26.emp29
+      ? l.gender === 'w'
+        ? 'Kaiserin'
+        : 'Kaiser'
+      : rulerTitle26(unitedLands27(l)[0], l.gender, histYear26(l)).split(' von ')[0].split(' in ')[0];
   modal(
     '✏️ Reich benennen',
     '<p class="small">Deine vereinten Länder: ' +
@@ -55,7 +60,7 @@ function realmNameModal28() {
       '<p class="era-note">Fiktiver Spielverlauf: Den Namen trägt das Reich auch unter deinen Erben.</p>' +
       '<div class="button-row">' +
       btn('Speichern', 'saveRealmName28()', 'primary') +
-      (cur ? btn('Alle Ländernamen zeigen', 'saveRealmName28(true)', 'secondary') : '') +
+      (cur && !l.hist26.emp29 ? btn('Alle Ländernamen zeigen', 'saveRealmName28(true)', 'secondary') : '') +
       btn('Abbrechen', 'closeModal()', 'secondary') +
       '</div>',
   );
@@ -75,6 +80,7 @@ function saveRealmName28(reset, value) {
   const h = l.hist26,
     before = myTitle26(l);
   if (reset) {
+    if (h.emp29) return toast('Ein Kaiserreich braucht einen eigenen Namen.');
     delete h.realm28;
   } else {
     const raw = value ?? (typeof $ === 'function' ? $('#realmname28')?.value : '');
