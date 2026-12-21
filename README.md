@@ -225,6 +225,14 @@ Bildung), verbessert die Beziehung und die Aussicht auf ein Ja zum Antrag, im se
 ausbauen:** Marktplatz, Mühlen, Schule, Spital, Brücke und Straßen, ab 1650 Hoftheater und Manufaktur, ab 1840 Bahnhof.
 Die Bauten zahlt die Staatskasse; sie erhöhen die Einnahmen des Landes (und damit das Kammergut) oder die Zufriedenheit.
 
+**Version 28.1 – Großes Reich:** Heirat und Heiratsbündnis vereinen jetzt auch **kleinere** Länder mit deinem
+(z. B. das Erzherzogtum Österreich mit dem Königreich Böhmen). Der Titel nennt jedes Land mit seinem Rang: „König von
+Böhmen, Erzherzog von Österreich, Herzog von Bayern und Graf von Wernigerode“. Unter „Reich“ → „Meine Herrschaft“ →
+**„Reich benennen“** gibst du dem Ganzen einen eigenen Namen, z. B. „Osten“: Dann heißt es „Königreich Osten“, du bist
+„König von Osten“ und dein Sohn „Kronprinz von Osten“. Der Name bleibt bei den Erben und lässt sich jederzeit ändern oder
+zurücksetzen. Ältere Spielstände werden einmalig nachgebessert: Heiratsbündnisse der Kinder mit kleineren Ländern werden
+nachträglich vereint.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

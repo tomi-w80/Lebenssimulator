@@ -83,15 +83,15 @@ assert.match(roleOf(D, g3), /Komtess von Stolberg/);
 const key2 = bride(D, 'kleve');
 D.run(`proposeMatch26('${key2}',true)`);
 assert.ok(D.run(`s.hist26.w.t['kleve'].r.me`), 'Kleve vereint');
-assert.equal(D.run('myTitle26(s)'), 'Herzog von Kleve und Stolberg', 'Titel nach dem größeren Land');
+assert.equal(D.run('myTitle26(s)'), 'Herzog von Kleve und Graf von Stolberg', 'jedes Land mit seinem Rang');
 
-// --- 3. König von Böhmen: keine Vereinigung durch Heirat, kein Kammergut, Kinder mit Titel ---
+// --- 3. König von Böhmen: ab 28.1 vereint auch die Heirat mit einem kleineren Land; kein Kammergut, Kinder mit Titel ---
 D = hist({ birth: 1470, estate: 'ruler', terr: 'bohemia', house: 'Jagiellonen' });
 assert.equal(D.run('kammerEur27(s)'), 0, 'König: kein Kammergut');
 const key3 = bride(D, 'lothringen');
 assert.ok(
-  !D.run(`unionOk27(s,matchByKey26(s,'${key3}')||{key:'${key3}',tid:'lothringen'})`),
-  'König: keine Vereinigung',
+  D.run(`unionOk27(s,matchByKey26(s,'${key3}')||{key:'${key3}',tid:'lothringen'})`),
+  'König: auch ein kleineres Herzogtum wird vereint',
 );
 const kk = kid(D, 'm', 6);
 assert.match(roleOf(D, kk), / von Böhmen/, 'Königskind hat Titel');

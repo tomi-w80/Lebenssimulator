@@ -16,7 +16,9 @@ const hist = (cfg, life = {}) => {
   D.run(
     `histCreating26=${JSON.stringify(cfg)};` +
       `s=newLife(${JSON.stringify({ name: 'Friedrich von Sachsen', country: 'DE', city: 'X', cash: 0, age: 30, gender: 'm', ...life })});` +
-      `histCreating26=null;ensureLife(s);s.event=null;s.eventQueue=[];render();`,
+      `histCreating26=null;ensureLife(s);s.event=null;s.eventQueue=[];render();` +
+      // Ab 28.1 vereint fast jede Heirat die Länder; hier geht es um die Regeln aus Version 26.
+      `if(typeof unionOk27==='function')unionOk27=()=>false;`,
   );
   return D;
 };
