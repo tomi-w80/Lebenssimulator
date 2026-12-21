@@ -168,6 +168,7 @@ function switchMain27(l, tid) {
   const h = l.hist26,
     old = h.terr;
   if (!old || old === tid) return;
+  if (h.w?.emp?.tid === old) h.w.emp.tid = tid;
   h.terr = tid;
   h.unions26 = (h.unions26 || []).filter((id) => id !== tid);
   if (!h.unions26.includes(old)) h.unions26.push(old);
@@ -198,7 +199,21 @@ yearAdvance = function (l, ...args) {
 // Titel
 const myTitleUnion27 = myTitle26;
 myTitle26 = function (l) {
-  return l?.hist26 && isUnited27(l) && iRule26(l) ? unitedTitle27(l, l.gender) : myTitleUnion27(l);
+  if (!(l?.hist26 && isUnited27(l) && iRule26(l))) return myTitleUnion27(l);
+  // 28.2: Kaiser- bzw. Königswürde des Reichs und Reichsämter bleiben vor dem Ländertitel stehen
+  let t = unitedTitle27(l, l.gender);
+  if (amEmperor26(l)) {
+    const e = l.hist26.w.emp,
+      head =
+        e.crowned === false && histYear26(l) < 1871
+          ? l.gender === 'w'
+            ? 'Römisch-deutsche Königin'
+            : 'Römisch-deutscher König'
+          : emperorTitle26(l, l.gender);
+    t = head + ', ' + t;
+  }
+  const office = typeof krOffice26 === 'function' ? krOffice26(l) : '';
+  return office ? t + ', ' + office : t;
 };
 const childTitleUnion27 = childTitle27;
 childTitle27 = function (l, p) {

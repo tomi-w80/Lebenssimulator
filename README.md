@@ -233,6 +233,10 @@ Böhmen, Erzherzog von Österreich, Herzog von Bayern und Graf von Wernigerode�
 zurücksetzen. Ältere Spielstände werden einmalig nachgebessert: Heiratsbündnisse der Kinder mit kleineren Ländern werden
 nachträglich vereint.
 
+**Version 28.2:** Wer als Herrscher vereinter Länder zum römisch-deutschen König gewählt (bzw. zum Kaiser gekrönt) wird,
+trägt diesen Titel jetzt auch vorne im Ländertitel: „Römisch-deutscher König, König von Böhmen, …“. Wird durch Heirat
+ein ranghöheres Land Hauptland, zieht die Kaiserwürde mit.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
