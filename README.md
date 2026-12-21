@@ -215,6 +215,16 @@ Manufaktur zur Fabrik ausbauen. **Auswanderung nach Amerika** (1848): für die �
 Englisch lernen, Land kaufen (ab 1862 Heimstätte) oder einen Laden eröffnen, die Familie nachholen und sich nach fünf
 Jahren einbürgern lassen.
 
+**Etappe 5 – Erbfolgestreit, Brautwerbung, Residenzstadt (historischer Modus, Normal- und Abenteuermodus):** Nach einer
+Vereinigung durch Heirat kann ein Verwandter des alten Herrscherhauses Anspruch auf das erheiratete Land erheben. Dann
+entscheidest du: **abfinden** (sicher, aus der Staatskasse), **vor Gericht ziehen** (Hofgericht, ab 1495
+Reichskammergericht; verlierst du, wird eine Entschädigung fällig) oder es auf eine **Fehde bzw. einen Waffengang**
+ankommen lassen (verlierst du, ist das Land wieder weg). **Brautwerbung** unter „Reich“ → „Hof und Dynastie“: ein
+Spielmoment in drei Runden (Gesandter, Geschenk, Angebot). Wer trifft, was der andere Hof schätzt (Ehre, Reichtum oder
+Bildung), verbessert die Beziehung und die Aussicht auf ein Ja zum Antrag, im selben und im folgenden Jahr. **Residenzstadt
+ausbauen:** Marktplatz, Mühlen, Schule, Spital, Brücke und Straßen, ab 1650 Hoftheater und Manufaktur, ab 1840 Bahnhof.
+Die Bauten zahlt die Staatskasse; sie erhöhen die Einnahmen des Landes (und damit das Kammergut) oder die Zufriedenheit.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

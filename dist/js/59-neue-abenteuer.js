@@ -13,6 +13,12 @@
 const ADV_NEW28 = ['knappe', 'erfinder', 'amerika'];
 const advSt28 = (l) => l?.adv27?.st || {};
 const advLive59 = (l, id) => l?.adv27?.id === id && !l.adv27.end && l.alive;
+// Eintrag in die Familienchronik ohne zweiten Eintrag im Lebenslauf (den schreibt die Aktion selbst)
+function chronOwn28(l, icon, text) {
+  if (typeof chron26 !== 'function' || !l?.hist26) return;
+  chron26(l, icon, text, false);
+  if (l.hist26.chron?.[0]) l.hist26.chron[0].own = true;
+}
 
 // --- Szenario: Vom Knappen zum Ritter ---
 const KNIGHT_STAGES59 = [
@@ -102,8 +108,7 @@ function knightDub59() {
     'Abenteuer',
     'good',
   );
-  if (typeof chron26 === 'function' && l.hist26)
-    chron26(l, '⚔️', l.name + ' wird zum Ritter geschlagen.', true);
+  chronOwn28(l, '⚔️', l.name + ' wird zum Ritter geschlagen.');
   advCheck27(l);
   advModal27();
   finish('Du bist jetzt ' + (w ? 'Ritterin' : 'Ritter') + '!');
@@ -118,8 +123,7 @@ function knightGrant59(l, why) {
     'Abenteuer',
     'good',
   );
-  if (typeof chron26 === 'function' && l.hist26)
-    chron26(l, '🏰', l.name + ' erhält ' + st.lehen.n + ' als Lehen.', true);
+  chronOwn28(l, '🏰', l.name + ' erhält ' + st.lehen.n + ' als Lehen.');
 }
 function knightCampaign59() {
   const l = s;
@@ -292,8 +296,7 @@ function inventExpand59() {
   advRep27(l, 5, 'Ausbau zur ' + next.n);
   const msg = next.i + ' Deine Werkstatt ist jetzt eine ' + next.n + '.';
   addLog(l, msg, 'Abenteuer', 'good');
-  if (typeof chron26 === 'function' && l.hist26)
-    chron26(l, next.i, l.name + ' gründet eine ' + next.n + '.', true);
+  chronOwn28(l, next.i, l.name + ' gründet eine ' + next.n + '.');
   advCheck27(l);
   advModal27();
   finish(msg);
