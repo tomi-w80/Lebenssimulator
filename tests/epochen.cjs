@@ -98,7 +98,8 @@ assert.match(logText(E), /Neue Erfindung: Eisenbahn/);
 // --- Währungsreform 1948: Reichsmark → D-Mark (Ersparnisse 10:1) ---
 const W = device();
 life(W, { startYear: 1950, age: 30 }, true);
-W.run(`s.baseYear=1946;s.startAge=s.age;s.era25.cur='rm';s.era25.year=1946;s.cash=10000;s.bank=0;s.loan=0;s.invest=0;
+// Ohne Familie: ein zufälliges Erbe würde die Ersparnisse nach der Reform wieder auffüllen.
+W.run(`s.baseYear=1946;s.startAge=s.age;s.era25.cur='rm';s.era25.year=1946;s.cash=10000;s.bank=0;s.loan=0;s.invest=0;s.family=[];s.partner=null;
   s.job={id:JOBS[0].id,level:0,salary:3000,performance:60,years:1};render();`);
 assert.equal(W.run('eraCurrency(s).name'), 'Reichsmark');
 years(W, 1);
