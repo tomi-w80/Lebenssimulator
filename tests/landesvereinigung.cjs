@@ -65,8 +65,8 @@ assert.equal(D.run('s.hist26.terr'), duchy, 'Herzogtum ist Hauptland');
 assert.deepEqual(J(D, 's.hist26.united27'), [homeId]);
 assert.ok(J(D, 'myLands26(s)').includes(duchy));
 // Gemeinsamer Titel nach dem ranghöchsten Land
-assert.equal(D.run('myTitle26(s)'), 'Herzog von ' + dShort + ' und ' + homeShort);
-assert.match(D.run('role(currentPartner(s))'), new RegExp('Herzogin von ' + dShort + ' und ' + homeShort));
+assert.equal(D.run('myTitle26(s)'), 'Herzog von ' + dShort + ' und Graf von ' + homeShort);
+assert.match(D.run('role(currentPartner(s))'), new RegExp('Herzogin von ' + dShort + ' und Gräfin von ' + homeShort));
 // Gemeinsame Staatskasse
 assert.equal(D.run('s.hist26.w.t[s.hist26.terr].tr'), tr0 + 50000, 'Kassen zusammengelegt');
 assert.equal(D.run('s.hist26.w.t[s.hist26.terr].debt||0'), debt0 + 8000, 'Schulden zusammengelegt');
@@ -203,7 +203,7 @@ assert.ok(D.run("unionOk27(s,{key:'k:bohemia',tid:'bohemia'})"), 'Königreich l�
 D.run("diplomacy26('bohemia','marriage')");
 assert.ok(D.run("s.hist26.w.t['bohemia'].r.me"), 'Böhmen gehört jetzt der Familie');
 assert.equal(D.run('s.hist26.terr'), 'bohemia', 'Königreich wird Hauptland');
-assert.equal(D.run('myTitle26(s)'), 'König von Böhmen und ' + homeB);
+assert.equal(D.run('myTitle26(s)'), 'König von Böhmen und Graf von ' + homeB);
 assert.ok(D.run('isElector26(s.hist26.terr,histYear26(s))'), 'als König von Böhmen Kurfürst');
 const sp = D.run(`story25(s.family.find(p=>p.id==='${sonB}')).spouse.name`);
 assert.equal(

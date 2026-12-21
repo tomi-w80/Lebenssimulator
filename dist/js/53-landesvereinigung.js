@@ -14,6 +14,10 @@
  * neue Land ranghöher, wird es zum Hauptland: Man wird König bzw. Kurfürst und stimmt bei Wahlen mit. Bei
  * jedem Heiratsbündnis der Kinder steht die Ehepartnerin bzw. der Ehepartner im Profil des Kindes
  * („Verheiratet mit Ludmila, Prinzessin von Böhmen“). Ältere Spielstände werden einmalig nachgetragen.
+ * Version 28.1: Auch kleinere Länder werden vereint (z. B. Österreich mit dem Königreich Böhmen). Der Titel nennt
+ * jedes Land mit seinem Rang („König von Böhmen, Erzherzog von Österreich, Herzog von Bayern und Graf von
+ * Wernigerode“). Wer viele Länder hat, kann dem Reich einen eigenen Namen geben (l.hist26.realm28, Modul 61):
+ * dann heißt es z. B. „König von Osten“ und „Kronprinz von Osten“.
  * Zustand: l.hist26.united27 = [Territorium-IDs], die durch Heirat vereint wurden (ohne das Hauptland).
  */
 const UNION_TYPES27 = [...GRAF_TYPES27, 'kingdom'];
@@ -26,8 +30,7 @@ function unionOk27(l, c) {
   if (!t || !UNION_TYPES27.includes(t.t) || !hereditary26(t)) return false;
   if (c.tid === h.terr || myLands26(l).includes(c.tid)) return false;
   const own = terrAt26(h.terr, y);
-  if (!own || !UNION_TYPES27.includes(own.t) || !hereditary26(own)) return false;
-  return terrRank26(c.tid, y) >= terrRank26(h.terr, y);
+  return !!own && UNION_TYPES27.includes(own.t) && hereditary26(own);
 }
 const unitedLands27 = (l) => {
   const y = histYear26(l);
@@ -40,12 +43,24 @@ const isUnited27 = (l) => grafLine27(l) && (l.hist26.united27 || []).some((id) =
 const joinNames27 = (names) =>
   names.length < 2 ? names[0] || '' : names.slice(0, -1).join(', ') + ' und ' + names.at(-1);
 const unitedNames27 = (l) => joinNames27(unitedLands27(l).map((t) => shortName26(t.n)));
-// „Herzog von Lothringen und Henneberg“: Titel des ranghöchsten Landes für alle Länder
+// Eigener Name des Reichs (Modul 61) oder alle Ländernamen: „Kronprinz von Osten“
+const realmName28 = (l) => (isUnited27(l) && l.hist26.realm28) || unitedNames27(l);
+// „König von Böhmen, Erzherzog von Österreich, Herzog von Bayern und Lothringen und Graf von Wernigerode“:
+// jedes Land mit seinem eigenen Rang; mit eigenem Reichsnamen „König von Osten“.
 function unitedTitle27(l, g) {
-  const lands = unitedLands27(l);
+  const lands = unitedLands27(l),
+    y = histYear26(l);
   if (!lands.length) return '';
-  const top = rulerTitle26(lands[0], g, histYear26(l)).split(' von ')[0];
-  return top + ' von ' + unitedNames27(l);
+  const word = (t) => rulerTitle26(t, g, y).split(' von ')[0].split(' in ')[0];
+  if (l.hist26.realm28 && lands.length > 1) return word(lands[0]) + ' von ' + l.hist26.realm28;
+  const groups = [];
+  for (const t of lands) {
+    const w = word(t),
+      grp = groups.find((x) => x.w === w);
+    if (grp) grp.n.push(shortName26(t.n));
+    else groups.push({ w, n: [shortName26(t.n)] });
+  }
+  return joinNames27(groups.map((x) => x.w + ' von ' + joinNames27(x.n)));
 }
 
 // Heiratsliste: Wer ein Land regiert, sieht alle Personen, deren Land sich vereinen ließe, vorne – auch Töchter und
@@ -190,7 +205,7 @@ childTitle27 = function (l, p) {
   if (p.role !== 'child' || !isUnited27(l) || !iRule26(l)) return childTitleUnion27(l, p);
   const top = unitedLands27(l)[0],
     type = typeOf26(top),
-    by = ' von ' + unitedNames27(l),
+    by = ' von ' + realmName28(l),
     k = p.gender === 'w' ? 1 : 0,
     heir = myHeirs26(l, top)[0];
   if (p.alive && heir?.id === p.id && type.heir) return type.heir[k] + by;
