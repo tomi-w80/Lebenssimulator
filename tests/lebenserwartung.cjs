@@ -49,7 +49,7 @@ D.run("s.health=60;s.conditions=[{id:'cold',name:'Erkältung',severity:10,until:
 const h0 = D.run('s.health');
 calmYear(D);
 assert.ok(!D.run("s.conditions.some(c=>c.id==='cold')"), 'Krankheit klingt ab');
-assert.ok(D.run('s.health') >= h0 + 2, 'abgeklungene Krankheit gibt Punkte zurück');
+assert.ok(D.run('s.health') >= h0 + 6, 'abgeklungene Krankheit gibt Punkte zurück (+5) zusätzlich zur Erholung');
 
 // Erholung: ohne Erholung bliebe die Gesundheit bei festem Zufall bei 50
 {
