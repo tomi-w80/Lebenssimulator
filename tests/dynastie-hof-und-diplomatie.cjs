@@ -24,11 +24,11 @@ const years = (D, n) => {
   for (let i = 0; i < n; i++) D.run('s.event=null;s.eventQueue=[];s.health=100;if(s.alive)yearAdvance(s)');
 };
 const text = (D) => D.dialog().replace(/<[^>]+>/g, ' ');
-// Eine fremde Erbherrschaft mit Herrscher (Spielfigur) wählen.
+// Eine fremde Erbherrschaft mit Herrscher (Spielfigur) wählen – eine, die sich nicht durch Heirat vereint (27.4+).
 const otherLand = (D) =>
   D.run(
     `Object.keys(s.hist26.w.t).find(id=>{const t=terrAt26(id,histYear26(s)),r=s.hist26.w.t[id].r;` +
-      `return id!==s.hist26.terr&&t&&r&&!r.me&&!r.fam&&hereditary26(t)&&terrRank26(id,histYear26(s))>=45&&s.hist26.w.emp?.tid!==id})`,
+      `return id!==s.hist26.terr&&t&&r&&!r.me&&!r.fam&&hereditary26(t)&&terrRank26(id,histYear26(s))>=45&&s.hist26.w.emp?.tid!==id&&!(typeof unionOk27==='function'&&unionOk27(s,{key:'k:'+id,tid:id}))})`,
   );
 
 // --- 1. Erziehung eines Thronfolgers: Privatlehrer, Eltern zahlen, Sprachen, Kavalierstour ---
@@ -89,6 +89,10 @@ assert.doesNotMatch(text(D), /Kavalierstour/, 'Kavalierstour erst ab 1600');
 D = hist({ birth: 1470, estate: 'ruler', terr: 'saxony', house: 'Wettiner' }, { age: 24 });
 D.run('s.cash=price(s,5e6)');
 let land = otherLand(D);
+// Erbfolge über Töchter festlegen, damit die Prüfung den Erbanspruch zeigen kann
+D.run(
+  `const t=terrAt26('${land}',histYear26(s));if(lawOf26(s,t)==='salic')(HIST_DEF26['${land}'].o||={}).law='semi';`,
+);
 D.run(
   `const st=s.hist26.w.t['${land}'];st.r.h='Testhaus';st.r.k=[{n:'Anna',g:'w',b:eraYear(s)-22},{n:'Otto',g:'m',b:eraYear(s)-26}];st.rel=30;`,
 );

@@ -10,16 +10,20 @@
  * Das ist ein fiktiver Spielverlauf und wird so in der Chronik vermerkt.
  * Version 27.4: gilt auch im historischen Normalmodus, wenn man ein Land von der Grafschaft bis zum
  * Erzherzogtum regiert (Königreiche und geistliche Länder bleiben bei der bisherigen Personalunion).
- * Zustand: l.hist26.united27 = [Territorium-IDs], die durch Heirat vereint wurden.
+ * Version 27.6: Auch Königreiche und Kurfürstentümer lassen sich durch Heirat vereinen (z. B. Böhmen). Ist das
+ * neue Land ranghöher, wird es zum Hauptland: Man wird König bzw. Kurfürst und stimmt bei Wahlen mit. Bei
+ * jedem Heiratsbündnis der Kinder steht die Ehepartnerin bzw. der Ehepartner im Profil des Kindes
+ * („Verheiratet mit Ludmila, Prinzessin von Böhmen“). Ältere Spielstände werden einmalig nachgetragen.
+ * Zustand: l.hist26.united27 = [Territorium-IDs], die durch Heirat vereint wurden (ohne das Hauptland).
  */
-const UNION_TYPES27 = GRAF_TYPES27;
+const UNION_TYPES27 = [...GRAF_TYPES27, 'kingdom'];
 
 function unionOk27(l, c) {
   if (!c?.tid || !grafLine27(l) || !iRule26(l) || !/^[rk]:/.test(c.key || '')) return false;
   const h = l.hist26,
     y = histYear26(l),
     t = terrAt26(c.tid, y);
-  if (!t || !UNION_TYPES27.includes(t.t) || !hereditary26(t) || isElector26(c.tid, y)) return false;
+  if (!t || !UNION_TYPES27.includes(t.t) || !hereditary26(t)) return false;
   if (c.tid === h.terr || myLands26(l).includes(c.tid)) return false;
   const own = terrAt26(h.terr, y);
   if (!own || !UNION_TYPES27.includes(own.t) || !hereditary26(own)) return false;
@@ -114,6 +118,7 @@ function uniteLands27(l, tid, p, before) {
   const un = (h.united27 ||= []);
   if (!un.includes(tid)) un.push(tid);
   if (h.claims26) delete h.claims26[tid];
+  if (terrRank26(tid, y) > terrRank26(h.terr, y)) switchMain27(l, tid);
   mergeTreasury27(l);
   st.rel = 100;
   if (p) p.job = unitedTitle27(l, p.gender);
@@ -142,6 +147,17 @@ function uniteLands27(l, tid, p, before) {
     l.adv27 ? 'Abenteuer' : 'Herrschaft',
     'good',
   );
+}
+// Das ranghöhere Land wird Hauptland (Titel, Kurstimme, Staatskasse); das bisherige zählt zu den vereinten
+function switchMain27(l, tid) {
+  const h = l.hist26,
+    old = h.terr;
+  if (!old || old === tid) return;
+  h.terr = tid;
+  h.unions26 = (h.unions26 || []).filter((id) => id !== tid);
+  if (!h.unions26.includes(old)) h.unions26.push(old);
+  h.united27 = (h.united27 || []).filter((id) => id !== tid);
+  if (!h.united27.includes(old)) h.united27.push(old);
 }
 // Gemeinsame Staatskasse: Kassen und Schulden der vereinten Länder fließen in die Hauptkasse
 function mergeTreasury27(l) {
@@ -206,14 +222,82 @@ const diplomacyUnion27 = diplomacy26;
 diplomacy26 = function (tid, k, force) {
   const l = s,
     st = l?.hist26?.w.t[tid],
-    unite = k === 'marriage' && st?.r && unionOk27(l, { key: 'k:' + tid, tid }),
+    marry = k === 'marriage' && st?.r,
+    unite = marry && unionOk27(l, { key: 'k:' + tid, tid }),
     before = unite && !st.r.fam && !st.r.me ? rulerName26(st.r) : null,
-    m = unite ? myMatchKid26(l, tid) : null;
+    m = marry ? myMatchKid26(l, tid) : null;
   const r = diplomacyUnion27(tid, k, force);
-  if (unite && m && m.c.married26?.tid === tid) {
-    uniteLands27(l, tid, null, before);
-    forceClose();
-    finish('Heiratsbündnis: Die Länder sind vereint!');
+  if (m && m.c.married26?.tid === tid) {
+    spouseStory27(l, m.c, true);
+    if (unite) {
+      uniteLands27(l, tid, null, before);
+      forceClose();
+      finish('Heiratsbündnis: Die Länder sind vereint!');
+    }
+  }
+  return r;
+};
+// Ehepartner aus einem Heiratsbündnis im Profil des Kindes: „Ludmila, Prinzessin von Böhmen“
+function spouseName27(l, c) {
+  const m = c.married26,
+    t = m?.tid ? terrAt26(m.tid, histYear26(l)) : null,
+    first = String(m?.n || '').split(' von ')[0],
+    g = c.gender === 'w' ? 'm' : 'w',
+    title = t ? kidTitle26(t, g) : '';
+  return title ? first + ', ' + title : m?.n || '';
+}
+function spouseStory27(l, c, log) {
+  if (!c.married26 || typeof story25 !== 'function') return;
+  const st = story25(c);
+  if (st.spouse && !st.spouse.gone) return;
+  st.spouse = { name: spouseName27(l, c), y: c.married26.y ?? storyYear25(l) };
+  delete st.dating;
+  if (log) storyAdd25(l, c, '💍', 'heiratet ' + st.spouse.name + ' (Heiratsbündnis).', true);
+}
+// Kinder, die schon (in ihrer eigenen Lebensgeschichte) verheiratet sind, stehen nicht mehr zur Wahl
+myMatchKid26 = function (l, tid) {
+  const st = l.hist26.w.t[tid],
+    year = eraYear(l);
+  if (!st?.r || st.r.me || st.r.fam || !st.r.k) return null;
+  for (const c of l.family.filter(
+    (p) =>
+      p.role === 'child' &&
+      p.alive &&
+      p.age >= 18 &&
+      !p.married26 &&
+      !p.spouse &&
+      !(p.story25?.spouse && !p.story25.spouse.gone),
+  )) {
+    const i = st.r.k.findIndex(
+      (k) => !k.d && !k.mar && k.g !== c.gender && year - k.b >= 18 && year - k.b <= 40,
+    );
+    if (i >= 0) return { c, i };
+  }
+  return null;
+};
+// Kurstimme eines vereinten Landes gibt der Spieler selbst ab
+const electionPickUnion27 = electionPick26;
+electionPick26 = function (l, el, v, among) {
+  const h = l.hist26;
+  if (v !== h.terr && iRule26(l) && myLands26(l).includes(v))
+    return electionPickUnion27(l, el, h.terr, among);
+  return electionPickUnion27(l, el, v, among);
+};
+// Einmalig für ältere Spielstände: Ehepartner nachtragen, Heiratsbündnisse mit Königreichen/Kurfürstentümern vereinen
+const ensureLifeUnion27 = ensureLife;
+ensureLife = function (l, ...args) {
+  const r = ensureLifeUnion27(l, ...args);
+  const h = l?.hist26;
+  if (h?.w?.t && !h.fix276 && Array.isArray(l.family)) {
+    h.fix276 = true;
+    for (const c of l.family.filter((p) => p.role === 'child' && p.married26)) spouseStory27(l, c, false);
+    if (iRule26(l))
+      for (const c of l.family.filter((p) => p.role === 'child' && p.alive && p.married26?.tid)) {
+        const tid = c.married26.tid,
+          st = h.w.t[tid];
+        if (st?.r && !st.r.me && !st.r.fam && unionOk27(l, { key: 'k:' + tid, tid }))
+          uniteLands27(l, tid, null, rulerName26(st.r));
+      }
   }
   return r;
 };

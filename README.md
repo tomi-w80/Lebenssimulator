@@ -164,6 +164,15 @@ Knopf. Stirbt jemand aus der **Familie**, zeigt die Karte „📰 Neuigkeiten au
 170 fl hinterlassen“ oder „Deine Mutter … Sie hat dir 9 fl hinterlassen“. Mit „Gelesen ✓“ verschwindet die Karte;
 im nächsten Jahr beginnt eine neue. Gilt in beiden Modi.
 
+### Version 27.6 – Königreiche vereinen, Ehepartner im Profil
+
+Auch **Königreiche und Kurfürstentümer** lassen sich jetzt durch Heirat oder Heiratsbündnis mit dem eigenen Land
+vereinen. Ist das neue Land ranghöher, wird es zum **Hauptland**: Aus dem Herzog von Bayern und Wernigerode wird so
+der „König von Böhmen, Bayern und Wernigerode“ – samt Kurstimme bei der Königswahl. Bei einem **Heiratsbündnis** steht
+die Ehefrau bzw. der Ehemann nun im Profil des Kindes („Verheiratet mit Ludmila, Prinzessin von Böhmen“), und ein
+verheiratetes Kind wird nicht erneut verheiratet. Bestehende Spielstände werden beim ersten Laden einmalig
+nachgebessert. Geistliche Länder bleiben ausgenommen (nicht erblich).
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
