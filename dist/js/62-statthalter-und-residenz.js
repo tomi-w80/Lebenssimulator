@@ -3,7 +3,8 @@
  * Statthalter: Wer mehrere Länder regiert, bleibt selbst König (oder Herzog …) und setzt in den anderen Ländern
  * Kinder, Geschwister oder Enkel als Statthalter ein. Sie tragen dort einen eigenen Titel, z. B. „Herzog von Bayern
  * (Statthalter)“ oder „Vizekönig von Böhmen (Statthalter)“. Ein guter Statthalter bringt mehr Einnahmen und
- * zufriedenere Untertanen; dafür bekommt er eine kleine Apanage aus der Staatskasse.
+ * zufriedenere Untertanen; dafür bekommt er jedes Jahr eine Apanage aus der Staatskasse: 3 % der Bruttoeinnahmen
+ * seines Landes, der Thronfolger (Erbprinz, Kronprinz …) 5 % (Version 29.1).
  * Zustand: l.hist26.gov29 = { Territorium-ID: Personen-ID }.
  *
  * Residenz: Der Hof kann in ein anderes eigenes Land oder in eine andere Stadt umziehen (z. B. von Prag nach Wien).
@@ -209,6 +210,19 @@ function govTitle29(l, tid, g) {
       : rulerTitle26(t, g, y).split(' von ')[0].split(' in ')[0];
   return w + ' von ' + shortName26(t.n);
 }
+// Apanage (Version 29.1): 3 % der Bruttoeinnahmen des Landes, für den Thronfolger 5 %
+const GOV_SHARE29 = 0.03,
+  GOV_SHARE_HEIR29 = 0.05;
+function govIsHeir29(l, p) {
+  const top = unitedLands27(l)[0] || terrAt26(l.hist26.terr, histYear26(l));
+  return !!top && myHeirs26(l, top)[0]?.id === p.id;
+}
+const govShare29 = (l, p) => (govIsHeir29(l, p) ? GOV_SHARE_HEIR29 : GOV_SHARE29);
+const govApanage29 = (l, tid, p) => {
+  const st = l.hist26.w.t[tid],
+    t = terrAt26(tid, histYear26(l));
+  return st && t ? Math.round(terrIncome26(st, t, eraYear(l)) * govShare29(l, p)) : 0;
+};
 const govLabel29 = (l, tid, p) =>
   govTitle29(l, tid, p.gender) + ' (Statthalter' + (p.gender === 'w' ? 'in' : '') + ')';
 
@@ -290,7 +304,13 @@ function govModal29() {
           ' · Fähigkeit ' +
           govComp29(p) +
           (govLoyal29(p)
-            ? ' · +' + Math.round(govBonus29(p) * 100) + ' % Einnahmen'
+            ? ' · +' +
+              Math.round(govBonus29(p) * 100) +
+              ' % Einnahmen · Apanage ' +
+              Math.round(govShare29(l, p) * 100) +
+              ' % = ' +
+              money26(govApanage29(l, tid, p)) +
+              '/Jahr'
             : ' · untreu: wirtschaftet in die eigene Tasche')
         : 'Kein Statthalter – du verwaltest das Land aus der Ferne.';
       return (
@@ -329,7 +349,7 @@ function govModal29() {
     .join('');
   modal(
     '🧑‍⚖️ Statthalter',
-    '<p class="small">Du bleibst Herrscher über alle Länder. Ein Statthalter verwaltet ein Land für dich und trägt dort einen eigenen Titel. Je fähiger und treuer er ist, desto mehr bringt das Land ein (4–10 %); die Untertanen sind zufriedener. Er erhält eine Apanage von 2 % der Landeseinnahmen aus der Staatskasse.' +
+    '<p class="small">Du bleibst Herrscher über alle Länder. Ein Statthalter verwaltet ein Land für dich und trägt dort einen eigenen Titel. Je fähiger und treuer er ist, desto mehr bringt das Land ein (4–10 %); die Untertanen sind zufriedener. Als Apanage bekommt er jedes Jahr 3 % der Bruttoeinnahmen seines Landes aus der Staatskasse, dein Thronfolger 5 %. Dein eigenes Einkommen (Kammergut und Zivilliste) bleibt gleich.' +
       (cands.length
         ? ''
         : ' Statthalter können Kinder, Geschwister oder Enkel ab 16 Jahren werden – du hast gerade niemanden.') +
@@ -366,7 +386,7 @@ function govYear29(l) {
       continue;
     }
     if (st.sat < 85) st.sat = clamp(st.sat + 1);
-    const ap = Math.round(terrIncomeGov29(st, t, year) * 0.02);
+    const ap = govApanage29(l, tid, p);
     if (main && ap > 0 && main.tr >= ap) {
       main.tr = Math.round(main.tr - ap);
       p.wealth = Math.round((p.wealth || 0) + price(l, ap));
