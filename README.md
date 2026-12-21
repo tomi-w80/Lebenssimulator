@@ -207,6 +207,14 @@ ein. **Missernten** und **Seuchen** passend zur Epoche (Pest, Pocken, Cholera, S
 eine Entscheidung: Vorräte kaufen, sparen oder teilen; die Stadt abriegeln, aufs Land fliehen oder bleiben und helfen.
 Vor 1950 können dabei Angehörige sterben – je nach Entscheidung seltener oder häufiger.
 
+**Etappe 4 – drei neue Abenteuer:** **Vom Knappen zum Ritter** (1480, Grafschaft Württemberg): als Page und Knappe
+Reiten, Waffen und höfische Bildung üben, Turniere und Kriegszüge bestreiten, mit 18 den Ritterschlag empfangen und vom
+Grafen ein eigenes Lehen erhalten. **Der Erfinder** (1790, Chemnitz): in der Werkstatt tüfteln, Erfindungen mit einem
+Privileg (ab 1877 Patent) vor Nachahmern schützen, auf der Leipziger Messe Aufträge holen und von der Werkstatt über die
+Manufaktur zur Fabrik ausbauen. **Auswanderung nach Amerika** (1848): für die Überfahrt sparen (Zwischendeck oder Kabine),
+Englisch lernen, Land kaufen (ab 1862 Heimstätte) oder einen Laden eröffnen, die Familie nachholen und sich nach fünf
+Jahren einbürgern lassen.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
