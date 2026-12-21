@@ -192,6 +192,14 @@ guter Pflege deutlich älter. Neu im Gesundheitszentrum: geschätzte **Lebenserw
 Privatarzt; jährliche Kosten, Gesundheit +2 und eine Behandlung pro Jahr) und die **Badereise** bzw. **Kur** (einmal im
 Jahr).
 
+**Etappe 2 – Testament und Erziehung der Kinder (beide Modi):** Das **Testament** zeigt, wer wie viel erbt, und bietet
+drei Verteilungen: zu gleichen Teilen, Haupterbe (70 %) oder Alleinerbe (100 %, samt Besitz). Die Firma geht über das
+Familienunternehmen geschlossen an den Nachfolger. Titel und Land folgen im historischen Modus dem Erbrecht; nur im
+alternativen Geschichtsverlauf kann der Titelerbe frei bestimmt werden. Die **Erziehung** wählst du für jedes
+minderjährige Kind – je nach Epoche Privatlehrer, Kloster- und Domschule, Pagen- und Knappendienst (Söhne, bis 1600),
+Lehre beim Meister bzw. Ausbildung, Lateinschule/Gymnasium, Internat oder Nachhilfe. Die Kosten fallen jährlich an, die
+Bildung steigt, und mit 18 folgt ein passender Lebensweg: Ritterschlag, geistlicher Stand, Handwerk oder Studium.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
