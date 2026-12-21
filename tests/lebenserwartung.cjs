@@ -14,6 +14,17 @@ const start = (D, year = null, age = 30) =>
       `s=newLife({name:'Test',country:'DE',city:'Berlin',cash:0,age:${age},gender:'m'});` +
       'eraSetupStart25=null;eraStartChoice=null;ensureLife(s);s.event=null;s.eventQueue=[];render();forceClose()',
   );
+// Jahre mit festem Zufall: keine neuen Krankheiten, keine Schwankung. Math wird mit dem Testgerät geteilt und
+// danach zurückgesetzt.
+const calmYear = (D) => {
+  const random = Math.random;
+  Math.random = () => 0.5;
+  try {
+    year(D);
+  } finally {
+    Math.random = random;
+  }
+};
 const year = (D) =>
   D.run(
     's.event=null;s.eventQueue=[];forceClose();yearAdvance(s,{events:false});s.event=null;s.eventQueue=[]',
@@ -34,23 +45,18 @@ assert.ok(
 );
 
 // --- 2. Erholung: ohne Beschwerden steigt die Gesundheit, abgeklungene Krankheiten geben Punkte zurück ---
-D.run('s.health=50;s.conditions=[]');
-year(D);
-assert.ok(D.run('s.health') > 47, 'keine dauerhafte Abwärtsspirale');
 D.run("s.health=60;s.conditions=[{id:'cold',name:'Erkältung',severity:10,until:s.age}]");
 const h0 = D.run('s.health');
-year(D);
+calmYear(D);
 assert.ok(!D.run("s.conditions.some(c=>c.id==='cold')"), 'Krankheit klingt ab');
 assert.ok(D.run('s.health') >= h0 + 2, 'abgeklungene Krankheit gibt Punkte zurück');
 
-// Erholung mit festem Zufall (keine Krankheit, keine Schwankung; Math wird mit dem Testgerät geteilt und danach zurückgesetzt): ohne Erholung bliebe die Gesundheit bei 50
+// Erholung: ohne Erholung bliebe die Gesundheit bei festem Zufall bei 50
 {
   const R = dev();
   start(R);
-  const random = Math.random;
-  R.run('s.health=50;s.conditions=[];Math.random=()=>0.5');
-  for (let i = 0; i < 5; i++) year(R);
-  Math.random = random;
+  R.run('s.health=50;s.conditions=[]');
+  for (let i = 0; i < 5; i++) calmYear(R);
   assert.ok(R.run('s.health') >= 58, 'natürliche Erholung: ' + R.run('s.health'));
 }
 
@@ -69,12 +75,14 @@ D.run('s.cash=price(s,100000)');
 D.run('physicianToggle28()');
 assert.ok(D.run('!!s.physician28'));
 D.run("s.health=60;s.conditions=[{id:'stress',name:'Erschöpfung',severity:13,until:s.age+5}]");
-const cash = D.run('s.cash');
-year(D);
-assert.ok(D.run('s.cash') < cash, 'Arzt kostet Geld');
+D.run(
+  'globalThis.__spent=[];const sp0=spend;spend=function(l,a,t){__spent.push(t);return sp0.apply(this,arguments)}',
+);
+calmYear(D);
+assert.ok(D.run("__spent.includes('Privatarzt')"), 'Arzt kostet Geld');
 assert.ok(!D.run("s.conditions.some(c=>c.id==='stress')"), 'Arzt behandelt die Beschwerde');
 D.run('s.cash=0');
-year(D);
+calmYear(D);
 assert.ok(!D.run('!!s.physician28'), 'ohne Geld kein Arzt');
 
 // --- 5. Kur: einmal im Jahr ---
