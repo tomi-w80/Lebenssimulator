@@ -58,6 +58,14 @@ const roleOf = (D, id) => D.run(`role(s.family.find(p=>p.id==='${id}'))`);
     /Herzog von (Bayern und Lothringen|Lothringen und Bayern) und Graf von/,
   );
 
+  // Kaiserwahl gewonnen (28.2): Königs- bzw. Kaiserwürde bleibt vor dem Ländertitel
+  D.run('s.hist26.w.emp={...(s.hist26.w.emp||{}),tid:s.hist26.terr,crowned:false}');
+  assert.ok(D.run('amEmperor26(s)'));
+  assert.match(D.run('myTitle26(s)'), /^Römisch-deutscher König, König von Böhmen, Erzherzog von Österreich/);
+  D.run('s.hist26.w.emp.crowned=true');
+  assert.match(D.run('myTitle26(s)'), /^Römisch-deutscher Kaiser, König von Böhmen/);
+  D.run("s.hist26.w.emp.tid='hungary-nicht-da'");
+
   // --- 2. Reich benennen ---
   D.run('myRealmModal26()');
   assert.match(D.dialog(), /Reich benennen/);
@@ -111,6 +119,22 @@ const roleOf = (D, id) => D.run(`role(s.family.find(p=>p.id==='${id}'))`);
   assert.doesNotMatch(D.dialog(), /Reich benennen/);
   D.run("s.hist26.realm28='Osten'");
   assert.equal(D.run('myTitle26(s)'), 'König von Böhmen', 'Name gilt nur mit mehreren Ländern');
+}
+
+// --- 3b. Kaiserwürde wandert mit, wenn durch Heirat ein ranghöheres Land Hauptland wird ---
+{
+  const D = dev();
+  D.run(
+    `histCreating26=${JSON.stringify({ birth: 1460, estate: 'ruler', terr: 'bavaria', house: 'Wittelsbacher' })};` +
+      `s=newLife(${JSON.stringify({ name: 'Karl', country: 'DE', city: 'X', cash: 0, age: 40, gender: 'm' })});` +
+      `histCreating26=null;ensureLife(s);s.event=null;s.eventQueue=[];render();forceClose();`,
+  );
+  D.run("s.hist26.w.emp={...(s.hist26.w.emp||{}),tid:'bavaria',crowned:true}");
+  assert.ok(D.run('amEmperor26(s)'));
+  D.run("uniteLands27(s,'bohemia',null,null);forceClose()");
+  assert.equal(D.run('s.hist26.terr'), 'bohemia');
+  assert.equal(D.run('s.hist26.w.emp.tid'), 'bohemia', 'Kaisersitz zieht mit');
+  assert.match(D.run('myTitle26(s)'), /^Römisch-deutscher Kaiser, König von Böhmen und Herzog von Bayern$/);
 }
 
 // --- 4. Älterer Spielstand: Bündnis mit Österreich ohne Vereinigung wird einmalig nachgetragen ---
