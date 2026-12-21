@@ -200,6 +200,13 @@ minderjährige Kind – je nach Epoche Privatlehrer, Kloster- und Domschule, Pag
 Lehre beim Meister bzw. Ausbildung, Lateinschule/Gymnasium, Internat oder Nachhilfe. Die Kosten fallen jährlich an, die
 Bildung steigt, und mit 18 folgt ein passender Lebensweg: Ritterschlag, geistlicher Stand, Handwerk oder Studium.
 
+**Etappe 3 – Feste, Missernten und Seuchen (beide Modi):** Unter Aktivitäten kannst du einmal im Jahr ein **Fest**
+ausrichten – Geburtstag, runder Geburtstag, Hochzeitsfest, als Herrscher auch Krönungsfeier, Thronjubiläum und Volksfest
+(aus der Staatskasse). Je größer das Fest, desto mehr Freude, Ansehen und Zufriedenheit; große Feste laden Nachbarhöfe
+ein. **Missernten** und **Seuchen** passend zur Epoche (Pest, Pocken, Cholera, Spanische Grippe, Grippewellen) verlangen
+eine Entscheidung: Vorräte kaufen, sparen oder teilen; die Stadt abriegeln, aufs Land fliehen oder bleiben und helfen.
+Vor 1950 können dabei Angehörige sterben – je nach Entscheidung seltener oder häufiger.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
