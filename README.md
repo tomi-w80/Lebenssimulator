@@ -173,6 +173,16 @@ die Ehefrau bzw. der Ehemann nun im Profil des Kindes („Verheiratet mit Ludmil
 verheiratetes Kind wird nicht erneut verheiratet. Bestehende Spielstände werden beim ersten Laden einmalig
 nachgebessert. Geistliche Länder bleiben ausgenommen (nicht erblich).
 
+### Version 27.7 – Schwiegerkinder als echte Personen
+
+Jede Ehe eines Kindes ergibt jetzt ein **echtes Schwiegerkind** mit Name, Alter und Profil – auch beim
+**Heiratsbündnis** über die Diplomatie. Adelige Schwiegerkinder tragen ihren Titel („Ludmila von Böhmen ·
+Schwiegertochter · Prinzessin von Böhmen“), wachsen in ihrer Lebensgeschichte am Hof auf und stehen in der
+Familienliste unter „Schwiegerkinder“. Das Profil des Kindes zeigt „Verheiratet mit …“ samt Ehepartner, das Profil des
+Schwiegerkinds den Ehepartner. Ehen aus den Lebensgeschichten werden ebenfalls zu echten Schwiegerkindern. Verheiratete
+Kinder werden nicht mehr zusätzlich verheiratet; frühere Doppelehen werden zugunsten des Heiratsbündnisses annulliert.
+Ältere Spielstände werden beim ersten Laden einmalig nachgebessert.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

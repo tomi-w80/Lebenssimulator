@@ -214,8 +214,8 @@ assert.equal(
 // Lebende Personen öffnen die Profilseite (Familie → Profil), nicht ein Fenster.
 assert.match(
   D.run(`selectedContact='${sonB}';contactPage()`),
-  /Verheiratet mit Ludmila, /,
-  'Profil zeigt die Ehe',
+  /Verheiratet mit Ludmila von Böhmen[\s\S]*Schwiegertochter · Prinzessin von Böhmen · 22 Jahre/,
+  'Profil zeigt die Ehefrau als Person (V27.7)',
 );
 assert.match(
   D.run(`role(s.family.find(p=>p.id==='${sonB}'))`),
