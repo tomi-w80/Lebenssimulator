@@ -237,6 +237,26 @@ nachträglich vereint.
 trägt diesen Titel jetzt auch vorne im Ländertitel: „Römisch-deutscher König, König von Böhmen, …“. Wird durch Heirat
 ein ranghöheres Land Hauptland, zieht die Kaiserwürde mit.
 
+### Version 29 – Statthalter, Kaiserreich, Wappen und Geburtsort
+
+Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (historischer Modus, Normal- und Abenteuermodus):
+
+- **Statthalter:** Du bleibst Herrscher über alle Länder und setzt Kinder, Geschwister oder Enkel (ab 16) als
+  Statthalter ein. Sie tragen dort einen eigenen Titel, z. B. „Sohn · Kronprinz von Osten · Herzog von Bayern
+  (Statthalter)“, in einem Königreich „Vizekönig von Böhmen“. Ein treuer Statthalter bringt je nach Fähigkeit (Alter,
+  Erziehung, Verhältnis zu dir) 4–10 % mehr Einnahmen und jedes Jahr etwas mehr Zufriedenheit; er erhält 2 % der
+  Landeseinnahmen als Apanage. Ein untreuer Statthalter (Verhältnis unter 25) bringt nichts, die Stimmung sinkt.
+- **Residenz verlegen:** Der Hof zieht in eine andere Stadt deiner Länder, z. B. von Prag nach Wien (alle 5 Jahre,
+  Kosten aus der Staatskasse). Neue Bauten der Residenzstadt entstehen dann dort; Hauptland, Kurstimme und Staatskasse
+  bleiben, das bisherige Residenzland kann einen Statthalter bekommen.
+- **Kaiserreich ausrufen (fiktiv):** Mit zwei Königreichen oder einem Königreich und mindestens zwei weiteren Ländern
+  erhebst du dein Reich zum Kaiserreich – „Kaiserreich Osten“, „Kaiser von Osten“. Die Krönung kostet ein halbes Jahr
+  aller Einnahmen; der römisch-deutsche Kaiser nimmt es übel. Der Name lässt sich ändern, aber nicht mehr entfernen.
+- **Wappen und Flagge:** Grundfarbe, zweite Farbe, Teilung und Wappenbild wählen; das Wappen erscheint auf der
+  Startseite und unter „Meine Herrschaft“ und geht an die Erben.
+- **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
+  listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 

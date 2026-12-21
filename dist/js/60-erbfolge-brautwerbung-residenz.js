@@ -443,6 +443,18 @@ const RES28 = [
   { k: 'manufaktur', i: '🏭', n: () => 'Manufaktur', inc: 0.12, sat: 0, cost: 1.2, from: 1650 },
   { k: 'bahnhof', i: '🚂', n: () => 'Bahnhof', inc: 0.15, sat: 2, cost: 1.5, from: 1840 },
 ];
+// Residenz (Version 29): Hof und Bauten sitzen im Land der Residenz; die Staatskasse bleibt im Hauptland.
+const resTid28 = (l) => {
+  const r = l?.hist26?.res29?.tid;
+  return r && myLands26(l).includes(r) ? r : l?.hist26?.terr;
+};
+const resState28 = (l) => (mainState60(l) ? l.hist26.w.t[resTid28(l)] || mainState60(l) : null);
+function resCity28(l) {
+  const h = l.hist26,
+    tid = resTid28(l),
+    t = terrAt26(tid, histYear26(l));
+  return (h.res29?.tid === tid && h.res29.c) || t?.c || '';
+}
 const resBonus28 = (st) => RES28.reduce((sum, b) => sum + (st?.bld28?.[b.k] ? b.inc : 0), 0);
 const terrIncomeRes28 = terrIncome26;
 terrIncome26 = function (st, t, year) {
@@ -451,27 +463,27 @@ terrIncome26 = function (st, t, year) {
 };
 // Baukosten nach den Einnahmen ohne Bauten (sonst würde jeder Bau den nächsten verteuern)
 function resCost28(l, b) {
-  const h = l.hist26,
-    st = h.w.t[h.terr],
-    t = terrAt26(h.terr, histYear26(l));
+  const tid = resTid28(l),
+    st = l.hist26.w.t[tid],
+    t = terrAt26(tid, histYear26(l));
   return Math.round(terrIncomeRes28(st, t, eraYear(l)) * b.cost);
 }
 function resModal28() {
   const l = s;
   if (!isHist26(l) || !mainState60(l)) return toast('Du regierst derzeit keine Herrschaft.');
-  const h = l.hist26,
-    st = mainState60(l),
-    t = terrAt26(h.terr, histYear26(l)),
+  const main = mainState60(l),
+    st = resState28(l),
+    t = terrAt26(resTid28(l), histYear26(l)),
     y = eraYear(l),
     gov = canGovern26(l);
   modal(
-    '🏗️ Residenzstadt ' + esc(t?.c || ''),
+    '🏗️ Residenzstadt ' + esc(resCity28(l)),
     '<p class="small">Bauten in deiner Hauptstadt werden aus der Staatskasse bezahlt. Sie erhöhen die Einnahmen des Landes – und damit auch dein Kammergut – oder die Zufriedenheit.' +
       (gov ? '' : ' Bauen kannst du erst, wenn du selbst regierst.') +
       '</p>' +
       simpleMetrics([
-        ['Staatskasse', money26(st.tr)],
-        ['Einnahmen / Jahr', money26(terrIncome26(st, t, y))],
+        ['Staatskasse', money26(main.tr)],
+        ['Einnahmen ' + shortName26(t?.n || '') + ' / Jahr', money26(terrIncome26(st, t, y))],
         ['Bonus durch Bauten', '+' + Math.round(resBonus28(st) * 100) + ' %'],
         ['Zufriedenheit', st.sat + ' %'],
       ]) +
@@ -499,7 +511,7 @@ function resModal28() {
           '</span>' +
           (built || early
             ? ''
-            : btn('Bauen', "resBuild28('" + b.k + "')", 'secondary', !gov || st.tr < cost)) +
+            : btn('Bauen', "resBuild28('" + b.k + "')", 'secondary', !gov || main.tr < cost)) +
           '</div>'
         );
       }).join('') +
@@ -511,16 +523,16 @@ function resModal28() {
 function resBuild28(k) {
   const l = s,
     b = RES28.find((x) => x.k === k),
-    st = mainState60(l);
+    main = mainState60(l),
+    st = resState28(l);
   if (!b || !st || !ruling60(l) || st.bld28?.[k] || eraYear(l) < b.from) return;
   const cost = resCost28(l, b);
-  if (st.tr < cost) return toast('Die Staatskasse reicht nicht.');
-  st.tr = Math.round(st.tr - cost);
+  if (main.tr < cost) return toast('Die Staatskasse reicht nicht.');
+  main.tr = Math.round(main.tr - cost);
   (st.bld28 ||= {})[k] = eraYear(l);
   st.sat = clamp(st.sat + b.sat);
-  const t = terrAt26(l.hist26.terr, histYear26(l)),
-    name = b.n(eraYear(l));
-  chronOwn28(l, b.i, 'In ' + (t?.c || 'der Residenzstadt') + ' entsteht: ' + name + '.');
+  const name = b.n(eraYear(l));
+  chronOwn28(l, b.i, 'In ' + (resCity28(l) || 'der Residenzstadt') + ' entsteht: ' + name + '.');
   addLog(l, b.i + ' Bau abgeschlossen: ' + name + '.', l.adv27 ? 'Abenteuer' : 'Herrschaft', 'good');
   advRep60(l, 2, name + ' gebaut');
   if (typeof advCheck27 === 'function' && l.adv27) advCheck27(l);
@@ -531,7 +543,7 @@ function resBuild28(k) {
 const yearAdvanceRes28 = yearAdvance;
 yearAdvance = function (l, ...args) {
   const r = yearAdvanceRes28(l, ...args);
-  const st = l?.alive ? mainState60(l) : null;
+  const st = l?.alive ? resState28(l) : null;
   if (st?.bld28 && st.sat < 80)
     st.sat = clamp(st.sat + (st.bld28.spital ? 1 : 0) + (st.bld28.theater ? 1 : 0));
   return r;
@@ -544,7 +556,7 @@ dynHofItems26 = function () {
   if (canMarry26(s))
     html += simpleItem('💐', 'Brautwerbung', 'Einen Gesandten an einen anderen Hof schicken', 'wooModal28()');
   if (mainState60(s)) {
-    const st = mainState60(s),
+    const st = resState28(s),
       n = Object.keys(st.bld28 || {}).length;
     html += simpleItem(
       '🏗️',

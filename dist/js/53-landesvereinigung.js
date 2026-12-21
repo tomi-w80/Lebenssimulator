@@ -52,7 +52,9 @@ function unitedTitle27(l, g) {
     y = histYear26(l);
   if (!lands.length) return '';
   const word = (t) => rulerTitle26(t, g, y).split(' von ')[0].split(' in ')[0];
-  if (l.hist26.realm28 && lands.length > 1) return word(lands[0]) + ' von ' + l.hist26.realm28;
+  // Ausgerufenes Kaiserreich (Version 29): „Kaiser von Osten“
+  const top = l.hist26.emp29 && lands.length > 1 ? (g === 'w' ? 'Kaiserin' : 'Kaiser') : word(lands[0]);
+  if (l.hist26.realm28 && lands.length > 1) return top + ' von ' + l.hist26.realm28;
   const groups = [];
   for (const t of lands) {
     const w = word(t),
