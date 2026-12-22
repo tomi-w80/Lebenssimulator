@@ -330,6 +330,9 @@ const J = (D, code) => JSON.parse(D.run('JSON.stringify(' + code + ')'));
   D.run(`s.hist26.w.t['${pick.tid}'].rel=50;s.used={}`);
   const name = D.run(`s.hist26.w.t['${pick.tid}'].r.k[${pick.ki}].n`);
   D.run(`advisorMarry292('${pick.tid}','${dau}',${pick.ki})`);
+  // V30: erst der Ehevertrag, dann die Heirat
+  assert.match(D.run('$("#dialogs").innerHTML'), /Ehevertrag/);
+  D.run(`marry30('${pick.tid}','${dau}',${pick.ki},'love')`);
   const m26 = J(D, `s.family.find(p=>p.id==='${dau}').married26`);
   assert.ok(m26 && m26.tid === pick.tid && m26.n.startsWith(name), 'die gewählte Partie');
   assert.equal(J(D, `s.family.find(p=>p.id==='${son}').married26||null`), null, 'der Sohn bleibt ledig');

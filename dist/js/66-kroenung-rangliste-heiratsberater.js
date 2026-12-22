@@ -499,7 +499,7 @@ myMatchKid26 = function (l, tid) {
     if (
       c &&
       k &&
-      c.role === 'child' &&
+      (c.role === 'child' || (c.role === 'grandchild' && !(c.story25?.spouse && !c.story25.spouse.gone))) &&
       c.alive &&
       c.age >= 18 &&
       !c.married26 &&
@@ -515,9 +515,16 @@ myMatchKid26 = function (l, tid) {
   }
   return myMatchKidBase292(l, tid);
 };
+// V30: auch Enkel (ohne Ehe in ihrer eigenen Lebensgeschichte)
 const advisorKids292 = (l) =>
   l.family.filter(
-    (p) => p.role === 'child' && p.alive && p.age >= 16 && !p.married26 && !p.spouse && !p.married,
+    (p) =>
+      (p.role === 'child' || (p.role === 'grandchild' && !(p.story25?.spouse && !p.story25.spouse.gone))) &&
+      p.alive &&
+      p.age >= 16 &&
+      !p.married26 &&
+      !p.spouse &&
+      !p.married,
   );
 function advisorMatches292(l, c) {
   const h = l.hist26,
@@ -572,6 +579,7 @@ function advisorModal292() {
           return (
             '<section class="advisor292"><h3>' +
             esc(c.name) +
+            (c.role === 'grandchild' ? ' (Enkel' + (c.gender === 'w' ? 'in' : '') + ')' : '') +
             ' · ' +
             c.age +
             ' Jahre</h3>' +
@@ -631,10 +639,10 @@ function advisorModal292() {
           );
         })
         .join('')
-    : '<p class="small">Du hast kein lediges Kind ab 16 Jahren. Sobald deine Kinder alt genug sind, schlägt dir der Berater passende Partien vor.</p>';
+    : '<p class="small">Du hast kein lediges Kind oder Enkelkind ab 16 Jahren. Sobald sie alt genug sind, schlägt dir der Berater passende Partien vor.</p>';
   modal(
     '💡 Heiratsberater',
-    '<p class="small">Die besten Partien für deine ledigen Kinder – nach Rang, Alter, Beziehung und ob die Heirat Länder vereint. Der Antrag zählt als diplomatische Aktion (höchstens drei pro Jahr).</p>' +
+    '<p class="small">Die besten Partien für deine ledigen Kinder und Enkel – nach Rang, Alter, Beziehung und ob die Heirat Länder vereint. Der Antrag zählt als diplomatische Aktion (höchstens drei pro Jahr).</p>' +
       (canGovern26(l)
         ? ''
         : '<p class="small">⏳ Heiratsbündnisse schließen nur regierende Herrscher (nicht während einer Regentschaft).</p>') +
@@ -681,8 +689,8 @@ dynHofItems26 = function () {
     '💡',
     'Heiratsberater',
     kids
-      ? 'Passende Partien für ' + kids + (kids === 1 ? ' lediges Kind' : ' ledige Kinder')
-      : 'Schlägt Ehen für deine Kinder vor',
+      ? 'Passende Partien für ' + kids + (kids === 1 ? ' Kind oder Enkel' : ' Kinder und Enkel')
+      : 'Schlägt Ehen für Kinder und Enkel vor',
     'advisorModal292()',
   );
   return html;

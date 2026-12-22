@@ -133,6 +133,7 @@ function treeSync293(l) {
       r = treeRec293(t, k);
     // Die Ahnenliste ist maßgeblich für Name und Lebensdaten der gespielten Vorfahren
     if (d.name) r.n = d.name;
+    if (d.ep) r.ep = d.ep; // V30: Beiname („der Reiche“)
     r.g = d.g || r.g || null;
     r.me = 1;
     if (Number.isFinite(d.year)) {
@@ -404,7 +405,7 @@ function treeCard293(l, t, k, line) {
     treeArms293(l, r, 18) +
     '</span><span class="tree293-text"><b>' +
     crown +
-    esc(r.n || '?') +
+    esc((r.n || '?') + (r.ep ? ' ' + r.ep : '')) +
     '</b><span class="tree293-years">' +
     esc(treeYears293(r)) +
     (treeAliveNow293(l, k, r) ? ' · ' + (treeYear293(l) - r.b) + ' J.' : '') +
@@ -498,7 +499,7 @@ function treeHtml293(l) {
           (now ? ' heir293' : '') +
           '"><b>' +
           (r.ruler ? '👑 ' : now ? '⭐ ' : '') +
-          esc(r.n || '?') +
+          esc((r.n || '?') + (r.ep ? ' ' + r.ep : '')) +
           '</b> <span class="tree293-years">' +
           esc(treeYears293(r)) +
           '</span><small>' +

@@ -559,10 +559,7 @@ rulerOf26 = function (l, id) {
 function heirsForFam26(l, dead, t) {
   const law = lawOf26(l, t),
     ok = (g) => g === 'm' || law === 'semi',
-    order = (list) => [
-      ...list.filter((p) => p.gender === 'm'),
-      ...list.filter((p) => p.gender !== 'm' && ok(p.gender)),
-    ];
+    order = (list) => heirOrder30(list, law);
   let list = [];
   if (dead && ['partner', 'ex'].includes(dead.role))
     list = l.family.filter((p) => p.role === 'child' && p.alive).sort((a, b) => b.age - a.age);
@@ -1755,7 +1752,7 @@ continueChild = function (pid) {
       t = terrAt26(id, y);
     if (!st || !t) continue;
     const law = lawOf26(s, t),
-      heir = kids.find((p) => p.gender === 'm') || (law === 'semi' ? kids[0] : null);
+      heir = firstHeir30(kids, law);
     if (heir?.id === pid) {
       st.r = { me: true };
       if (id !== nh.terr) nh.unions26.push(id);
