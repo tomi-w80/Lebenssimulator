@@ -9,3 +9,11 @@ Die Grenzrelationen (boundary=administrative mit start_date/end_date) wurden mit
 werkzeuge/gebiete-bauen.py abgefragt, zu Flächen zusammengesetzt und für die Anzeige
 vereinfacht. Die Umrisse sind daher Näherungen; Herrschaften ohne Eintrag in
 OpenHistoricalMap zeigt das Spiel weiterhin als vereinfachtes Gebiet um die Hauptstadt.
+
+Angenäherte Umrisse (Eintrag "a": 1, z. B. Grafschaft Wernigerode)
+
+Herrschaften, die in OpenHistoricalMap fehlen, werden aus heutigen Gemeindegrenzen
+zusammengesetzt (werkzeuge/gebiete-angenaehert.py). Quelle der Gemeindegrenzen:
+Eurostat GISCO, LAU 2024 – © EuroGeographics für die Verwaltungsgrenzen.
+Nutzung nicht kommerziell, mit Quellenangabe. Im Spiel gestrichelt und als
+„Umriss angenähert“ gekennzeichnet.

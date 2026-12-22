@@ -39,6 +39,8 @@ function terrShape31(id, y, slack = 0) {
   }
   return best?.r || null;
 }
+// Angenäherter Umriss (aus heutigen Gemeindegrenzen, nicht aus OpenHistoricalMap)
+const terrApprox31 = (id) => !!terrs31?.[id]?.some((v) => v.a);
 const ringPath31 = (rings, x, yy) =>
   rings
     .map((r) => 'M' + r.map(([lo, la]) => x(lo).toFixed(1) + ' ' + yy(la).toFixed(1)).join('L') + 'Z')
@@ -242,7 +244,8 @@ function mapLayer30(l, x, yy) {
   }
   // Herrschaften mit echtem Umriss (OpenHistoricalMap)
   const y = histYear26(l),
-    outlined = new Set();
+    outlined = new Set(),
+    approxMine = [];
   if (terrs31) {
     let terr = '',
       own = '';
@@ -252,15 +255,18 @@ function mapLayer30(l, x, yy) {
       if (!t) continue;
       const rings = terrShape31(id, y, mineHere ? 40 : 0);
       if (!rings) continue;
+      const approx = terrApprox31(id);
+      if (mineHere && approx) approxMine.push(t.n);
       const path =
         '<path class="geo31-' +
         (mineHere ? 'mine' : 'terr') +
+        (approx ? ' geo31-approx' : '') +
         '" d="' +
         ringPath31(rings, x, yy) +
         '" onclick="terrModal26(\'' +
         id +
         '\')"><title>' +
-        esc(t.n) +
+        esc(t.n + (approx ? ' (Umriss angenähert)' : '')) +
         '</title></path>';
       if (mineHere) ((own += path), outlined.add(id));
       else terr += path;
@@ -270,6 +276,7 @@ function mapLayer30(l, x, yy) {
   }
   me.rest = me.rest.filter((id) => !outlined.has(id));
   me.outlined = outlined;
+  me.approx = approxMine;
   // Ohne eigene Grenze in den Daten: Gebiet um die Hauptstadt
   let areas = '';
   for (const id of me.rest) {
@@ -327,6 +334,11 @@ function mapLayer30(l, x, yy) {
       ', vereinfacht, nach historical-basemaps (GPL-3.0)' +
       (terrs31 ? '; Umrisse einzelner Herrschaften nach OpenHistoricalMap (CC0)' : '') +
       '. ' +
+      (me.approx?.length
+        ? 'Umriss von ' +
+          me.approx.join(', ') +
+          ' angenähert aus heutigen Gemeindegrenzen (© EuroGeographics), gestrichelt. '
+        : '') +
       own +
       (emp ? ' Das Heilige Römische Reich, dessen Kaiser du bist, ist golden umrandet.' : '');
   return { svg, labels, note };

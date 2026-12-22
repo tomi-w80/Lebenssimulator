@@ -46,7 +46,18 @@ for (const id of ['hohnstein', 'mark', 'goslar', 'essen', 'bamberg', 'anhalt', '
 assert.ok(D0.run("!!terrShape31('mark',1400)"));
 assert.equal(D0.run("terrShape31('mark',1300)"), null, 'vor 1368 kein Umriss');
 assert.ok(D0.run("!!terrShape31('mark',1340,40)"), 'mit Spielraum der nächste Stand');
-assert.equal(D0.run("terrShape31('wernigerode',1500)"), null, 'ohne Daten kein Umriss');
+assert.equal(D0.run("terrShape31('stolberg',1500)"), null, 'ohne Daten kein Umriss');
+// Wernigerode: angenäherter Umriss aus heutigen Gemeinden, als solcher gekennzeichnet
+assert.ok(geb.gebiete.wernigerode?.[0]?.a, 'Wernigerode angenähert');
+assert.ok(D0.run("!!terrShape31('wernigerode',1500)"));
+assert.ok(D0.run("terrApprox31('wernigerode') && !terrApprox31('mark')"));
+{
+  const r = geb.gebiete.wernigerode[0].r[0],
+    xs = r.map((p) => p[0]),
+    ys = r.map((p) => p[1]);
+  assert.ok(Math.min(...xs) > 10.4 && Math.max(...xs) < 11.1, 'Wernigerode am Nordharz (Länge)');
+  assert.ok(Math.min(...ys) > 51.6 && Math.max(...ys) < 52.1, 'Wernigerode am Nordharz (Breite)');
+}
 const m1 = D0.run("JSON.stringify(terrShape31('mark',1450))"),
   m2 = D0.run("JSON.stringify(terrShape31('mark',1600))");
 assert.notEqual(m1, m2, 'der Umriss ändert sich mit den Jahren');
@@ -77,11 +88,19 @@ D.run("terrModal26('hohnstein')");
 assert.match(dlg(D), /Hohnstein/);
 
 // --- Ohne Umriss in den Daten bleibt das vereinfachte Gebiet ---
+D = start('stolberg', 1500);
+D.run('worldModal26("all")');
+h = dlg(D);
+assert.match(h, /class="geo30-area"[^>]*><title>Grafschaft Stolberg \(vereinfacht\)/);
+assert.doesNotMatch(h, /class="geo31-mine/);
+
+// --- Wernigerode: angenäherter Umriss statt Kreis, gestrichelt und erklärt ---
 D = start('wernigerode', 1500);
 D.run('worldModal26("all")');
 h = dlg(D);
-assert.match(h, /class="geo30-area"[^>]*><title>Grafschaft Wernigerode \(vereinfacht\)/);
-assert.doesNotMatch(h, /class="geo31-mine"/);
+assert.match(h, /class="geo31-mine geo31-approx"[^>]*><title>Grafschaft Wernigerode \(Umriss angenähert\)/);
+assert.doesNotMatch(h, /class="geo30-area"/, 'kein Kreis mehr');
+assert.match(h, /Umriss von Grafschaft Wernigerode angenähert aus heutigen Gemeindegrenzen/);
 
 // --- Großes Land: echter Umriss auch für mehrere eigene Länder ---
 D = start('bamberg', 1600);
