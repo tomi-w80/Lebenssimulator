@@ -257,6 +257,23 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 30 – Thronfolge und Familie
+
+Im historischen Modus, unter Reich → Hof und Dynastie:
+
+- **📜 Erbfolgegesetz:** salisches Recht (nur Söhne), Töchter ohne Sohn (wie die Pragmatische Sanktion 1713) oder –
+  ab 1980 bzw. im alternativen Verlauf – das älteste Kind gleich welchen Geschlechts. Gilt für alle erblichen Länder,
+  kostet Einfluss, höchstens alle zehn Jahre. Alle Erbfolgen im Spiel nutzen jetzt dieselbe Regel (`heirOrder30`).
+- **🧑‍⚖️ Regentschaft:** Der Regent hat Fähigkeit und Treue, wirtschaftet gut oder schlecht (oder bereichert sich) und
+  schickt jedes Jahr einen Bericht. Ab 16 kann man die vorzeitige Volljährigkeit beantragen.
+- **💡 Heiratsberater** jetzt auch für Enkel.
+- **💍 Ehevertrag** vor jedem Heiratsbündnis: Mitgift in Gold, ein Landstrich (+2 % Einnahmen), ein Erbvertrag (stirbt
+  das andere Haus aus, fällt das Land an dich) oder ohne Bedingungen (bessere Beziehungen).
+- **👨‍👩‍👧 Familienrat:** Ämter für erwachsene Geschwister, Kinder, Enkel, Neffen und Nichten (Hofamt, Gesandtschaft,
+  geistliches Amt, Kammer, Heerführung) – mit kleiner Wirkung und ohne Streit ums Land.
+- **🖼️ Ahnengalerie:** Herrscher bekommen Beinamen („der Große“, „die Baumeisterin“, „der Fromme“, „der Gerechte“,
+  „der Reiche“ …), die in der Ahnenliste und im Stammbaum erscheinen.
+
 ### Version 30 – Reich regieren
 
 Für alle, die im historischen Modus selbst regieren (Normal- und Abenteuermodus). Unter Reich → **Regierung**:

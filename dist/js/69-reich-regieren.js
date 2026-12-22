@@ -567,6 +567,10 @@ function applyDec30(l, e, o) {
     chron26(l, e.icon, e.title + ' ' + inTerr26(t.n) + ': ' + o.label + '.', true);
   } else if (e.k === 'aud') {
     l.hist26.aud30 = y;
+    // Für Beinamen (Etappe 2): Audienzen, Spenden an die Kirche, gerechte Urteile
+    l.hist26.audn30 = (l.hist26.audn30 || 0) + 1;
+    if (e.p === 'kirche' && (o.state || o.cost)) l.hist26.pious30 = (l.hist26.pious30 || 0) + 1;
+    if (e.p === 'streit' && f.sat > 0) l.hist26.just30 = (l.hist26.just30 || 0) + 1;
     addLog(l, e.icon + ' ' + e.title + ': ' + o.label + '.', 'Herrschaft');
   } else chron26(l, e.icon, e.title + ': ' + o.label + '.', true);
   return text || o.label + ': entschieden.';
@@ -648,7 +652,8 @@ function budgetRecord30(l, st, t) {
     list = (h.bud30 ||= []);
   if (list.length && list.at(-1).y === y) list.pop();
   const inc = terrIncome26(st, t, y),
-    exp = adminCost30(st, t, y) + Math.round((st.debt || 0) * 0.06) + Math.round(inc * 0.04) + extraCosts30(l);
+    exp =
+      adminCost30(st, t, y) + Math.round((st.debt || 0) * 0.06) + Math.round(inc * 0.04) + extraCosts30(l);
   list.push({ y, inc, exp, tr: Math.round(st.tr) });
   if (list.length > 12) list.splice(0, list.length - 12);
 }

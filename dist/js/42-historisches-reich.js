@@ -85,9 +85,20 @@ const typeOf26 = (t) => HIST_TYPES26[t?.t] || HIST_TYPES26.county;
 const hereditary26 = (t) => ['salic', 'semi'].includes(typeOf26(t).law);
 const lawOf26 = (l, t) => {
   if (!hereditary26(t)) return typeOf26(t).law;
+  const own = l?.hist26?.law30?.[t.id]; // V30: selbst erlassenes Erbfolgegesetz
+  if (own) return own;
   if (l?.hist26?.alt) return 'semi'; // alternativer Verlauf: Töchter erben, wenn kein Sohn lebt
   return HIST_DEF26[t.id]?.o.law || typeOf26(t).law;
 };
+
+// V30: Reihenfolge der Erben nach Erbfolgegesetz (Liste: Älteste zuerst).
+// salic: nur Söhne · semi: Söhne, dann Töchter · absolute: ältestes Kind, gleich ob Sohn oder Tochter.
+function heirOrder30(list, law, g = (p) => p.gender ?? p.g) {
+  if (law === 'absolute') return [...list];
+  const m = list.filter((p) => g(p) === 'm');
+  return law === 'semi' ? [...m, ...list.filter((p) => g(p) !== 'm')] : m;
+}
+const firstHeir30 = (list, law, g) => heirOrder30(list, law, g)[0] || null;
 
 // „Kurfürstentum Sachsen“ → „Sachsen“, „Kurpfalz“ → „der Pfalz“.
 function shortName26(name) {
@@ -441,13 +452,15 @@ function checkFamilySuccession26(l) {
     y = eraYear(l);
   chron26(l, '⚱️', (ruler?.name || 'Der Herrscher') + ' ist gestorben.', true);
   const sibs = l.family.filter((p) => p.role === 'sibling' && p.alive),
-    claim = (g) => g === 'm' || law === 'semi',
-    olderBrothers = sibs.filter((p) => p.gender === 'm' && p.age > l.age);
-  if (claim(l.gender) && (l.gender === 'm' ? !olderBrothers.length : !sibs.some((p) => p.gender === 'm'))) {
+    first = firstHeir30(
+      [{ me: true, gender: l.gender, age: l.age }, ...sibs].sort((a, b) => b.age - a.age || (a.me ? -1 : 1)),
+      law,
+    );
+  if (first?.me) {
     becomeRuler26(l, 'Thronfolge');
     return;
   }
-  const brother = sibs.filter((p) => claim(p.gender)).sort((a, b) => b.age - a.age)[0];
+  const brother = first;
   if (brother) {
     st.r = { fam: brother.id };
     chron26(
@@ -799,7 +812,7 @@ newLife = function (cfg) {
     const consort = ruler === father ? mother : father;
     if (consort) consort.job = (consort.gender === 'w' ? 'Gemahlin des ' : 'Gemahl der ') + 'Herrschers';
     const law = lawOf26(l, t);
-    l.hist26.role = !female || law === 'semi' ? 'heir' : 'child';
+    l.hist26.role = !female || law === 'semi' || law === 'absolute' ? 'heir' : 'child';
   }
   if (est === 'ruler' && t && st) {
     st.r = { me: true };
@@ -850,8 +863,7 @@ continueChild = function (pid) {
   if (h.role === 'ruler' && t && st) {
     const law = lawOf26(s, t),
       kids = old.family.filter((p) => p.role === 'child' && p.alive).sort((a, b) => b.age - a.age),
-      heir =
-        kids.find((p) => p.gender === 'm') || (law === 'semi' ? kids.find((p) => p.gender === 'w') : null);
+      heir = firstHeir30(kids, law);
     chron26(s, '⚱️', old.name + ', ' + rulerTitle26(t, old.gender, histYear26(s)) + ', ist gestorben.');
     if (heir?.id === pid || (!heir && kid)) becomeRuler26(s, 'Thronfolge nach dem Tod von ' + old.name);
     else if (heir) {
@@ -1255,9 +1267,11 @@ function terrModal26(id) {
           ? 'Wahl durch das Domkapitel nach dem Tod des Amtsinhabers.'
           : typeOf26(t).law === 'council'
             ? 'Wahl durch Rat oder Parlament.'
-            : (lawOf26(s, t) === 'semi'
-                ? 'Erbfolge: Söhne, ohne Sohn auch Töchter. '
-                : 'Erbfolge: nur Söhne (salisches Recht). ') +
+            : (lawOf26(s, t) === 'absolute'
+                ? 'Erbfolge: ältestes Kind, gleich ob Sohn oder Tochter. '
+                : lawOf26(s, t) === 'semi'
+                  ? 'Erbfolge: Söhne, ohne Sohn auch Töchter. '
+                  : 'Erbfolge: nur Söhne (salisches Recht). ') +
               (heir
                 ? 'Nächster Erbe: ' + heir.n + ' (' + (year - heir.b) + ' Jahre).'
                 : mine
@@ -1276,10 +1290,7 @@ function terrModal26(id) {
 function myHeirs26(l, t) {
   const law = lawOf26(l, t),
     kids = l.family.filter((p) => p.role === 'child' && p.alive).sort((a, b) => b.age - a.age);
-  return [
-    ...kids.filter((p) => p.gender === 'm'),
-    ...(law === 'semi' ? kids.filter((p) => p.gender !== 'm') : []),
-  ];
+  return heirOrder30(kids, law);
 }
 let worldFilter26 = 'all';
 function worldModal26(filter) {

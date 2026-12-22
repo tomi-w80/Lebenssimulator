@@ -42,10 +42,7 @@ function titleLaw28(l) {
   if (!t) return null;
   const law = lawOf26(l, t),
     kids = kids28(l).sort((a, b) => b.age - a.age),
-    legal =
-      law === 'elective' || law === 'council'
-        ? null
-        : kids.find((p) => p.gender === 'm') || (law === 'semi' ? kids.find((p) => p.gender === 'w') : null),
+    legal = law === 'elective' || law === 'council' ? null : firstHeir30(kids, law),
     chosen = h.alt ? kids.find((p) => p.id === l.will28?.title) : null;
   return { t, law, legal, heir: chosen || legal, free: !!h.alt, kids };
 }
@@ -161,8 +158,10 @@ function willModal() {
                 )
                 .join('') +
               '</select></div>'
-            : '<p class="small">Titel folgen dem Erbrecht des Landes (ältester Sohn' +
-              (tl.law === 'semi' ? ', sonst die älteste Tochter' : '') +
+            : '<p class="small">Titel folgen dem Erbrecht des Landes (' +
+              (tl.law === 'absolute'
+                ? 'ältestes Kind, gleich ob Sohn oder Tochter'
+                : 'ältester Sohn' + (tl.law === 'semi' ? ', sonst die älteste Tochter' : '')) +
               '). Nur im alternativen Geschichtsverlauf kannst du frei wählen.</p>')
         : '') +
       '<div class="button-row">' +

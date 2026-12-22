@@ -597,7 +597,7 @@ function abdicationHeir26(l) {
   if (!t || !iRule26(l) || underRegency26(l) || !hereditary26(t)) return null;
   const law = lawOf26(l, t),
     kids = l.family.filter((p) => p.role === 'child' && p.alive && p.age >= 18).sort((a, b) => b.age - a.age);
-  return kids.find((p) => p.gender === 'm') || (law === 'semi' ? kids[0] : null) || null;
+  return firstHeir30(kids, law);
 }
 function abdicateModal26() {
   const heir = abdicationHeir26(s),
