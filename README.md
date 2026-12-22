@@ -257,6 +257,12 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 30.1 – Echte Umrisse auf der Karte
+
+- Die Staatenwelt zeigt **112 Herrschaften mit ihrem echten historischen Umriss** statt eines Kreises – Grafschaften wie Hohnstein, Mark, Tecklenburg oder Bentheim, Hochstifte, Reichsabteien, Reichsstädte und die großen Länder. Für jedes Spieljahr wird der passende Stand gezeichnet; dein Land ist golden.
+- „Auf mein Reich“ zoomt jetzt genau auf die eigenen Gebiete, auch auf eine kleine Grafschaft. Punkte und Schrift passen sich der Zoomstufe an. Antippen einer Fläche öffnet das Profil der Herrschaft.
+- Quelle: **OpenHistoricalMap** (CC0), gebaut mit `werkzeuge/gebiete-bauen.py`. Herrschaften, die dort noch fehlen (z. B. Wernigerode, Stolberg, Mansfeld), erscheinen weiter als vereinfachtes Gebiet um die Hauptstadt.
+
 ### Version 30 – Welt und Inhalte
 
 - **47 weitere Herrschaften** im Heiligen Römischen Reich (jetzt 142): Grafschaften wie Mark, Hoya, Wied oder Hohenlohe, Hochstifte wie Lüttich, Brixen, Eichstätt oder Freising, Reichsabteien wie Essen und Herford sowie Reichsstädte wie Straßburg, Speyer, Worms, Wetzlar oder Nördlingen. Die Jahreszahlen sind gut belegte Eckdaten, die Daten bleiben vereinfacht. Alte Spielstände erhalten die neuen Herrschaften beim Laden.

@@ -1,0 +1,11 @@
+Umrisse einzelner Herrschaften (data/gebiete.json)
+
+Quelle: OpenHistoricalMap – © OpenHistoricalMap-Mitwirkende
+https://www.openhistoricalmap.org
+Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Die Grenzrelationen (boundary=administrative mit start_date/end_date) wurden mit
+werkzeuge/gebiete-bauen.py abgefragt, zu Flächen zusammengesetzt und für die Anzeige
+vereinfacht. Die Umrisse sind daher Näherungen; Herrschaften ohne Eintrag in
+OpenHistoricalMap zeigt das Spiel weiterhin als vereinfachtes Gebiet um die Hauptstadt.
