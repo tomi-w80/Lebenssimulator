@@ -19,6 +19,9 @@ services:
     networks:
       - default
       - proxy
+    volumes:
+      # Spielstände für den Abgleich Handy ↔ PC (bleiben bei Updates erhalten)
+      - spielstaende:/data
     labels:
       - com.centurylinklabs.watchtower.enable=true
 
@@ -41,3 +44,6 @@ networks:
   proxy:
     external: true
     name: ${PROXY_NETWORK:?PROXY_NETWORK in .env setzen (Netzwerk von Nginx Proxy Manager)}
+
+volumes:
+  spielstaende:

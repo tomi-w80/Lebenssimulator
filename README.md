@@ -257,6 +257,30 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 29.2 – Flagge, Wappen aller Häuser, Krönung, Rangliste, Heiratsberater und Abgleich
+
+- **Flagge gestalten** (Reich → Hof und Dynastie → Flagge, oder „Meine Herrschaft“): bis zu drei Farben, zwölf
+  Aufteilungen (Streifen, Kreuz, Dreieck, Rahmen …), Muster und bis zu zwölf Zeichen – Sterne mit 4, 5, 6 oder 8
+  Zacken, Kreis, Halbmond, Sonne, Kreuz, Herz, Krone, Adler, Löwe, Lilie, Burg oder das eigene Wappen. Jedes Zeichen
+  lässt sich mit dem Finger ziehen, mit Pfeilen verschieben, vergrößern, drehen, einfärben, kopieren und löschen.
+  Die Flagge erscheint auf der Startseite, unter „Meine Herrschaft“, im Profil eigener Länder und bei der Krönung.
+- **Wappen für alle Häuser:** Bekannte Häuser (Habsburger, Wittelsbacher, Wettiner, Hohenzollern, Welfen …) tragen ein
+  vereinfachtes Wappen nach ihrem historischen Vorbild, alle anderen ein gleichbleibendes, frei erfundenes Spielwappen
+  (so gekennzeichnet). Zu sehen in der Staatenwelt, im Länderprofil, im Stammbaum und bei Heiratsangeboten. Das eigene
+  Wappen hat neue Teilungen (Balken, Querbinde, Pfahl, Schrägbalken, Rauten, Schach, Kreuz) und Wappenbilder.
+- **Startseite:** Unter dem Titel steht der Reichsname („Kaiserreich Osten“) statt nur des Hauptlands.
+- **Krönung als Spielmoment:** „Krönung feiern“ nach gewonnener Königswahl und das Ausrufen eines Kaiserreichs
+  führen in eine Szene mit drei Runden – Gäste, Zeremonie, Fest. Die Wahl bestimmt Kosten, Glanz, Ansehen, die
+  Beziehungen zu Kurfürsten, Kirche und Fürsten und die Zufriedenheit der Untertanen.
+- **Rangliste der großen Häuser:** alle erblichen Häuser nach Ländern, Gewicht, Königreichen, Kurstimmen und
+  Kaiserwürde; ein Aufstieg in die ersten fünf landet im Lebenslauf.
+- **Heiratsberater:** die drei besten Partien je lediges Kind ab 16 – mit Hinweis, ob die Heirat ein Land vereint –
+  und direkt „Heiratsbündnis vorschlagen“ (zählt als diplomatische Aktion).
+- **Abgleich Handy ↔ PC** (Einstellungen → 🔄 Abgleich): Ein Gerät schaltet ihn ein und zeigt einen geheimen Code,
+  das andere Gerät gibt ihn ein. Danach wird der Spielstand nach dem Spielen auf den eigenen Server geladen und beim
+  Start geholt. Wurde auf beiden Geräten weitergespielt, fragt die App, welcher Stand gelten soll; der andere
+  bleibt als Sicherung. Abgeglichen werden Leben, Spielstand-Plätze, Erfolge, Rekorde und Abenteuer.
+
 - **Aufbau des Codes und wie man ihn erweitert:** [`ARCHITEKTUR.md`](ARCHITEKTUR.md)
 - **Betrieb auf dem eigenen Server:** [`deploy/README.md`](deploy/README.md)
 
@@ -283,7 +307,7 @@ docker run --rm -p 8088:8088 lebenssimulator
 - `dist/`: die ausgelieferte App – `index.html`, `style.css`, `sw.js` (Offline-Modus), Manifest und Icons
 - `dist/js/01-…33-*.js`: Spielcode, thematisch benannt; die Nummer ist die Ladereihenfolge (siehe `ARCHITEKTUR.md`)
 - `tests/`: automatisierte Tests (Node.js, ohne Browser)
-- `Dockerfile`, `deploy/`: Docker-Image (nginx), Server-Compose mit Watchtower und optionalem Caddy (HTTPS)
+- `Dockerfile`, `server/`, `deploy/`: Docker-Image (kleiner Node.js-Server für App und Abgleich), Server-Compose mit Watchtower und optionalem Caddy (HTTPS)
 - `.github/workflows/docker.yml`: Tests, Image bauen und nach ghcr.io veröffentlichen
 
 ## Offline-Modus

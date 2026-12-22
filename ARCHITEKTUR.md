@@ -13,7 +13,8 @@ dist/                     ← wird ausgeliefert (Docker-Image, Webserver)
   manifest.webmanifest, icon-*.png
   js/01-…33-*.js          ← Spielcode, Nummer = Ladereihenfolge
 tests/                    ← Node-Tests, laufen ohne Browser
-deploy/                   ← Server-Betrieb (nginx, Docker Compose, Watchtower, Caddy)
+server/server.js          ← liefert dist/ aus und speichert Spielstände für den Abgleich (Node.js, ohne Pakete)
+deploy/                   ← Server-Betrieb (Docker Compose, Watchtower, Caddy)
 .github/workflows/        ← Tests + Docker-Image bei jeder Änderung auf main
 ```
 
@@ -118,6 +119,9 @@ Folgen für Änderungen:
 | 62  | `statthalter-und-residenz.js`       | V29: Statthalter `govModal29`/`govAppoint29` (`hist26.gov29` = {Land: Person}), Titel über `role`, Bonus über `terrIncome26`, Apanage in `yearAdvance`; Städte je Herrschaft `TOWNS29`/`townsOf29`; Residenz verlegen `resMoveModal29`/`resMove29` (`hist26.res29`; `resTid28`/`resState28`/`resCity28` in 60) |
 | 63  | `kaiserreich-und-wappen.js`         | V29: Kaiserreich ausrufen `empModal29`/`empProclaimLife29` (`hist26.emp29`, Titelwort in `unitedTitle27` in 53, Art in `realmKind28` in 61); Wappen und Flagge `armsModal29`, `armsSVG29`/`flagSVG29` (`hist26.arms29`, nur Schlüssel aus `TINCT29`/`DIV29`/`CHARGE29`); Knöpfe in `myRealmModal26` und `dynHofItems26` |
 | 64  | `geburtsort.js`                     | V29: Feld „…oder eigener Geburtsort“ (`#cityCustom`, `cityCustom29`/`applyCustomCity29`) in allen Startmodi; Städte der Herrschaft in `histSetupRefresh26` |
+| 65  | `flagge-und-wappen.js`              | V29.2: Flaggen-Designer `flagModal292` (`hist26.flag292`, bereinigt über `flagClean292`; Zeichen ziehen über `flagTap292`/`flagMove292`/`flagUp292`), `flagSVG292`, `myFlag292`; Wappen aller Häuser `houseArms292` (`HOUSE_ARMS292` nach Vorbild, sonst `genArms292`), neue Teilungen über `armsParts29`; Anzeige in Startseite, `terrModal26`, `worldModal26`, `marriageModal26`, `treeNode25` |
+| 66  | `kroenung-rangliste-heiratsberater.js` | V29.2: Krönung als Spielmoment `crownScene292` (über `m29Start`; `coronation26(true)` krönt sofort, `empProclaim29` startet das Fest), Rangliste `houseRanking292`/`rankingModal292` (`hist26.rank292`), Heiratsberater `advisorModal292`/`advisorMarry292` (gezielte Wahl über `matchPick292` in `myMatchKid26`) |
+| 67  | `abgleich.js`                       | V29.2: Abgleich Handy ↔ PC über `server/server.js` (`/api/sync`, Code im Kopf `X-Sync-Key`); Gerätezustand in `localStorage['lebensmanager-abgleich-v1']`, `syncNow292` (hoch-/herunterladen, Konflikt `syncConflict292`), Hochladen nach `save` gebündelt, Knopf in `settingsModal` |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
