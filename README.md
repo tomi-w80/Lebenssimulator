@@ -257,6 +257,19 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 30 – Historische Karte
+
+Die Staatenwelt (historischer Modus) zeigt echte historische Grenzen: Für jedes Spieljahr nimmt die Karte das passende
+Stichjahr (1000 bis 2010, 28 Karten) und markiert dein Reich golden. Länder, die es in den Daten nicht einzeln gibt
+(vor 1715 ist das Reich eine Fläche; kleine Grafschaften fehlen immer), erscheinen als gestricheltes Gebiet um die
+Hauptstadt und sind als „vereinfacht“ gekennzeichnet. Als Kaiser ist das Heilige Römische Reich golden umrandet, als
+Deutscher Kaiser das ganze Reich markiert. „Auf mein Reich“ zoomt heran. Die Karten liegen in der App
+(`dist/data/karten.json`, 300 kB, gepackt 28 kB) und funktionieren offline.
+
+Quelle: [historical-basemaps](https://github.com/aourednik/historical-basemaps) (André Ourednik u. a., GPL-3.0),
+Lizenztext in `dist/data/karten-lizenz.txt`. Neu bauen mit
+`python3 werkzeuge/karten-bauen.py <historical-basemaps/geojson> dist/data/karten.json`.
+
 ### Version 30 – Thronfolge und Familie
 
 Im historischen Modus, unter Reich → Hof und Dynastie:
