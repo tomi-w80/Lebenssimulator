@@ -6959,16 +6959,40 @@ body {
   pointer-events: none;
 }
 .map26.zoom30 text {
-  font-size: 5px;
-  stroke-width: 1.6px;
+  font-size: calc(10px / var(--z, 2));
+  stroke-width: calc(3px / var(--z, 2));
 }
 .map26.zoom30 .geo30-label {
-  font-size: 5px;
+  font-size: calc(10px / var(--z, 2));
 }
 .map26.zoom30 .map-dot26 circle {
   transform-box: fill-box;
   transform-origin: center;
-  transform: scale(0.5);
+  transform: scale(calc(1.2 / var(--z, 2)));
+}
+
+/* Version 30.1 – echte Umrisse einzelner Herrschaften */
+.map26 path {
+  vector-effect: non-scaling-stroke;
+}
+.geo31 path {
+  fill: rgba(140, 170, 200, 0.16);
+  stroke: rgba(210, 220, 230, 0.55);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+  cursor: pointer;
+}
+.geo31 path.geo31-mine {
+  fill: rgba(212, 167, 44, 0.62);
+  stroke: #f2c14e;
+  stroke-width: 2;
+}
+.map26.zoom30 .geo31 path {
+  stroke-width: 1;
+}
+.map26.zoom30 .geo31 path.geo31-mine {
+  stroke-width: 2.4;
 }
 
 /* Version 30 – Heer und Diplomatie */

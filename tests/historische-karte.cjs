@@ -144,10 +144,10 @@ assert.match(h, /Die Grenzen werden geladen/);
 D = start('saxony', 1770);
 D.run('maps30=null;mapsLoading30=false');
 D.run(
-  `fetch=(u)=>{globalThis.fetched30=u;return {then:(f)=>{const j=f({ok:true,json:()=>JSON.parse(${JSON.stringify(data)})});return {then:(g)=>{g(j);return {catch:()=>{}}}}}}}`,
+  `fetch=(u)=>{(globalThis.fetched30||=[]).push(u);return {then:(f)=>{const j=f({ok:true,json:()=>JSON.parse(${JSON.stringify(data)})});return {then:(g)=>{g(j);return {catch:()=>{}}}}}}}`,
 );
 D.run('worldModal26("all")');
-assert.equal(D.run('fetched30'), 'data/karten.json');
+assert.ok(D.run('fetched30.includes("data/karten.json") && fetched30.includes("data/gebiete.json")'));
 assert.match(dlg(D), /class="geo30-mine"/, 'nach dem Laden mit Grenzen');
 
 // Normaler Modus: Staatenwelt unverändert (keine Karte)
