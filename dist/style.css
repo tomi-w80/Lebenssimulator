@@ -6913,3 +6913,60 @@ body {
 .min30 p {
   margin: 2px 0;
 }
+
+/* Version 30 – Historische Karte */
+.map26.geo30 {
+  background: rgba(90, 150, 200, 0.18);
+}
+.geo30 path {
+  stroke: rgba(120, 130, 140, 0.75);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.geo30-land {
+  fill: rgba(150, 160, 150, 0.28);
+}
+.geo30-hre {
+  fill: rgba(212, 167, 44, 0.12);
+  stroke: rgba(160, 120, 30, 0.8) !important;
+  stroke-width: 1 !important;
+}
+.geo30-hre.emp {
+  stroke: #d4a72c !important;
+  stroke-width: 2.2 !important;
+}
+.geo30-sea {
+  fill: rgba(150, 160, 150, 0.2);
+}
+.geo30-mine {
+  fill: rgba(212, 167, 44, 0.6);
+  stroke: #b8860b !important;
+  stroke-width: 1.4 !important;
+}
+.map26 .geo30-area {
+  fill: rgba(212, 167, 44, 0.35);
+  stroke: #e0b33a;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+  pointer-events: none;
+}
+.map26 .geo30-label {
+  font-size: 8px;
+  font-weight: 600;
+  font-style: italic;
+  opacity: 0.7;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.map26.zoom30 text {
+  font-size: 5px;
+  stroke-width: 1.6px;
+}
+.map26.zoom30 .geo30-label {
+  font-size: 5px;
+}
+.map26.zoom30 .map-dot26 circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.5);
+}

@@ -125,6 +125,7 @@ Folgen für Änderungen:
 | 68  | `stammbaum.js`                      | V29.3: Familienbuch `l.tree293` (alle Verwandten mit Geburts-/Sterbejahr, Eltern, Ehepartnern, Titel; gespielte Personen als `self:<Generation>`), `treeSync293` jedes Jahr, Weitergabe in `continueChild`, Ansicht `familyTree25` mit Linie der Thronfolger und Generationen |
 | 69  | `reich-regieren.js`                 | V30: Regierung im historischen Modus – Steuern einzeln (`st.tx30`), Haushalt (`h.bud30`), Bauprojekte (`PROJ30`, `st.pj30`, `h.bq30`), Minister (`h.min30`), Audienz/Unruhen/Unterschlagung als Entscheidungen (`kind: 'dec30'`), Gruppe „Regierung“ im Reich |
 | 70  | `thronfolge-und-familie.js`         | V30: Erbfolgegesetz (`h.law30`, Regel `heirOrder30` in Modul 42), Regentschaft mit Fähigkeit/Treue und Volljährigkeitsantrag, Ehevertrag (`contractModal30`, `st.dow30`, `h.erb30`), Familienrat (`h.fam30`), Beinamen (`epithet30`, `dynasty[].ep`) |
+| 71  | `karte.js`                          | V30: historische Karte – lädt `data/karten.json` (Grenzen je Stichjahr, aus `werkzeuge/karten-bauen.py`), wählt das Stichjahr zum Spieljahr, markiert eigene Länder (`MAP_LANDS30`) oder ein vereinfachtes Gebiet, Zoom |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
