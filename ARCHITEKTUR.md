@@ -123,6 +123,7 @@ Folgen für Änderungen:
 | 66  | `kroenung-rangliste-heiratsberater.js` | V29.2: Krönung als Spielmoment `crownScene292` (über `m29Start`; `coronation26(true)` krönt sofort, `empProclaim29` startet das Fest), Rangliste `houseRanking292`/`rankingModal292` (`hist26.rank292`), Heiratsberater `advisorModal292`/`advisorMarry292` (gezielte Wahl über `matchPick292` in `myMatchKid26`) |
 | 67  | `abgleich.js`                       | V29.2: Abgleich Handy ↔ PC über `server/server.js` (`/api/sync`, Code im Kopf `X-Sync-Key`); Gerätezustand in `localStorage['lebensmanager-abgleich-v1']`, `syncNow292` (hoch-/herunterladen, Konflikt `syncConflict292`), Hochladen nach `save` gebündelt, Knopf in `settingsModal` |
 | 68  | `stammbaum.js`                      | V29.3: Familienbuch `l.tree293` (alle Verwandten mit Geburts-/Sterbejahr, Eltern, Ehepartnern, Titel; gespielte Personen als `self:<Generation>`), `treeSync293` jedes Jahr, Weitergabe in `continueChild`, Ansicht `familyTree25` mit Linie der Thronfolger und Generationen |
+| 69  | `reich-regieren.js`                 | V30: Regierung im historischen Modus – Steuern einzeln (`st.tx30`), Haushalt (`h.bud30`), Bauprojekte (`PROJ30`, `st.pj30`, `h.bq30`), Minister (`h.min30`), Audienz/Unruhen/Unterschlagung als Entscheidungen (`kind: 'dec30'`), Gruppe „Regierung“ im Reich |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
