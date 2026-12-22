@@ -15,6 +15,9 @@ services:
       # Läuft der Reverse-Proxy auf einem anderen Rechner im Netz, in der .env die Adresse
       # des Servers eintragen, z. B. APP_BIND=192.168.0.13
       - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8088}:8088"
+    volumes:
+      # Spielstände für den Abgleich Handy ↔ PC (bleiben bei Updates erhalten)
+      - spielstaende:/data
     labels:
       - com.centurylinklabs.watchtower.enable=true
 
@@ -54,5 +57,6 @@ services:
       - lebenssimulator
 
 volumes:
+  spielstaende:
   caddy_data:
   caddy_config:

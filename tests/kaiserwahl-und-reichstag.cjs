@@ -59,7 +59,7 @@ if (won) {
     'Römisch-deutscher König, Kurfürst von Sachsen',
     'König bis zur Krönung',
   );
-  D.run('coronation26()');
+  D.run('coronation26(true)');
   assert.equal(D.run('myTitle26(s)'), 'Römisch-deutscher Kaiser, Kurfürst von Sachsen');
   assert.ok(J(D, 's.hist26.chron.some(e=>/Krönung im Dom zu Aachen/.test(e.t))'));
   assert.ok(D.run('s.hist26.w.emp.inf') < 60, 'Wahlkapitulation schränkt den Einfluss ein');
@@ -78,7 +78,7 @@ assert.ok(D.run('myCrown26(s)') && D.run('amEmperor26(s)'));
 assert.equal(D.run('s.hist26.lastElection.tally["csaxony"]'), 7);
 assert.equal(D.run('s.hist26.w.emp.crowned'), false);
 // Kaiserhof
-D.run('coronation26();kaiserhofModal26()');
+D.run('coronation26(true);kaiserhofModal26()');
 assert.match(text(D), /Reichsfinanzen.*Politischer Einfluss.*Ansehen.*Unterstützung der Stände.*Dynastie/s);
 assert.match(text(D), /Der Kaiser regiert nicht allein/);
 D.run('kaiserOfficesModal26();kaiserAppoint26("vk",0)');
@@ -111,7 +111,7 @@ D.run('reichsChronikModal26()');
 assert.match(text(D), /Reichstage und Beschlüsse/);
 // Beschluss wirkt auf alle Herrschaften
 D = forced(true);
-D.run('coronation26();s.hist26.w.emp.fin=1e12;');
+D.run('coronation26(true);s.hist26.w.emp.fin=1e12;');
 const eco0 = J(D, 'Object.values(s.hist26.w.t).map(t=>t.eco)');
 D.run('billLean26=()=>50;rtPropose26("trade")');
 assert.ok(D.run('s.hist26.rt[0].ok'));

@@ -121,6 +121,20 @@ Bestimmte Version festhalten: In `docker-compose.yml` statt `:latest` den Tag `:
 eintragen (Tags stehen unter *Packages* im GitHub-Repository). `update.sh` dann nicht verwenden –
 es ersetzt die Compose-Datei durch die aktuelle Version aus dem Repository.
 
+## Abgleich Handy ↔ PC (seit Version 29.2)
+
+Das Image enthält einen kleinen Node.js-Server, der die App ausliefert und Spielstände für den Abgleich speichert.
+Die Spielstände liegen im Docker-Volume `spielstaende` (in der Compose-Datei) und bleiben bei Updates erhalten.
+
+**Einmalig nach dem Update auf 29.2:** `./update.sh` ausführen – damit kommt die Compose-Datei mit dem Volume auf den
+Server. Ohne das funktioniert der Abgleich zwar, die App warnt aber, dass der Server ihn nicht dauerhaft speichert.
+
+- Gespeichert wird nur unter einem geheimen Abgleich-Code (20 Zeichen); auf dem Server liegt davon nur eine
+  Prüfsumme. Der Code wird im Kopf `X-Sync-Key` übertragen, nicht in der Adresse.
+- Grenzen: höchstens 8 MB je Spielstand, 100 Codes, 20 neue Codes am Tag.
+- Sichern: `docker run --rm -v lebenssimulator_spielstaende:/data -v "$PWD":/out alpine tar czf /out/spielstaende.tgz -C /data .`
+  (der Volume-Name beginnt mit dem Ordnernamen, prüfen mit `docker volume ls`).
+
 ## Auf dem Handy
 
 1. In Chrome `https://lebenssimulator.warnecke.cloud` öffnen.
