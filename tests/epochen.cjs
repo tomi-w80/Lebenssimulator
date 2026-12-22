@@ -23,10 +23,12 @@ assert.equal(P.run('eraRate(s)'), 1);
 assert.equal(P.run('eraCurrency(s)'), null);
 assert.equal(P.run('money(s,1234)').replace(/\s/g, ' '), '1.234 €', 'heutiges Format');
 assert.equal(P.run('price(s,10)'), 10);
-// Gegenwart: alle heutigen Berufe plus die weiteren Berufe aus Etappe 5, die es heute gibt.
+// Gegenwart: alle heutigen Berufe plus die weiteren Berufe aus Etappe 5 und Version 30 (Pfarrer/in), die es heute gibt.
 assert.equal(
   P.run('JOBS.length'),
-  allJobs + P.run('NEW_JOBS25.filter((j) => j[6] <= 2024 && j[7] > 2024).length'),
+  allJobs +
+    P.run('NEW_JOBS25.filter((j) => j[6] <= 2024 && j[7] > 2024).length') +
+    P.run('JOBS30.filter((j) => j[6] <= 2024 && j[7] > 2024).length'),
   'Gegenwart: alle heutigen Berufe',
 );
 assert.ok(!P.run('JOBS.some(j=>j.id==="smith25")'), 'keine historischen Berufe in der Gegenwart');
