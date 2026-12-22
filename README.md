@@ -257,6 +257,24 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 30 – Heer und Diplomatie
+
+Im historischen Modus unter Reich → Heer und Diplomatie (für regierende Herrscher):
+
+- **⚔️ Heer:** Aufgebot bzw. Landmiliz/Landwehr, Söldner und Landsknechte (1300–1720) und ein stehendes Heer (ab
+  1650). Jede Kompanie kostet jährlich Unterhalt aus der Staatskasse; fehlt der Sold, laufen Söldner davon. Ab 1919
+  haben die Länder kein eigenes Heer mehr.
+- **🏰 Festungen:** Burgen und Festungswerke in jedem eigenen Land (Stufe 1–3) – helfen bei der Verteidigung.
+- **📜 Bündnisverträge:** Schutzbündnis (Verbündete helfen im Grenzstreit und im Krieg) und Handelsbund (+2 %
+  Einnahmen). Sinkt die Beziehung unter 25, kann der Partner kündigen.
+- **🗺️ Grenzstreit und Krieg** als Entscheidungsfolge, ohne blutige Einzelheiten: verhandeln, drohen, Verbündete
+  rufen, nachgeben oder ins Feld ziehen – bis zu drei Feldzüge, dann ein Friedensvertrag mit Grenzland,
+  Entschädigung oder großmütigem Frieden (bzw. Verlusten). Man kann auch selbst Anspruch erheben.
+- **🕊️ Gesandte und Spione:** Gesandte bessern jedes Jahr die Beziehung und warnen vor Ansprüchen; Spione zeigen
+  Stärke, Kasse und Pläne eines Hofes – und können auffliegen.
+- **⚖️ Reichsgericht (1495–1806):** Als Kaiser sprichst du Recht und kannst die Reichsacht verhängen. Wer im Reich
+  einen Krieg beginnt, riskiert selbst die Acht; gegen einen Angreifer kann man klagen.
+
 ### Version 30 – Historische Karte
 
 Die Staatenwelt (historischer Modus) zeigt echte historische Grenzen: Für jedes Spieljahr nimmt die Karte das passende
