@@ -257,6 +257,16 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 29.3 – Stammbaum über alle Generationen
+
+- **Familienbuch:** Jedes Jahr werden alle Verwandten mit Geburts- und Sterbejahr, Eltern, Ehepartnern und Titel
+  eingetragen und beim Generationswechsel weitergegeben – Geschwister, Schwiegerkinder, Neffen und Nichten früherer
+  Generationen bleiben erhalten.
+- **Ansicht** (Beziehungen → Generationen, oder Dynastie → 🌳 Stammbaum): oben die **Linie der Thronfolger** bzw.
+  Stammlinie mit Lebensdaten („Karl von Warnecke 1481–1537“) und wer unter wem Kronprinz war; darunter jede
+  Generation, gruppiert nach Elternpaaren („Kinder von Karl ⚭ Anna“), jede Person mit Ehepartner(n), Titel und Wappen.
+- **Ältere Spielstände:** Aus der Ahnenliste und der heutigen Familie wird nachgebaut, was bekannt ist.
+
 ### Version 29.2 – Flagge, Wappen aller Häuser, Krönung, Rangliste, Heiratsberater und Abgleich
 
 - **Flagge gestalten** (Reich → Hof und Dynastie → Flagge, oder „Meine Herrschaft“): bis zu drei Farben, zwölf
