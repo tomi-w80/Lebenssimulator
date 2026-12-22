@@ -257,6 +257,25 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 30 – Reich regieren
+
+Für alle, die im historischen Modus selbst regieren (Normal- und Abenteuermodus). Unter Reich → **Regierung**:
+
+- **📊 Haushalt:** Einnahmen nach Steuerart und Bauprojekten, Ausgaben für Verwaltung, Zinsen, Zivilliste, Minister
+  und Unterhalt; Überschuss und Verlauf der letzten zwölf Jahre.
+- **💰 Steuern und Zölle:** Grundsteuer, Zölle und Zehnt (ab 1850 Verbrauchssteuer) einzeln niedrig/normal/hoch.
+  Hohe Grundsteuer drückt die Stimmung, hohe Zölle bremsen den Handel.
+- **🏗️ Bauprojekte im Land:** 15 Vorhaben je nach Epoche – von Fernstraßen, Markt und Mühlen über Universität,
+  Kanal und Chausseen bis Eisenbahn, Telegraf, Elektrizitätswerk, Autobahn und Glasfaser. Sie dauern 1–4 Jahre,
+  kosten die Staatskasse und bringen danach dauerhaft mehr Einnahmen, Handel oder Zufriedenheit. Höchstens zwei
+  Baustellen gleichzeitig; bei mehreren Ländern wählbar, wo gebaut wird.
+- **🎩 Minister und Räte:** Kanzler, Kämmerer und Marschall (Bezeichnung je nach Epoche) mit Fähigkeit, Treue und
+  Gehalt. Ein untreuer Kämmerer unterschlägt Geld – entlassen, verwarnen oder zurückfordern.
+- **🙇 Audienz:** Jedes Jahr kommen oft Bittsteller (Bauern, Städte, Erfinder, Kaufleute, Witwen, Zünfte, Veteranen
+  …); einmal im Jahr kann man selbst Audienz halten.
+- **Unruhen:** Ist das Volk zwei Jahre lang sehr unzufrieden, kommt es zu Bittschrift, Steuerverweigerung, Aufstand
+  oder (ab 1850) Streik – mit Zugeständnis, Verhandlung oder Strenge als Antwort.
+
 ### Version 29.3 – Stammbaum über alle Generationen
 
 - **Familienbuch:** Jedes Jahr werden alle Verwandten mit Geburts- und Sterbejahr, Eltern, Ehepartnern und Titel

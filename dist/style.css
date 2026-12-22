@@ -6847,3 +6847,69 @@ body {
 .tree293-line .tree293-succ {
   font-style: italic;
 }
+
+/* Version 30 – Reich regieren */
+.budget30 {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+.budget30-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.budget30-row b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.budget30-row.in b {
+  color: var(--green);
+}
+.budget30-row.out b {
+  color: #d9534f;
+}
+.budget30-row.sum {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 8px;
+  font-weight: 700;
+}
+.budget30-hist {
+  display: grid;
+  gap: 4px;
+}
+.budget30-y {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.bar30 {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+}
+.bar30.pos {
+  background: var(--green);
+}
+.bar30.neg {
+  background: #d9534f;
+}
+.tax30,
+.min30 {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.min30 p {
+  margin: 2px 0;
+}
