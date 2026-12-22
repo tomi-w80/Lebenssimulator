@@ -6970,3 +6970,15 @@ body {
   transform-origin: center;
   transform: scale(0.5);
 }
+
+/* Version 30 – Heer und Diplomatie */
+.army30-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line, rgba(127, 127, 127, 0.2));
+}
+.army30-row .button-row {
+  margin-top: 4px;
+}
