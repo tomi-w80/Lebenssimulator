@@ -80,15 +80,20 @@ P.run('s.used={};s.job.performance=20;workAction("promote")');
 assert.ok(P.toasts.some((t) => /Leistung von mindestens 80/.test(t)));
 
 // --- Stammbaum ---
-P.run('s.dynasty=[{name:"Ahn Alt",generation:1,age:77,estate:1000,company:"Alt & Söhne",year:1950}];');
+P.run(
+  's.generation=2;s.dynasty=[{name:"Ahn Alt",generation:1,age:77,estate:1000,company:"Alt & Söhne",year:1950}];',
+);
 P.run('s.family.push({id:"c1",name:"Kai Test",role:"child",age:20,alive:true,gender:"m"});');
 P.run('go("family","tree");render();');
 const tree = P.node('#gameContent').innerHTML;
 assert.match(tree, /Stammbaum/);
-assert.match(tree, /Vorfahren/);
+assert.match(tree, /Stammlinie/);
 assert.match(tree, /Ahn Alt/);
-assert.match(tree, /Großeltern/);
-assert.match(tree, /tree-node25 me/);
+assert.match(tree, /1873–1950/, 'Lebensdaten des Vorfahren');
+assert.match(tree, /🏢 Alt &amp; Söhne/);
+assert.match(tree, /Opa|Oma|Großvater|Großmutter/);
+assert.match(tree, /Oma|Großmutter/, 'auch eingeheiratete Großmütter mit Bezeichnung');
+assert.match(tree, /tree293-card me/);
 assert.match(tree, /personModal\(&quot;c1&quot;\)/, 'Kinder sind anklickbar');
 
 // --- Familienunternehmen ---

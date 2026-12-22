@@ -177,26 +177,23 @@ const lastKey = (D, code) => {
   assert.equal(D.run(`dressStyle27(${died})`), 'biedermeier');
   D.run('view="family";tab="tree";render()');
   const tree = D.run('familyTree25()');
-  assert.ok(tree.includes('ancestors27'), 'neue Vorfahren-Zeile');
+  assert.ok(tree.includes('tree293-line'), 'Stammlinie');
   assert.ok(tree.includes(died - 60 + '–' + died), 'Lebensdaten ' + (died - 60) + '–' + died);
-  assert.ok(!tree.includes('<span class="tree-avatar25">📜</span>'), 'mit Bild statt Schriftrolle');
+  assert.ok(tree.includes('Greta Bild'), 'Vorfahrin im Stammbaum');
   assert.equal(
     lastKey(D, 'ancestorPortrait27(s.dynasty.at(-1))'),
     d.dress + ':m',
     'Vorfahr trägt seine Mode',
   );
-  // Alte Spielstände: Einträge ohne Bild, mehr als sechs Vorfahren
+  // Alte Spielstände ohne Familienbuch: alle Vorfahren aus der Ahnenliste, mit Lebensdaten und Firma
   D.run(
-    's.dynasty=Array.from({length:14},(_,i)=>({name:"Ahne "+i,generation:i+1,age:50+i,estate:0,company:i===3?"Werft":null,year:1500+i*30}))',
+    'delete s.tree293;s.generation=15;s.dynasty=Array.from({length:14},(_,i)=>({name:"Ahne "+i,generation:i+1,age:50+i,estate:0,company:i===3?"Werft":null,year:1500+i*30}))',
   );
-  // Nur die Vorfahren-Zeile (die Dynastie-Karte darunter listet alle)
-  const all = D.run('familyTree25()'),
-    old = all.slice(all.indexOf('ancestors27'), all.indexOf('</section>', all.indexOf('ancestors27')));
-  assert.ok(
-    old.includes('📜') && old.includes('Ahne 13') && old.includes('Ahne 2') && !old.includes('Ahne 1<'),
-    '12 Vorfahren',
-  );
-  assert.ok(old.includes('12 Generationen') && old.includes('🏢 Werft'));
+  const all = D.run('familyTree25()');
+  assert.ok(all.includes('Ahne 0') && all.includes('Ahne 13'), 'alle 14 Vorfahren');
+  assert.ok(all.includes('1450–1500') && all.includes('1827–1890'), 'Lebensdaten aus der Ahnenliste');
+  assert.ok(all.includes('🏢 Werft'));
+  assert.ok(all.includes('15. Generation'));
 }
 
 console.log('Optik: alle Prüfungen bestanden');

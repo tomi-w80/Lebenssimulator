@@ -790,7 +790,7 @@ function dynastyModal26() {
           '</ul>'
         : '') +
       '<div class="button-row">' +
-      (typeof familyTree25 === 'function' ? btn('🌳 Stammbaum', 'familyTree25()', 'secondary') : '') +
+      (typeof familyTree25 === 'function' ? btn('🌳 Stammbaum', 'openTree293()', 'secondary') : '') +
       btn('Schließen', 'closeModal()') +
       '</div>',
   );
