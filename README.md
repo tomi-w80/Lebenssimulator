@@ -257,6 +257,14 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 30 – Welt und Inhalte
+
+- **47 weitere Herrschaften** im Heiligen Römischen Reich (jetzt 142): Grafschaften wie Mark, Hoya, Wied oder Hohenlohe, Hochstifte wie Lüttich, Brixen, Eichstätt oder Freising, Reichsabteien wie Essen und Herford sowie Reichsstädte wie Straßburg, Speyer, Worms, Wetzlar oder Nördlingen. Die Jahreszahlen sind gut belegte Eckdaten, die Daten bleiben vereinfacht. Alte Spielstände erhalten die neuen Herrschaften beim Laden.
+- **Ereignisse aus Europa:** 27 Ereignisse aus England, Frankreich, Spanien, Portugal, Italien, Polen, Schweden und Russland (z. B. Hundertjähriger Krieg, Kolumbus, Edikt von Nantes, Französische Revolution). Sie erscheinen in der Chronik.
+- **Theologie** als Studiengang und **geistliche Laufbahn** (unter Reich → Geistlicher Stand): Pfarrer/in, Stiftsdame, Abt bzw. Äbtissin eines Klosters und – bis 1803 – Wahl zum Fürstbischof oder zur Fürstäbtissin. In evangelischen Ländern gibt es nach der Reformation keine Klöster mehr.
+- **Neue Berufe je Epoche:** Pfarrer/in, Hofmaler/in, Alchemist/in (bis 1750), Bergmann/-frau, Hofmusiker/in, Glockengießer/in, Postmeister/in (ab 1600) und Eisenbahningenieur/in (ab 1835).
+- **Vier neue Abenteuer:** „Der Kaufmann der Hanse“ (1380, vom Lehrjungen im Kontor in Bergen zum Hansetag), „Die Äbtissin“ bzw. „Der Fürstabt“ (1470, Quedlinburg bzw. Corvey), „Vom Landsknecht zum Feldherrn“ (1515) und „Die Erbin ohne Land“ (1695, Prozess vor dem Reichskammergericht). Die Personen und Familiengeschichten sind erfunden.
+
 ### Version 30 – Heer und Diplomatie
 
 Im historischen Modus unter Reich → Heer und Diplomatie (für regierende Herrscher):

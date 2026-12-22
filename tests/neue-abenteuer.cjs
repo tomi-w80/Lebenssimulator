@@ -39,7 +39,7 @@ const st = (D) => J(D, 's.adv27.st');
   const D = dev();
   const ids = J(D, 'ADV27.map(x=>x.id)');
   for (const id of ['knappe', 'erfinder', 'amerika']) assert.ok(ids.includes(id), id + ' in der Liste');
-  assert.equal(ids.length, 8, 'fünf alte und drei neue Abenteuer');
+  assert.equal(ids.length, 12, 'fünf alte, drei aus Version 28 und vier aus Version 30');
 }
 
 // --- 1. Vom Knappen zum Ritter ---

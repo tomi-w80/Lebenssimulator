@@ -127,6 +127,8 @@ Folgen für Änderungen:
 | 70  | `thronfolge-und-familie.js`         | V30: Erbfolgegesetz (`h.law30`, Regel `heirOrder30` in Modul 42), Regentschaft mit Fähigkeit/Treue und Volljährigkeitsantrag, Ehevertrag (`contractModal30`, `st.dow30`, `h.erb30`), Familienrat (`h.fam30`), Beinamen (`epithet30`, `dynasty[].ep`) |
 | 71  | `karte.js`                          | V30: historische Karte – lädt `data/karten.json` (Grenzen je Stichjahr, aus `werkzeuge/karten-bauen.py`), wählt das Stichjahr zum Spieljahr, markiert eigene Länder (`MAP_LANDS30`) oder ein vereinfachtes Gebiet, Zoom |
 | 72  | `heer-und-diplomatie.js`            | V30: Heer (`hist26.army30`, `UNITS30`), Festungen (`fort30`), Verträge (`treaty30`), Grenzstreit/Krieg/Frieden als `dec30`-Folge (`war30`, `gain30`/`loss30`), Gesandte und Spione (`envoy30`, `plan30`), Reichsgericht und Reichsacht (`bans30`) |
+| 73  | `welt-und-inhalte.js`               | V30: fehlende Herrschaften nachtragen (`worldFill30`), Ereignisse Europa (`EU_EVENTS30`), Theologie, neue Berufe (`JOBS30`), geistliche Laufbahn (`hist26.cl30`, `standElection30`) |
+| 74  | `abenteuer-30.js`                   | V30: Abenteuer „kontor“, „aebtissin“, „landsknecht“, „erbin“ (Zustand in `adv27.st`) |
 
 **Epochen:** Alles hängt nur vom Kalenderjahr (`birthYear(s)`) ab. Ab 2024 gilt der Kurs 1 mit der heutigen
 Währung und allen Inhalten – Spielstände aus früheren Versionen ändern sich dadurch nicht. Davor rechnen
