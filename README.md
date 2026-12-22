@@ -257,6 +257,11 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 30.2 – Grafschaft Wernigerode mit Umriss
+
+- Die **Grafschaft Wernigerode** hat jetzt einen Umriss statt eines Kreises. Weil sie in OpenHistoricalMap fehlt, ist er **angenähert**: zusammengesetzt aus den heutigen Gemeinden Wernigerode, Ilsenburg und Nordharz, in denen die Orte der Grafschaft liegen (Schoßliste 1543/44). Auf der Karte ist er gestrichelt und als „Umriss angenähert“ gekennzeichnet.
+- Werkzeug: `werkzeuge/gebiete-angenaehert.py`; Gemeindegrenzen: Eurostat GISCO LAU 2024, © EuroGeographics.
+
 ### Version 30.1 – Echte Umrisse auf der Karte
 
 - Die Staatenwelt zeigt **112 Herrschaften mit ihrem echten historischen Umriss** statt eines Kreises – Grafschaften wie Hohnstein, Mark, Tecklenburg oder Bentheim, Hochstifte, Reichsabteien, Reichsstädte und die großen Länder. Für jedes Spieljahr wird der passende Stand gezeichnet; dein Land ist golden.
