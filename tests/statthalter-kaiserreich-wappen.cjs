@@ -209,9 +209,9 @@ const inc = (D, tid) =>
   const a = JSON.parse(D.run('JSON.stringify(armsOf29(s))'));
   assert.deepEqual(a, { c1: 'blau', c2: 'gold', div: 'vier', ch: 'adler' });
   const svg = D.run('armsSVG29(armsOf29(s))');
-  assert.match(svg, /^<svg class="arms29"/);
+  assert.match(svg, /^<svg class="arms29( arms31)?"/);
   assert.match(svg, /#1f4e9c/);
-  assert.match(svg, /🦅/);
+  assert.match(svg, /class="charge31"/, 'Adler als Wappenbild');
   // Die Clip-ID darf nicht mit den Feldern des Wappen-Dialogs (arms29c1 …) kollidieren
   assert.ok(!/id="arms29(c1|c2|div|ch|prev)"/.test(svg), 'eindeutige SVG-IDs');
   assert.match(D.run('flagSVG29(armsOf29(s))'), /<svg class="flag29"/);

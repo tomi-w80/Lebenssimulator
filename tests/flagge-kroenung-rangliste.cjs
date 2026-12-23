@@ -131,8 +131,8 @@ const J = (D, code) => JSON.parse(D.run('JSON.stringify(' + code + ')'));
   assert.equal(radii.length, 2);
   assert.ok(radii[1] < radii[0], 'innerer Bogen kleiner als äußerer');
   assert.match(svg, /fill="url\(#flagpat292_\d+\)"/, 'Muster');
-  assert.match(svg, /armclip29_/, 'Wappen auf der Flagge');
-  assert.match(svg, /👑/);
+  assert.match(svg, /armclip3?[19]_/, 'Wappen auf der Flagge');
+  assert.match(svg, /class="charge31"/, 'Krone als Wappenbild');
   const ids =
     D.run(`flagSVG292({pat:'schach'})+flagSVG292({pat:'schach'})`).match(/id="flagpat292_\d+"/g) || [];
   assert.equal(new Set(ids).size, 2, 'jede Flagge hat eigene Muster-IDs');

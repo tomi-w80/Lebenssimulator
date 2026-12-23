@@ -257,6 +257,19 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 31 – Grafik
+
+- **Echte Wappenbilder:** Löwe, Adler, Bär, Hirsch, Ross, Drache, Greif, Burg, Krone, Schlüssel, Lilie, Stern, Stierkopf,
+  Fisch, Hahn und Rose sind jetzt gezeichnete Wappenfiguren statt Emojis – auf Wappen, Flaggen und im Flaggen-Designer.
+  Die Farbe folgt der Wappenregel (Metall auf Farbe, Farbe auf Metall). Schilde haben Licht, Schatten und Rand.
+- **Historischer Look:** Im historischen Modus und im Abenteuer Pergament- bzw. Dunkelbraun-Gold-Farben, Überschriften
+  in Serifenschrift, goldene Knöpfe und Balken (niedrige Werte bleiben als Warnung orange/rot).
+- **Kopfzeile:** statt „Lebensmanager“ das eigene Wappen mit „Haus …“.
+- **Lebenschronik als Zeitleiste:** Jahre an einer Linie, gute Ereignisse hervorgehoben, schlechte rot markiert
+  (in beiden Modi).
+- Wappenbilder: Armoria (Azgaar), überwiegend von WappenWiki unter CC BY-NC-SA 3.0 (nicht kommerziell), Lilie und Stern
+  CC0 – siehe `dist/data/wappenbilder-lizenz.txt`. Werkzeug: `werkzeuge/wappenbilder-bauen.py`.
+
 ### Version 30.2 – Grafschaft Wernigerode mit Umriss
 
 - Die **Grafschaft Wernigerode** hat jetzt einen Umriss statt eines Kreises. Weil sie in OpenHistoricalMap fehlt, ist er **angenähert**: zusammengesetzt aus den heutigen Gemeinden Wernigerode, Ilsenburg und Nordharz, in denen die Orte der Grafschaft liegen (Schoßliste 1543/44). Auf der Karte ist er gestrichelt und als „Umriss angenähert“ gekennzeichnet.

@@ -1,0 +1,11 @@
+Wappenbilder (js/75-wappenbilder-daten.js)
+
+Quelle: Armoria – https://github.com/Azgaar/Armoria (Code MIT, Wappenbilder siehe unten)
+Die meisten Wappenbilder (Löwe, Adler, Bär, Hirsch, Ross, Drache, Burg, Krone, Schlüssel, Greif,
+Stierkopf, Fisch, Hahn, Rose, Doppeladler) stammen von WappenWiki – http://wappenwiki.org –
+und stehen unter Creative Commons BY-NC-SA 3.0:
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+Das heißt: nur für nicht-kommerzielle Zwecke, mit Namensnennung, Weitergabe unter gleichen Bedingungen.
+Lilie und Stern sind von Azgaar und gemeinfrei (CC0 1.0).
+Herkunft und Lizenz stehen zusätzlich je Bild in den Feldern "quelle" und "lizenz".
+Erzeugt mit werkzeuge/wappenbilder-bauen.py (unverändert übernommen, nur Kennungen entfernt).
