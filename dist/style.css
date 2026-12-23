@@ -6988,7 +6988,9 @@ body {
   stroke: #f2c14e;
   stroke-width: 2;
 }
-.geo31 path.geo31-approx { stroke-dasharray: 4 2.5; }
+.geo31 path.geo31-approx {
+  stroke-dasharray: 4 2.5;
+}
 .map26.zoom30 .geo31 path {
   stroke-width: 1;
 }
@@ -7006,4 +7008,194 @@ body {
 }
 .army30-row .button-row {
   margin-top: 4px;
+}
+
+/* Version 31 – Grafik */
+/* Wappen: weicher Schatten wie ein aufgemaltes Schild */
+.arms31 {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  vertical-align: middle;
+}
+.charge31 .secondary {
+  fill: var(--secondary);
+}
+.charge31 .tertiary {
+  fill: var(--tertiary);
+}
+.charge31 .pseudostroke {
+  fill: var(--stroke);
+}
+.charge31 .background {
+  display: var(--background);
+}
+.flag292 g .secondary {
+  fill: var(--secondary);
+}
+.flag292 g .tertiary {
+  fill: var(--tertiary);
+}
+.flag292 g .pseudostroke {
+  fill: var(--stroke);
+}
+.flag292 g .background {
+  display: var(--background);
+}
+/* Kopfzeile mit dem eigenen Wappen */
+.logo31 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.logo31 .arms31 {
+  flex: none;
+}
+
+/* Lebenschronik als Zeitleiste (Startbildschirm: .simple-journal; ältere Ansicht: .journal-scroll) */
+.simple-journal .simple-year,
+.journal-scroll .journal-year {
+  position: relative;
+  padding-left: 24px;
+  border-bottom: 0;
+}
+.simple-journal .simple-year::before,
+.journal-scroll .journal-year::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--accent, var(--green)) 30%, var(--line));
+}
+.simple-journal .simple-year:first-child::before {
+  top: 20px;
+}
+.simple-journal .simple-year:last-child::before {
+  bottom: auto;
+  height: 20px;
+}
+.simple-journal .simple-year h2,
+.journal-scroll .journal-year-header {
+  position: relative;
+}
+.simple-journal .simple-year h2::before,
+.journal-scroll .journal-year-header::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--surface, var(--white));
+  border: 3px solid var(--accent, var(--green));
+  box-sizing: border-box;
+}
+.simple-journal .simple-year:first-child h2::before,
+.journal-scroll .current-year .journal-year-header::before {
+  background: var(--accent, var(--green));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, var(--green)) 25%, transparent);
+}
+.simple-journal .simple-entry,
+.journal-scroll .journal-entry {
+  border-radius: 10px;
+  margin: 4px 0;
+  padding: 6px 10px;
+  border-left: 3px solid transparent;
+}
+.simple-journal .simple-entry.positive,
+.journal-scroll .journal-entry.good {
+  background: color-mix(in srgb, var(--accent, var(--green)) 11%, transparent);
+  border-left-color: var(--accent, var(--green));
+}
+.simple-journal .simple-entry.negative,
+.journal-scroll .journal-entry.bad {
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border-left-color: var(--red);
+}
+.journal-scroll .journal-entry .journal-dot {
+  display: none;
+}
+
+/* Historischer Look: Pergament, Gold und Serifenschrift */
+:root.hist31 {
+  --ink: #2b2118;
+  --sub: #6f5e46;
+  --green: #8a6a1f;
+  --mint: #f1e3bf;
+  --gold: #b8862b;
+  --bg: #f3ead6;
+  --line: #ddcca6;
+  --white: #fffaf0;
+  --red: #a3362f;
+  --nav: #2b2118;
+  --accent: #8a6a1f;
+}
+:root.hist31[data-theme='dark'] {
+  --ink: #f3e9d6;
+  --sub: #c2b08f;
+  --green: #d1a94f;
+  --mint: #3b2f1b;
+  --gold: #e3c06a;
+  --bg: #16120d;
+  --line: #4a3d2b;
+  --white: #251e16;
+  --red: #e79a88;
+  --nav: #1b160f;
+  --surface: #241d15;
+  --surface-alt: #2c2419;
+  --soft: #33291c;
+  --accent: #e3c06a;
+}
+:root.hist31 body {
+  background-image:
+    radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--gold) 6%, transparent), transparent 50%);
+  background-attachment: fixed;
+}
+:root.hist31 h1,
+:root.hist31 h2,
+:root.hist31 h3,
+:root.hist31 .profile h2,
+:root.hist31 .profile strong,
+:root.hist31 .journal-age,
+:root.hist31 .modal h2 {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif', Georgia, serif;
+  letter-spacing: 0;
+}
+:root.hist31 .primary,
+:root.hist31 .age-button {
+  background: linear-gradient(180deg, #d7b45c, #a9822c);
+  color: #1e160c;
+  border-color: #8a6a1f;
+}
+:root.hist31 .primary:hover:not(:disabled),
+:root.hist31 .age-button:hover {
+  background: linear-gradient(180deg, #e2c06a, #b48c33);
+}
+:root.hist31 .card,
+:root.hist31 .profile {
+  border-color: color-mix(in srgb, var(--gold) 28%, var(--line));
+}
+/* Balken golden; Ampelanzeigen behalten ihre Bedeutung (schwach = rot), nur „gut“ wird Gold statt Grün */
+:root.hist31 .progress:not(.color-meter) > i,
+:root.hist31[data-theme] .progress:not(.color-meter) > i[class],
+:root.hist31 .color-meter.strong > i,
+:root.hist31[data-theme] .color-meter.strong > i {
+  background: linear-gradient(90deg, #a9822c, #e2c06a);
+}
+:root.hist31 .color-meter.medium > i,
+:root.hist31[data-theme] .color-meter.medium > i {
+  background: linear-gradient(90deg, #8f7a3a, #c8b071);
+}
+:root.hist31[data-theme='dark'] .progress {
+  background: #3b3123;
+}
+:root.hist31 .mobile-nav button.active,
+:root.hist31 .mobile-nav .active {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
 }
