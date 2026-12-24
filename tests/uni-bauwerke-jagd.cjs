@@ -125,9 +125,10 @@ const edu = (D, id) => D.run(`s.family.find(p=>p.id==='${id}').education23`);
     'in der Chronik',
   );
   // Leere Kasse: Bau ruht
+  // (direkt der Bauschritt – im Jahreswechsel kämen vorher die Einnahmen in die Kasse)
   D.run('main30(s).tr=0');
   const paid = D.run("legacies34(s).find(b=>b.k==='dom').paid");
-  year(D);
+  D.run('legacyYear34(s)');
   assert.equal(D.run("legacies34(s).find(b=>b.k==='dom').paid"), paid);
   assert.equal(D.run("legacies34(s).find(b=>b.k==='dom').stop"), 1);
   // Fertige Universität und Bibliothek: Kinder lernen mehr

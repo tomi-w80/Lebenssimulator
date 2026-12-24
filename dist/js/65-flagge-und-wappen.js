@@ -969,7 +969,7 @@ worldModal26 = function (filter) {
   const d = $('#dialogs');
   if (!d?.innerHTML?.includes('terrModal26(')) return r;
   d.innerHTML = d.innerHTML.replace(
-    /onclick="terrModal26\(&#39;([a-z0-9_-]+)&#39;\)"><span class="simple-icon" aria-hidden="true">([^<]*)<\/span>/g,
+    /onclick="terrModal26\(&#39;([a-z0-9_-]+)&#39;\)"><span class="simple-icon" aria-hidden="true">((?:<svg class="sym34"[\s\S]*?<\/svg>)|[^<]*)<\/span>/g,
     (m, id, icon) => {
       const ru = rulerOf26(s, id);
       if (!ru?.house) return m;
@@ -996,7 +996,7 @@ marriageModal26 = function () {
   const list = matchList26(s),
     byKey = Object.fromEntries(list.map((c) => [String(c.key), c]));
   d.innerHTML = d.innerHTML.replace(
-    /onclick="matchModal26\(&#39;([^&]+)&#39;\)"><span class="simple-icon" aria-hidden="true">([^<]*)<\/span>/g,
+    /onclick="matchModal26\(&#39;([^&]+)&#39;\)"><span class="simple-icon" aria-hidden="true">((?:<svg class="sym34"[\s\S]*?<\/svg>)|[^<]*)<\/span>/g,
     (m, key, icon) => {
       const c = byKey[key];
       const a = c?.h ? houseArms292(c.h, s) : null;
