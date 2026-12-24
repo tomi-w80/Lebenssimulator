@@ -5,6 +5,7 @@ const { device } = require('./hilfen/geraet.cjs');
 const fresh = () => {
   const D = device(new Map()),
     run = D.run;
+  run("seasonOverride34 = 'sommer'");
   D.run = (c) => run('{' + c + '\n}');
   return D;
 };
