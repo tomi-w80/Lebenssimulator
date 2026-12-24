@@ -7213,3 +7213,104 @@ body {
 :root.hist31 .mobile-nav .active {
   background: color-mix(in srgb, var(--gold) 22%, transparent);
 }
+
+/* Version 33: Flaggen-Designer */
+.flag33-preview {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+.flag33-preview svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px #0007;
+}
+.flag33-section {
+  margin: 14px 0;
+}
+.flag33-section h3 {
+  margin: 0 0 6px;
+}
+.flag33-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+.flag33-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 6px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-align: center;
+}
+.flag33-slot.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.flag33-slot i {
+  display: block;
+  width: 40px;
+  height: 27px;
+  border-radius: 5px;
+  border: 1px solid #0006;
+  box-shadow: inset 0 1px 0 #fff5;
+}
+.flag33-slot small {
+  color: var(--sub);
+  font-size: 0.72rem;
+}
+.flag33-pal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.flag33-pal button {
+  min-height: 36px;
+  border-radius: 9px;
+  border: 2px solid #0005;
+  box-shadow: inset 0 1px 0 #fff4;
+  cursor: pointer;
+}
+.flag33-pal button.sel {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.flag33-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 8px;
+}
+.flag33-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 4px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.flag33-grid button.sel {
+  border-color: var(--gold);
+}
+.flag33-grid svg {
+  border-radius: 3px;
+  box-shadow: 0 1px 4px #0006;
+}
+.portrait-style33 .button-row {
+  margin-top: 6px;
+}
