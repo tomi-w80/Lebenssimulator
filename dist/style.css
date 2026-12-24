@@ -7947,3 +7947,10 @@ button > svg.sym34-head {
     justify-content: flex-end;
   }
 }
+
+/* Version 34.5: Versteckte Felder wirklich verstecken. „.field { display: flex }“ hat das hidden-Attribut
+   überstimmt – dadurch standen z. B. „Land oder Territorium“ und „Stand“ des historischen Modus auch beim
+   Thronerben und im normalen Leben leer auf dem Startbildschirm. */
+[hidden] {
+  display: none !important;
+}
