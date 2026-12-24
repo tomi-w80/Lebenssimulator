@@ -46,7 +46,40 @@ for (const id of ['hohnstein', 'mark', 'goslar', 'essen', 'bamberg', 'anhalt', '
 assert.ok(D0.run("!!terrShape31('mark',1400)"));
 assert.equal(D0.run("terrShape31('mark',1300)"), null, 'vor 1368 kein Umriss');
 assert.ok(D0.run("!!terrShape31('mark',1340,40)"), 'mit Spielraum der nächste Stand');
-assert.equal(D0.run("terrShape31('stolberg',1500)"), null, 'ohne Daten kein Umriss');
+assert.equal(D0.run("terrShape31('westphalen',1810)"), null, 'ohne Daten kein Umriss');
+// Version 32: die Harz-Grafschaften und weitere kleine Herrschaften angenähert, Bundesländer und
+// Elsaß-Lothringen genau (heutige Verwaltungsgrenzen)
+for (const id of [
+  'stolberg',
+  'mansfeld',
+  'regenstein',
+  'quedlinburg',
+  'halberstadt',
+  'pfalz',
+  'trier',
+  'juelich',
+])
+  assert.ok(geb.gebiete[id]?.[0]?.a && D0.run(`terrApprox31('${id}')`), id + ' angenähert');
+for (const id of ['nrw', 'niedersachsen', 'saarland', 'elsasslothringen'])
+  assert.ok(geb.gebiete[id] && !geb.gebiete[id][0].a, id + ' genau');
+{
+  const box = (id) => {
+    const pts = geb.gebiete[id][0].r.flat();
+    return [
+      Math.min(...pts.map((p) => p[0])),
+      Math.max(...pts.map((p) => p[0])),
+      Math.min(...pts.map((p) => p[1])),
+      Math.max(...pts.map((p) => p[1])),
+    ];
+  };
+  const [x0, x1, y0, y1] = box('stolberg');
+  assert.ok(x0 > 10.6 && x1 < 11.2 && y0 > 51.4 && y1 < 51.7, 'Stolberg im Südharz');
+  const m = box('mansfeld');
+  assert.ok(m[0] > 11.2 && m[1] < 11.9 && m[2] > 51.4 && m[3] < 51.8, 'Mansfeld im Mansfelder Land');
+  const e = box('elsasslothringen');
+  assert.ok(e[0] > 5.8 && e[1] < 8.3 && e[2] > 47.3 && e[3] < 49.6, 'Elsaß-Lothringen');
+}
+assert.match(geb.quelle_angenaehert, /EuroGeographics/);
 // Wernigerode: angenäherter Umriss aus heutigen Gemeinden, als solcher gekennzeichnet
 assert.ok(geb.gebiete.wernigerode?.[0]?.a, 'Wernigerode angenähert');
 assert.ok(D0.run("!!terrShape31('wernigerode',1500)"));
@@ -87,9 +120,15 @@ assert.ok(Math.abs(vb[2] / vb[3] - 320 / 360) < 0.01, 'Seitenverhältnis bleibt'
 D.run("terrModal26('hohnstein')");
 assert.match(dlg(D), /Hohnstein/);
 
-// --- Ohne Umriss in den Daten bleibt das vereinfachte Gebiet ---
+// --- Stolberg (Version 32): angenäherter Umriss statt Kreis ---
 D = start('stolberg', 1500);
 D.run('worldModal26("all")');
+assert.match(dlg(D), /class="geo31-mine geo31-approx"[^>]*><title>Grafschaft Stolberg \(Umriss angenähert\)/);
+assert.doesNotMatch(dlg(D), /class="geo30-area"/, 'kein Kreis mehr');
+
+// --- Ohne Umriss in den Daten bleibt das vereinfachte Gebiet ---
+D = start('stolberg', 1500);
+D.run('delete terrs31.stolberg;worldModal26("all")');
 h = dlg(D);
 assert.match(h, /class="geo30-area"[^>]*><title>Grafschaft Stolberg \(vereinfacht\)/);
 assert.doesNotMatch(h, /class="geo31-mine/);

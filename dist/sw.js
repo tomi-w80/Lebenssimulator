@@ -11,7 +11,7 @@
  * (tests/offline-modus.cjs prüft das gegen index.html).
  */
 const CACHE_PREFIX = 'lebensmanager-';
-const CACHE = CACHE_PREFIX + 'offline-v46';
+const CACHE = CACHE_PREFIX + 'offline-v47';
 
 const APP_FILES = [
   './',
@@ -121,16 +121,42 @@ function cacheKey(url) {
 
 const isAppFile = (url) => APP_URLS.has(cacheKey(url));
 
+// Vorräte älterer Versionen (zum Wiederverwenden unveränderter Dateien beim Update)
+async function previousCaches() {
+  const names = (await caches.keys()).filter((n) => n.startsWith(CACHE_PREFIX) && n !== CACHE);
+  return Promise.all(names.map((n) => caches.open(n)));
+}
+async function matchIn(list, key) {
+  for (const c of list) {
+    const r = await c.match(key);
+    if (r) return r;
+  }
+  return undefined;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
+      const previous = await previousCaches();
       // cache: 'reload' umgeht den HTTP-Cache des Browsers, damit der Vorrat aktuell ist.
+      // Version 32: Liegt die Datei schon im Vorrat der alten Version, fragt der Worker mit ihrem
+      // ETag (Inhaltsprüfsumme des Servers) nach; bei „unverändert“ (304) wird die alte Kopie
+      // übernommen, statt sie neu herunterzuladen – Updates laden nur noch geänderte Dateien.
       await Promise.all(
         APP_FILES.filter((f) => f !== './').map(async (file) => {
-          const response = await fetch(new Request(appUrl(file), { cache: 'reload' }));
+          const key = cacheKey(appUrl(file));
+          const old = await matchIn(previous, key);
+          const etag = old?.headers?.get?.('ETag');
+          let response = await fetch(
+            new Request(
+              appUrl(file),
+              etag ? { cache: 'reload', headers: { 'If-None-Match': etag } } : { cache: 'reload' },
+            ),
+          );
+          if (response.status === 304 && old) response = old;
           if (!response.ok) throw new Error('Offline-Vorrat unvollständig: ' + file);
-          await cache.put(cacheKey(appUrl(file)), response);
+          await cache.put(key, response);
         }),
       );
       await self.skipWaiting();

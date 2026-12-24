@@ -64,6 +64,21 @@ const json = (res, status, obj) =>
 
 // --- App ausliefern ---
 const gzCache = new Map();
+// ETag aus dem Inhalt (nicht aus dem Änderungsdatum): Nach einem neuen Image bleibt das ETag
+// unveränderter Dateien gleich, und die App lädt beim Update nur geänderte Dateien (sw.js).
+const etagCache = new Map();
+async function etagOf(file, st) {
+  const k = st.size + ':' + st.mtimeMs;
+  const hit = etagCache.get(file);
+  if (hit && hit.k === k) return hit.etag;
+  const sum = crypto
+    .createHash('sha1')
+    .update(await fsp.readFile(file))
+    .digest('base64url');
+  const etag = 'W/"' + sum.slice(0, 27) + '"';
+  etagCache.set(file, { k, etag });
+  return etag;
+}
 async function serveStatic(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD')
     return send(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
@@ -89,13 +104,13 @@ async function serveStatic(req, res, pathname) {
   }
   if (!st.isFile()) return send(res, 404, 'Not Found');
   const ext = path.extname(file).toLowerCase(),
-    etag = 'W/"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"',
+    etag = await etagOf(file, st),
     headers = {
       'Content-Type': MIME[ext] || 'application/octet-stream',
       ETag: etag,
       Vary: 'Accept-Encoding',
     };
-  if (req.headers['if-none-match'] === etag) {
+  if ((req.headers['if-none-match'] || '').split(/\s*,\s*/).includes(etag)) {
     res.writeHead(304, { ...BASE_HEADERS, ETag: etag });
     return res.end();
   }

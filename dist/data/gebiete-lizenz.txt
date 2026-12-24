@@ -12,8 +12,11 @@ OpenHistoricalMap zeigt das Spiel weiterhin als vereinfachtes Gebiet um die Haup
 
 Angenäherte Umrisse (Eintrag "a": 1, z. B. Grafschaft Wernigerode)
 
-Herrschaften, die in OpenHistoricalMap fehlen, werden aus heutigen Gemeindegrenzen
-zusammengesetzt (werkzeuge/gebiete-angenaehert.py). Quelle der Gemeindegrenzen:
-Eurostat GISCO, LAU 2024 – © EuroGeographics für die Verwaltungsgrenzen.
+Herrschaften, die in OpenHistoricalMap fehlen, werden aus heutigen Gemeinde- und
+Kreisgrenzen zusammengesetzt (werkzeuge/gebiete-angenaehert.py). Quelle der Grenzen:
+Eurostat GISCO, LAU 2024 und NUTS 2024 – © EuroGeographics für die Verwaltungsgrenzen.
+Bundesländer (ab 1946) und das Reichsland Elsaß-Lothringen (1871–1918, heute die
+Départements Bas-Rhin, Haut-Rhin und Moselle) entsprechen heutigen Grenzen und sind
+nicht als angenähert gekennzeichnet.
 Nutzung nicht kommerziell, mit Quellenangabe. Im Spiel gestrichelt und als
 „Umriss angenähert“ gekennzeichnet.
