@@ -76,6 +76,19 @@ const sync = (port, method, url, key, body) =>
     // ETag → 304
     const again = await req(port, 'GET', '/sw.js', { headers: { 'If-None-Match': sw.headers.etag } });
     assert.equal(again.status, 304);
+    // Version 32: ETag aus dem Inhalt – nach einem neuen Image (neues Änderungsdatum) bleibt es gleich
+    const sum = require('crypto')
+      .createHash('sha1')
+      .update(fs.readFileSync(path.join(__dirname, '..', 'dist', 'sw.js')))
+      .digest('base64url');
+    assert.equal(sw.headers.etag, 'W/"' + sum.slice(0, 27) + '"', 'ETag aus dem Inhalt');
+    assert.equal(
+      (await req(port, 'GET', '/sw.js', { headers: { 'If-None-Match': 'W/"x", ' + sw.headers.etag } }))
+        .status,
+      304,
+      'Liste von ETags',
+    );
+    assert.equal((await req(port, 'GET', '/sw.js', { headers: { 'If-None-Match': 'W/"x"' } })).status, 200);
     // gzip
     const gz = await req(port, 'GET', '/js/67-abgleich.js', { headers: { 'Accept-Encoding': 'gzip' } });
     assert.equal(gz.headers['content-encoding'], 'gzip');

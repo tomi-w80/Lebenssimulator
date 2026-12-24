@@ -257,6 +257,18 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 32.1 – Genauere Karte, schnellere Updates
+
+- **Umrisse statt Kreise** für 28 weitere Herrschaften: Stolberg, Mansfeld, Regenstein, Quedlinburg,
+  Halberstadt, Gandersheim, Herford, Hoya, Oettingen, Fürstenberg, Katzenelnbogen, Wied, Leuchtenberg,
+  Pfalz-Neuburg, Kurpfalz, Erzstift Trier, Jülich, die Hochstifte Augsburg, Konstanz, Brixen und Trient,
+  die Reichsstädte Nördlingen, Schwäbisch Hall und Konstanz – angenähert aus heutigen Gemeinde- und
+  Kreisgrenzen (gestrichelt, mit Begründung in `werkzeuge/gebiete-angenaehert.py`). Nordrhein-Westfalen,
+  Niedersachsen, Saarland und Elsaß-Lothringen mit genauen Grenzen. Nur das Königreich Westphalen
+  (1807–1813) bleibt ein Kreis.
+- **Schnellere Updates:** Der Server bildet das ETag aus dem Dateiinhalt; die App übernimmt beim Update
+  unveränderte Dateien (z. B. die 2 MB Kartendaten) aus dem alten Vorrat und lädt nur geänderte neu.
+
 ### Version 32 – Kronen, Flaggen, Frisuren (Etappe 1)
 
 - **Kronen nach Rang:** Kaiserkrone (Plattenkrone mit Kreuz und Bügel), Königskrone, Kurhut, Erzherzogshut,
