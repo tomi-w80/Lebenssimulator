@@ -106,13 +106,13 @@ function weatherYear34(l, w = rollWeather34()) {
       const st = l.hist26.w.t[tid],
         t = terrAt26(tid, histYear26(l));
       if (!st || !t) continue;
-      if (w.inc) {
-        const d = Math.round(terrIncome26(st, t, y) * w.inc);
-        st.tr = Math.round((st.tr || 0) + d);
-        sum += d;
-      }
+      if (w.inc) sum += Math.round(terrIncome26(st, t, y) * w.inc);
       if (w.sat) st.sat = clamp(st.sat + w.sat);
     }
+    // Gebucht wird nur in die gemeinsame Staatskasse (Kassen vereinter Länder fließen dort hinein)
+    const main = typeof main30 === 'function' ? main30(l) : null;
+    if (sum && main) main.tr = Math.round((main.tr || 0) + sum);
+    else sum = 0;
     if (sum) fx.push('Staatskasse ' + (sum > 0 ? '+' : '−') + money26(Math.abs(sum)));
     if (w.sat && myLands26(l).length) fx.push('Zufriedenheit ' + (w.sat > 0 ? '+' : '') + w.sat);
     // Bauern spüren die Ernte im eigenen Beutel
