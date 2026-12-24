@@ -257,6 +257,13 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 34.3 – Symbole, Klänge, Musik und Spielbalance
+
+- **Gezeichnete Symbole:** Untere Leiste, Kopfzeile und Menüpunkte zeigen einheitliche Strichzeichnungen statt bunter Emojis. In den Einstellungen umschaltbar („Gezeichnet“ / „Emoji“).
+- **Klänge:** kurze, im Spiel erzeugte Töne beim Jahreswechsel, bei Erfolgen, Hochzeiten (Glocken), Krönungen (Fanfare), Geburten, Todesfällen und neuen Briefen. Abschaltbar.
+- **Musik:** leise Hintergrundmusik passend zur Epoche – Laute und Bordun im Mittelalter, Cembalo in Renaissance und Barock, Walzer im 19. Jahrhundert, ruhige Flächen in der Moderne. Wechselt mit der Epoche, standardmäßig aus. Alle Töne entstehen mit WebAudio im Browser, es werden keine Dateien geladen.
+- **Spielbalance:** Viele automatisch gespielte Leben zeigten zwei Schwächen. Im historischen Modus besaßen Eltern und Großeltern unabhängig vom Stand so viel wie heutige Familien, und ohne Arbeit wurde man durch die „Basisunterstützung“ jedes Jahr reicher. Neue historische Leben haben jetzt ein Familienvermögen passend zum Stand (Bauern deutlich ärmer, Landadel reicher), und die Unterstützung ohne Arbeit deckt höchstens die Lebenskosten. Vor 1883 heißt sie „Hilfe von Verwandten und Gemeinde“ und fällt knapper aus. Die Lebenserwartung lag in allen Modi im Median zwischen 69 und 80 Jahren und blieb unverändert.
+
 ### Version 34.2 – Universität, Bauwerke, Jagd und Ahnengalerie
 
 - **Private Universität (beide Modi):** Unter „Erziehung der Kinder“ baust du ab 25 Jahren eine eigene Universität für deine Familie (im historischen Modus „Hofschule“ oder „Hofuniversität“). Einmal Baukosten, dann jedes Jahr Lehrkräfte in drei Stufen (Bildung +4, +6 oder +8 pro Jahr). Kinder lernen dort schneller als beim Privatlehrer, erwachsene Kinder bis 25 studieren weiter. Fehlt das Geld, werden die Lehrkräfte weniger. Die Universität wird vererbt.

@@ -7810,3 +7810,47 @@ body {
 .gallery34-frame figcaption small {
   color: var(--sub);
 }
+
+/* ---------- Version 34.3: gezeichnete Symbole ---------- */
+svg.sym34 {
+  width: 1em;
+  height: 1em;
+  display: block;
+  overflow: visible;
+}
+.simple-icon > svg.sym34 {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+.nav-v7 button .ico > svg.sym34,
+.nav button .ico > svg.sym34 {
+  width: 24px;
+  height: 24px;
+}
+.nav-v7 button.active .ico > svg.sym34 {
+  stroke-width: 2.2;
+  color: var(--accent);
+}
+.ghost > svg.sym34-head,
+button > svg.sym34-head {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: -4px;
+}
+.prefs34-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.2));
+}
+.prefs34-row > span {
+  font-weight: 700;
+}
+.prefs34-row .button-row {
+  margin: 0;
+}

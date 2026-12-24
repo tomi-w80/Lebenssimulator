@@ -583,7 +583,13 @@ function yearAdvance(s, { events = true } = {}) {
     if (s.age <= 27 && livingParents.length && (!s.study || s.study.kind === 'university')) {
       let a = price(s, s.housing === 'Elternhaus' ? 4500 : 10900);
       earn(s, a, 'Unterstützung der Eltern');
-    } else if (!s.study && !s.parttime) earn(s, price(s, 9000), 'Basisunterstützung im Spiel');
+    } else if (!s.study && !s.parttime) {
+      // Version 34.3 (Spielbalance): deckt höchstens die Lebenskosten – ohne Arbeit wird man nicht reicher.
+      // Vor 1883 (vor den Sozialversicherungen) helfen nur Verwandte und Gemeinde, und das knapper.
+      const old = typeof isHist26 === 'function' && isHist26(s) && eraYear(s) < 1883;
+      const need = (s.housing === 'Elternhaus' ? 3400 : 9000) * (old ? 0.75 : 1);
+      earn(s, price(s, need), old ? 'Hilfe von Verwandten und Gemeinde' : 'Basisunterstützung im Spiel');
+    }
   }
   if (s.age >= 18) {
     const base = price(s, s.housing === 'Elternhaus' ? 3600 : 9600);
