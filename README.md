@@ -257,6 +257,16 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 34.4 – Meine Leben (Speichersystem)
+
+- **Beliebig viele Spielstände:** Statt drei fester Plätze speicherst du unter „💾 Meine Leben“ (Knopf oben in der Kopfzeile oder in den Einstellungen) bis zu 40 Leben, jedes auf Wunsch mit eigenem Namen wie „Vor der Kaiserwahl“.
+- **Wieder abrufen:** Jeder Spielstand zeigt Porträt, Name, Alter, Jahr, Modus, Titel und Speicherzeit. Laden, umbenennen, als Datei herunterladen oder löschen.
+- **Automatische Sicherungen:** Am Ende jedes Lebens (die letzten fünf) und vor jedem Laden. So kommst du immer zum vorherigen Stand zurück. Wer eine automatische Sicherung umbenennt, behält sie dauerhaft.
+- **Platzsparend:** Spielstände werden gepackt gespeichert (etwa ein Drittel bis ein Fünftel der Größe). Ist der Speicher trotzdem voll, weichen zuerst die ältesten automatischen Sicherungen, nie die selbst gespeicherten.
+- **Auf allen Geräten:** Die Bibliothek wird mit dem Abgleich über den eigenen Server übertragen.
+- **Startbildschirm:** Ohne aktives Leben zeigt der Startbildschirm „Weiterspielen“ mit den gespeicherten Leben.
+- Die drei alten Speicherplätze werden beim ersten Öffnen automatisch übernommen.
+
 ### Version 34.3 – Symbole, Klänge, Musik und Spielbalance
 
 - **Gezeichnete Symbole:** Untere Leiste, Kopfzeile und Menüpunkte zeigen einheitliche Strichzeichnungen statt bunter Emojis. In den Einstellungen umschaltbar („Gezeichnet“ / „Emoji“).
