@@ -456,7 +456,13 @@ const famSender34 = (p, role) => ({ n: p.name, g: p.gender, age: p.age, pid: p.i
 function foreignSender34(l, tid) {
   const r = rulerOf26(l, tid);
   return r && !r.me && !r.fam
-    ? { n: r.name, g: r.g || 'm', age: r.age, tid, role: shortName26(terrName26(tid, histYear26(l))) }
+    ? {
+        n: r.npc ? r.npc.n + (r.npc.s ? ' ' + r.npc.s : '') : r.name,
+        g: r.g || 'm',
+        age: r.age,
+        tid,
+        role: shortName26(terrName26(tid, histYear26(l))) + (r.npc?.h ? ' · ' + houseLabel26(r.npc.h) : ''),
+      }
     : null;
 }
 function foreignCandidates34(l) {
