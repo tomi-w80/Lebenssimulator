@@ -257,6 +257,15 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 32.2 – Porträts nach Stand und Epoche
+
+- **Kleidung nach Stand** (historischer Modus): Bauernfamilien tragen bis ins 19. Jahrhundert Leinenhemd
+  mit Weste bzw. Mieder mit Brusttuch; Bürger die Mode der Zeit; adelige Männer in Renaissance, Barock und
+  Biedermeier zusätzlich eine goldene Gnadenkette.
+- **Barockperücke** (Allongeperücke) für adelige Männer 1650–1790, ab etwa 1715 gepudert.
+- **Bärte nach Epoche** für Männer, die das Spiel erzeugt: Vollbart im Mittelalter und der Renaissance,
+  meist glatt rasiert im Barock, Schnurrbart in der Kaiserzeit. Selbst eingestellte Bärte bleiben.
+
 ### Version 32.1 – Genauere Karte, schnellere Updates
 
 - **Umrisse statt Kreise** für 28 weitere Herrschaften: Stolberg, Mansfeld, Regenstein, Quedlinburg,

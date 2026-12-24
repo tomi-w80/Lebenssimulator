@@ -11,7 +11,7 @@
  * (tests/offline-modus.cjs prüft das gegen index.html).
  */
 const CACHE_PREFIX = 'lebensmanager-';
-const CACHE = CACHE_PREFIX + 'offline-v47';
+const CACHE = CACHE_PREFIX + 'offline-v48';
 
 const APP_FILES = [
   './',
@@ -98,6 +98,7 @@ const APP_FILES = [
   'js/75-wappenbilder-daten.js',
   'js/76-grafik.js',
   'js/77-kronen-flaggen-haare.js',
+  'js/78-portraets-epoche.js',
   'data/karten.json',
   'data/gebiete.json',
   'data/gebiete-lizenz.txt',
