@@ -100,6 +100,50 @@ assert.ok(kaiser.filter((b) => b === 'mustache').length >= 12, 'Kaiserzeit: Schn
   );
 }
 
+// --- Version 32.4: Perücke wählbar ---
+{
+  const W = '#ece7dc';
+  const noble = () => life(1730, 'ruler', 'wernigerode');
+  assert.ok(extras(noble()).fills.includes(W), 'Nach Epoche: Adliger 1760 mit gepuderter Perücke');
+  const off = noble();
+  off.run("s.appearance=validAppearance({...s.appearance,wig:'none'},'m')");
+  assert.equal(off.run('s.appearance.wig'), 'none', 'Wahl wird gespeichert');
+  assert.ok(!extras(off).fills.includes(W), 'Keine Perücke: abgeschaltet');
+  const on = life(1850, 'burgher');
+  assert.ok(!extras(on).fills.includes(W));
+  on.run("s.appearance=validAppearance({...s.appearance,wig:'on'},'m')");
+  assert.ok(extras(on).fills.includes(W), 'Perücke: auch außerhalb des Barock');
+  const peasantOn = life(1700, 'peasant');
+  peasantOn.run("s.appearance=validAppearance({...s.appearance,wig:'on'},'m')");
+  assert.ok(extras(peasantOn).fills.includes(W), 'Perücke auch beim Bauern, wenn gewählt');
+  // Gewählte Perücke: Puderzustand im Cache-Schlüssel
+  const keyOn = (birth) =>
+    life(birth, 'burgher').run(
+      "portrait({...s.appearance,wig:'on'},40);const k=(()=>{wigOnV32=true;const r=portraitKeyV27();wigOnV32=false;return r})();k",
+    );
+  assert.match(keyOn(1600), /\|wob$/);
+  assert.match(keyOn(1850), /\|wop$/);
+  // Alte Spielstände ohne Feld: wie bisher nach Epoche
+  const old = noble();
+  old.run('delete s.appearance.wig');
+  assert.ok(extras(old).fills.includes(W));
+  // Editor: Feld nur bei Männern, Auswahl übernimmt
+  const E = noble();
+  E.run("appearanceModal();setLookCategory('hair')");
+  assert.match(E.run("document.querySelector('#dialogs').innerHTML"), /Perücke/);
+  E.run("selectLook('wig','none');saveLook()");
+  assert.equal(E.run('s.appearance.wig'), 'none');
+  E.run('appearanceModal();randomLook()');
+  assert.equal(E.run('appearanceDraft.wig'), 'none', 'Zufälliger Look behält die Perücken-Wahl');
+  const F = life(1730, 'ruler', 'wernigerode', 35, 'w');
+  assert.ok(
+    !F.run(
+      "lookMode='player';lookContactId=null;appearanceDraft=validAppearance(s.appearance,'w');lookAge=s.age;lookShapeField('styles','Frisur')",
+    ).includes('Perücke'),
+    'bei Frauen kein Perückenfeld',
+  );
+}
+
 // --- Version 32.3: Erben behalten ihr eigenes Aussehen ---
 {
   const heir = (kidGender, kidName, extra = '') => {

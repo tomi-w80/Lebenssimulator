@@ -257,6 +257,12 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 32.4 – Perücke wählbar
+
+- Adelige Männer tragen von 1650 bis 1790 automatisch eine Allongeperücke (ab etwa 1715 gepudert). Bisher ließ
+  sie sich nicht abwählen. Im Aussehen-Editor unter „Haare“ gibt es jetzt „Perücke“: Nach Epoche, Keine
+  Perücke oder Perücke (dann auch außerhalb des Barock). Ohne Auswahl bleibt es wie bisher „Nach Epoche“.
+
 ### Version 32.3 – Erben behalten ihr Aussehen
 
 - Beim Weiterspielen als Kind bekam der Erbe bisher das Aussehen vom Startbildschirm (das der ersten
