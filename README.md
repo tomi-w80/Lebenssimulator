@@ -257,6 +257,12 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 34.6 – Passt aufs Handy, Suche
+
+- **Kein seitliches Wischen mehr:** Auf schmalen Handys (ab 320 px Breite) war die obere Leiste seit dem 💾-Knopf zu breit, lange Dialogtitel schoben das Schließen-Kreuz hinaus, und die Tabelle „Einkommen im Jahr“ war breiter als der Bildschirm. Jetzt kürzt sich der Name oben mit „…“, Titel und Tabellen brechen um, Beträge bleiben vollständig in einer Zeile.
+- **Suche „Was möchtest du tun?“** oben auf der Startseite: findet jede Funktion des aktuellen Lebens, auch in Untermenüs (z. B. „Universität“ → Hofuniversität bauen, „Testament“, „Flagge“, „heiraten“, „Geld“), und öffnet sie mit einem Tipp. Umlaute und einige Synonyme werden verstanden.
+- Werkzeug `werkzeuge/handy-breite.cjs` prüft automatisch alle Ansichten und Einträge auf überstehende Teile.
+
 ### Version 34.5 – Königreich beim Start wählen
 
 - **Thronerbe, Monarch und Herzog in Deutschland** wählen beim Start jetzt sichtbar ihr Land aus den 16 Königreichen („Königreich deiner Familie“, „Dein Königreich“ bzw. „Dein Herzogtum liegt in“). Bisher ergab sich das Land unsichtbar aus dem Geburtsort.
