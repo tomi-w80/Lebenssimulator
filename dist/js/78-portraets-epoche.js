@@ -50,17 +50,21 @@ portraitKeyV27 = function () {
   return (
     portraitKeyV32e() +
     (portraitEstateV32 ? '|e' + portraitEstateV32 : '') +
-    (wy == null ? '' : wy >= 1715 ? '|wp' : '|wb')
+    (wy != null ? (wy >= 1715 ? '|wp' : '|wb') : wigOnV32 ? (wigPowdered32() ? '|wop' : '|wob') : '')
   );
 };
 const portraitV32e = portrait;
+let wigOnV32 = false;
 portrait = function (raw, age = 18, rank = null) {
-  const prev = portraitEstateV32;
+  const prev = portraitEstateV32,
+    prevWig = wigOnV32;
   try {
     portraitEstateV32 = Number.isInteger(rank) && rank >= 0 && rank <= 4 ? 'high' : estateClass32();
+    wigOnV32 = raw?.wig === 'on';
     return portraitV32e(raw, age, rank);
   } finally {
     portraitEstateV32 = prev;
+    wigOnV32 = prevWig;
   }
 };
 
@@ -82,12 +86,18 @@ portraitExtrasV27 = function (c, a, age, rank) {
       portraitDressV27 = prevDress;
     }
     peasantDress32(c, a, woman);
+    if (a.wig === 'on' && !woman && age >= 16) wig32(c, a, wigDrawYear32(), Number.isInteger(rank));
     return;
   }
   portraitExtrasV32e(c, a, age, rank);
+  // Perücke: „Nach Epoche“ (Adel 1650–1790), „Perücke“ immer, „Keine Perücke“ nie
+  const wig = a.wig || 'auto';
+  if (!woman && age >= 16 && wig !== 'none') {
+    if (wig === 'on') wig32(c, a, wigDrawYear32(), Number.isInteger(rank));
+    else if (dress && est === 'high' && wigYear32() != null) wig32(c, a, wigYear32(), Number.isInteger(rank));
+  }
   if (!dress || !grown || est !== 'high' || woman) return;
   const ruler = rank === 0 || rank === 1;
-  if (age >= 16 && wigYear32() != null) wig32(c, a, wigYear32(), Number.isInteger(rank));
   if (!ruler && ['renaissance', 'barock', 'biedermeier'].includes(dress)) chain32(c);
 };
 
@@ -286,4 +296,48 @@ ensureLife = function (l, ...args) {
     }
   }
   return r;
+};
+
+// --- Version 32.4: Perücke wählbar ---
+// Die Barockperücke kam bisher automatisch und ließ sich nicht abwählen. Im Aussehen-Editor (Haare) gibt es
+// jetzt „Nach Epoche“, „Keine Perücke“ und „Perücke“.
+APPEARANCE.wig = [
+  ['auto', 'Nach Epoche'],
+  ['none', 'Keine Perücke'],
+  ['on', 'Perücke'],
+];
+function wigDrawYear32() {
+  const y = typeof dressYear27 === 'function' ? dressYear27() : null;
+  return y ?? 1720;
+}
+function wigPowdered32() {
+  return wigDrawYear32() >= 1715;
+}
+function lookGender32() {
+  if (typeof lookMode !== 'undefined' && lookMode === 'setup') return setupGender;
+  const p =
+    typeof lookContactId !== 'undefined' && lookContactId
+      ? s?.family?.find((x) => x.id === lookContactId)
+      : null;
+  return p ? p.gender : s?.gender;
+}
+const lookShapeFieldV32w = lookShapeField;
+lookShapeField = function (key, title) {
+  const html = lookShapeFieldV32w(key, title);
+  if (key !== 'styles' || lookGender32() !== 'm' || lookAge < 16) return html;
+  if (!appearanceDraft.wig) appearanceDraft.wig = 'auto';
+  return (
+    html +
+    lookShapeFieldV32w('wig', 'Perücke') +
+    '<p class="small">„Nach Epoche“: Adelige Männer tragen von 1650 bis 1790 eine Allongeperücke, ab etwa 1715 gepudert.</p>'
+  );
+};
+const randomLookV32w = randomLook;
+randomLook = function () {
+  const keep = appearanceDraft?.wig;
+  randomLookV32w();
+  if (appearanceDraft) {
+    appearanceDraft.wig = keep || 'auto';
+    renderLookEditor();
+  }
 };
