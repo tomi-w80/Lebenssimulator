@@ -257,6 +257,12 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 34.1 – Briefe, Berater und Wetter
+
+- **Wetter und Ernten:** Jedes Jahr ein Wetterbericht (gutes Erntejahr, strenger Winter, Dürre, verregneter Sommer, Hitze, Unwetter). Er wirkt auf Staatskasse und Zufriedenheit der eigenen Länder, auf Gesundheit (vor allem im Alter) und bei Bauern auf den Ertrag. Der Bericht steht im Residenzbild.
+- **Berater mit Gesicht:** Minister und Hofstaat haben Porträts, altern und gehen ab 70 in den Ruhestand (mit Abschiedsbrief). Im „Rat der Berater“ (Reich → Hof) gibt jeder einen Ratschlag zur Lage, mit Knopf zur passenden Stelle. Unfähige Berater reden manchmal am Thema vorbei.
+- **Briefe:** Herrscher, Untertanen, Verwandte und Freunde schreiben – Darlehen (mit späterer Rückzahlung), Drohungen, Einladungen, Handels- und Heiratsangebote, Bittschriften, Geldsorgen, Geschenke, Grundherr und Zunft. Antworten per Auswahl; unbeantwortete Bitten verfallen zum Jahreswechsel. Briefe gibt es über ✉️ oben und als Karte auf dem Startbildschirm, im historischen Modus auf Pergament.
+
 ### Version 34 – Bilder und Bewegung
 
 - **Residenzbild** (`js/81-bilder-v34.js`) auf dem Startbildschirm über der Lebenschronik und in den Fenstern
