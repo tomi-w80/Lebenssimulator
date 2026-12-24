@@ -10,7 +10,15 @@
  * Zustand (nur auf dem Gerät): localStorage[SYNC_KEY292] = { key, rev, hash, at, device }
  */
 const SYNC_KEY292 = 'lebensmanager-abgleich-v1';
-const SYNC_DATA_KEYS292 = () => [STORE, SLOT_KEY, ACHIEVEMENT_KEY, RECORD_KEY25, ADV_KEY27];
+const SYNC_DATA_KEYS292 = () => [
+  STORE,
+  SLOT_KEY,
+  ACHIEVEMENT_KEY,
+  RECORD_KEY25,
+  ADV_KEY27,
+  // Version 34.4: „Meine Leben“ (js/85-meine-leben.js)
+  ...(typeof LIVES_KEY34 === 'string' ? [LIVES_KEY34] : []),
+];
 const SYNC_ALPHA292 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const SYNC_DELAY292 = 15000;
 let syncBusy292 = false,

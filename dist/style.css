@@ -7854,3 +7854,96 @@ button > svg.sym34-head {
 .prefs34-row .button-row {
   margin: 0;
 }
+
+/* ---------- Version 34.4: Meine Leben ---------- */
+.lives34-h {
+  margin: 16px 0 8px;
+}
+.lives34-card {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  border-radius: 14px;
+  background: var(--card, rgba(127, 127, 127, 0.06));
+}
+.lives34-card.dead {
+  opacity: 0.85;
+}
+.lives34-pic {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lives34-pic > * {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.lives34-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lives34-copy b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lives34-copy small {
+  opacity: 0.85;
+  line-height: 1.3;
+}
+.lives34-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--soft, rgba(127, 127, 127, 0.15));
+  font-weight: 700;
+}
+.lives34-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lives34-actions .button,
+.lives34-actions button {
+  margin: 0;
+}
+.lives34-more {
+  font-size: 22px;
+  min-width: 40px;
+}
+.lives34-menu {
+  flex-direction: column;
+  align-items: stretch;
+}
+.lives34-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--gold, #eab35b);
+  font-weight: 700;
+}
+@media (max-width: 420px) {
+  .lives34-card {
+    grid-template-columns: 48px 1fr;
+  }
+  .lives34-pic {
+    width: 48px;
+    height: 48px;
+  }
+  .lives34-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
