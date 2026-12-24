@@ -578,7 +578,13 @@ function paintPortraitV11(a, age, rank = null, crownStyle = 0) {
       q.quadraticCurveTo(110, 88, 115, 92);
     });
   }
-  if (Number.isInteger(rank) && rank >= 0 && rank <= 4) {
+  // Version 32: Rangkronen (js/77-kronen-flaggen-haare.js) ersetzen die einfache Zackenkrone
+  if (
+    Number.isInteger(rank) &&
+    rank >= 0 &&
+    rank <= 4 &&
+    !(typeof crownV32 === 'function' && crownV32(c, rank, crownStyle))
+  ) {
     const high = rank === 0,
       mid = rank === 1,
       baseY = 48,

@@ -257,6 +257,18 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 32 – Kronen, Flaggen, Frisuren (Etappe 1)
+
+- **Kronen nach Rang:** Kaiserkrone (Plattenkrone mit Kreuz und Bügel), Königskrone, Kurhut, Erzherzogshut,
+  Herzogskrone, Fürstenhut, Kronprinzen- und Prinzenkrone, Grafenkrone mit Perlenzinken, Freiherrenkrone – auf
+  den Porträts und über dem Wappen in der Kopfzeile. Welche Krone, richtet sich nach Land und Stellung
+  (König von Böhmen: Königskrone; Kurfürst von Sachsen: Kurhut; Graf von Wernigerode: Grafenkrone).
+- **Lange Haare:** Frauen, die das Spiel erzeugt (Ehefrauen, Schwiegertöchter, Verwandte), tragen lange Frisuren
+  (offen, wellig, geflochten, Zopf). Selbst eingestellte Frisuren bleiben.
+- **Flaggen mit drei Farben:** Das Wappenfenster zeigt die echte Flagge des Hauses; ohne eigene Flagge einen
+  Vorschlag aus dem Wappen mit drei Farben. Neue Aufteilungen (Mitte breit, Schrägbalken, Kreuz mit Rand) und alle
+  Wappenbilder als Zeichen im Flaggen-Designer.
+
 ### Version 31 – Grafik
 
 - **Echte Wappenbilder:** Löwe, Adler, Bär, Hirsch, Ross, Drache, Greif, Burg, Krone, Schlüssel, Lilie, Stern, Stierkopf,

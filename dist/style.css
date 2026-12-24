@@ -7052,6 +7052,20 @@ body {
 .logo31 .arms31 {
   flex: none;
 }
+/* Version 32: Rangkrone über dem Wappen */
+.arms-stack32 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  margin-top: -4px;
+}
+.arms-stack32 .arms-crown32 {
+  width: 36px;
+  height: auto;
+  margin-bottom: -3px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
 
 /* Lebenschronik als Zeitleiste (Startbildschirm: .simple-journal; ältere Ansicht: .journal-scroll) */
 .simple-journal .simple-year,
