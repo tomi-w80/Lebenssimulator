@@ -257,6 +257,14 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 32.3 – Erben behalten ihr Aussehen
+
+- Beim Weiterspielen als Kind bekam der Erbe bisher das Aussehen vom Startbildschirm (das der ersten
+  Spielfigur) – ein Sohn trug so plötzlich die langen Haare seiner Mutter. Jetzt übernimmt der Erbe sein
+  eigenes Gesicht aus der Kindheit, mit Frisur passend zum Geschlecht.
+- Bestehende Spielstände werden einmal repariert: Erben mit unpassender, vererbter Frisur (Mann mit
+  langen Haaren, Frau mit Kurzhaarschnitt) bekommen eine passende Frisur; Bart und Gesicht bleiben.
+
 ### Version 32.2 – Porträts nach Stand und Epoche
 
 - **Kleidung nach Stand** (historischer Modus): Bauernfamilien tragen bis ins 19. Jahrhundert Leinenhemd
