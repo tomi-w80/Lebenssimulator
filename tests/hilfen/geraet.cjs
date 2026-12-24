@@ -94,6 +94,9 @@ function device(storage = new Map()) {
   ctx.window = ctx;
   for (const f of scripts) vm.runInContext(fs.readFileSync(path.join(DIST, f), 'utf8'), ctx, { filename: f });
   const run = (code) => vm.runInContext(code, ctx);
+  // Version 34.1: Zufallswetter, neue Briefe und Ruhestand des Hofstaats verändern Kassen und Beziehungen.
+  // Ältere Tests erwarten feste Werte – im Testgerät sind diese Systeme daher ruhig, außer ein Test schaltet sie ein.
+  run("if (typeof worldQuiet34 !== 'undefined') worldQuiet34 = true");
   run('render()');
   run('toast=function(t){__toasts.push(t)}');
   ctx.__toasts = toasts;
