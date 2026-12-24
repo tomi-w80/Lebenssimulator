@@ -7662,3 +7662,151 @@ body {
 .modal .letter34.parchment .option:hover {
   background: #fdeec8;
 }
+
+/* Version 34, Etappe 3: Universität, Bauwerke, Ahnengalerie */
+.acad34-pic svg,
+.acad34-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.acad34-pic {
+  margin-bottom: 10px;
+}
+.acad34-levels {
+  display: grid;
+  gap: 8px;
+}
+.acad34-levels .option.active {
+  border-color: var(--gold);
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+.acad34-levels .option small,
+.legacy34-new .option small {
+  display: block;
+  color: var(--sub);
+}
+.acad34-kid {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.acad34-kid .portrait {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+}
+.acad34-kid .portrait img {
+  width: 100%;
+  height: 100%;
+}
+.legacy34-list {
+  display: grid;
+  gap: 10px;
+}
+.legacy34 {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.legacy34.done {
+  border-color: var(--gold);
+}
+.legacy34 b,
+.legacy34 span {
+  display: block;
+}
+.legacy34-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.legacy34-bar {
+  display: block;
+  height: 8px;
+  margin: 6px 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  overflow: hidden;
+}
+.legacy34-bar b {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.legacy34-new {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.legacy34-new .option {
+  text-align: left;
+}
+.legacy34-new .legacy34-svg {
+  margin-bottom: 6px;
+}
+.gallery34-wall {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 10px 2px 14px;
+  scroll-snap-type: x mandatory;
+}
+.gallery34-frame {
+  flex: none;
+  width: 118px;
+  margin: 0;
+  scroll-snap-align: start;
+  text-align: center;
+}
+.gallery34-pic {
+  padding: 7px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #b8862f, #f3d27a 45%, #8f6420);
+  box-shadow:
+    0 4px 12px #0006,
+    inset 0 0 0 2px #6e4a14;
+}
+.gallery34-frame.ruler .gallery34-pic {
+  background: linear-gradient(135deg, #9e6f1b, #ffe08a 40%, #b38327 60%, #7a5311);
+}
+.gallery34-frame.me .gallery34-pic {
+  background: linear-gradient(135deg, #5d6e7f, #c9d5df 45%, #4a5967);
+}
+.gallery34-pic .portrait,
+.gallery34-pic > span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px #3b2a0f;
+}
+.gallery34-pic img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gallery34-frame figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+.gallery34-frame figcaption b,
+.gallery34-frame figcaption span,
+.gallery34-frame figcaption small {
+  display: block;
+}
+.gallery34-frame figcaption small {
+  color: var(--sub);
+}

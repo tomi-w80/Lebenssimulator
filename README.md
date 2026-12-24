@@ -257,6 +257,14 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 34.2 – Universität, Bauwerke, Jagd und Ahnengalerie
+
+- **Private Universität (beide Modi):** Unter „Erziehung der Kinder“ baust du ab 25 Jahren eine eigene Universität für deine Familie (im historischen Modus „Hofschule“ oder „Hofuniversität“). Einmal Baukosten, dann jedes Jahr Lehrkräfte in drei Stufen (Bildung +4, +6 oder +8 pro Jahr). Kinder lernen dort schneller als beim Privatlehrer, erwachsene Kinder bis 25 studieren weiter. Fehlt das Geld, werden die Lehrkräfte weniger. Die Universität wird vererbt.
+- **Bauwerke für die Ewigkeit (historisch, als Herrscher):** Dom, Landesuniversität, Residenzpalast, Hofbibliothek, Brücke und Denkmal entstehen über 3 bis 12 Jahre aus der Staatskasse (höchstens zwei Baustellen). Fertige Bauten wirken dauerhaft, stehen in der Chronik und bleiben über alle Generationen. Bilder zeigen den Baufortschritt mit Gerüst.
+- **Hofjagd:** Spielmoment in drei Runden mit einem Gast aus einem Nachbarhaus – Pirsch, Schuss und Jagdessen entscheiden über Strecke und Beziehung. Eigenes Jagdbild.
+- **Turnier ausrichten:** Herrscher laden Nachbarhöfe ein – vor 1600 zum Ritterturnier, dann zu Karussell und Ringstechen, ab 1820 zum Pferderennen. Danach kann man selbst antreten.
+- **Ahnengalerie:** Die Vorfahren hängen als gerahmte Gemälde mit Lebensdaten und Beinamen in der Ahnengalerie und im Stammbaum.
+
 ### Version 34.1 – Briefe, Berater und Wetter
 
 - **Wetter und Ernten:** Jedes Jahr ein Wetterbericht (gutes Erntejahr, strenger Winter, Dürre, verregneter Sommer, Hitze, Unwetter). Er wirkt auf Staatskasse und Zufriedenheit der eigenen Länder, auf Gesundheit (vor allem im Alter) und bei Bauern auf den Ertrag. Der Bericht steht im Residenzbild.
