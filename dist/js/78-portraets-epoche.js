@@ -244,3 +244,46 @@ function wig32(c, a, year, crowned) {
     }
   c.restore();
 }
+
+// --- Version 32.3: Erben behalten ihr eigenes Aussehen ---
+// Bisher bekam ein Erbe beim Weiterspielen das Aussehen vom Startbildschirm (das der ersten Spielfigur):
+// So trug ein Sohn plötzlich die langen Haare seiner Mutter. Jetzt übernimmt er das Gesicht, das er als
+// Kind in der Familie hatte – mit Frisur passend zum Geschlecht.
+const LONG_LOOK32 = ['long', 'wavy', 'bob', 'bun', 'ponytail', 'braids'],
+  SHORT_LOOK32 = ['short', 'buzz', 'bald', 'spiky', 'undercut'];
+const lookMismatch32 = (a, gender) =>
+  !!a &&
+  (gender === 'w' ? SHORT_LOOK32.includes(a.styles) : gender === 'm' && LONG_LOOK32.includes(a.styles));
+function heirLook32(p, gender) {
+  const a = npcAppearance({ ...p, gender, appearance: p.appearance || null });
+  if (!lookMismatch32(a, gender)) return validAppearance(a, gender);
+  // Selbst eingestellte, aber unpassende Frisur bleibt; sonst passende Standardfrisur
+  if (p.appearance) return validAppearance(a, gender);
+  return validAppearance({ ...a, styles: gender === 'w' ? 'long' : 'swept' }, gender);
+}
+const continueChildV32e = continueChild;
+continueChild = function (pid, ...args) {
+  const child = s?.family?.find((x) => x.id === pid);
+  const copy = child ? JSON.parse(JSON.stringify(child)) : null;
+  const r = continueChildV32e(pid, ...args);
+  if (copy && s && s.name === copy.name && !copy.appearance) {
+    s.appearance = heirLook32(copy, s.gender);
+    s.look32 = 1;
+  }
+  return r;
+};
+// Einmalige Reparatur bestehender Spielstände: Erben mit vererbter, unpassender Frisur
+const ensureLifeV32e = ensureLife;
+ensureLife = function (l, ...args) {
+  const r = ensureLifeV32e(l, ...args);
+  if (l && !l.look32) {
+    l.look32 = 1;
+    if ((l.generation || 1) > 1 && lookMismatch32(l.appearance, l.gender)) {
+      l.appearance = validAppearance(
+        { ...l.appearance, styles: l.gender === 'w' ? 'long' : 'swept', beard: l.appearance.beard },
+        l.gender,
+      );
+    }
+  }
+  return r;
+};

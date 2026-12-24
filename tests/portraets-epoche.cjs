@@ -100,4 +100,47 @@ assert.ok(kaiser.filter((b) => b === 'mustache').length >= 12, 'Kaiserzeit: Schn
   );
 }
 
+// --- Version 32.3: Erben behalten ihr eigenes Aussehen ---
+{
+  const heir = (kidGender, kidName, extra = '') => {
+    const D = device(new Map()),
+      run = D.run;
+    D.run = (c) => run('{' + c + '\n}');
+    D.run(
+      `setupAppearance=validAppearance({styles:'${kidGender === 'm' ? 'long' : 'buzz'}'},'${kidGender === 'm' ? 'w' : 'm'}');histCreating26={birth:1500,estate:'ruler',terr:'wernigerode',house:'T'};s=newLife({name:'Elter Test',country:'DE',city:'X',cash:0,age:60,gender:'${kidGender === 'm' ? 'w' : 'm'}'});histCreating26=null;ensureLife(s);forceClose();s.family.push({id:'kid1',role:'child',gender:'${kidGender}',age:30,name:'${kidName} Test',alive:true,relation:90,health:90,wealth:0,income:0${extra}});`,
+    );
+    const before = JSON.parse(D.run("JSON.stringify(npcAppearance(s.family.find(p=>p.id==='kid1')))"));
+    D.run("s.alive=false;continueChild('kid1')");
+    return { D, before };
+  };
+  let { D, before } = heir('m', 'Moritz');
+  assert.equal(D.run('s.name'), 'Moritz Test');
+  assert.equal(D.run('s.appearance.styles'), before.styles, 'Sohn behält seine Frisur aus der Kindheit');
+  assert.ok(!['long', 'wavy', 'bob', 'bun', 'ponytail', 'braids'].includes(D.run('s.appearance.styles')));
+  assert.equal(D.run('s.appearance.skin'), before.skin, 'gleiches Gesicht wie vorher');
+  ({ D } = heir('w', 'Sophie'));
+  assert.ok(
+    ['long', 'wavy', 'braids', 'ponytail'].includes(D.run('s.appearance.styles')),
+    'Tochter mit langen Haaren',
+  );
+  // Selbst eingestelltes Aussehen des Kindes bleibt
+  ({ D } = heir('m', 'Otto', ",appearance:{styles:'ponytail',hair:'#1f1b18'}"));
+  assert.equal(D.run('s.appearance.styles'), 'ponytail');
+  // Aussehen lässt sich danach ändern
+  D.run("appearanceModal();appearanceDraft.styles='short';saveLook()");
+  assert.equal(D.run('s.appearance.styles'), 'short');
+  // Reparatur alter Spielstände: Erbe mit vererbter langer Frisur → kurz; erste Generation bleibt
+  const old = life(1500, 'ruler', 'wernigerode');
+  old.run(
+    "s.generation=2;s.look32=0;s.appearance=validAppearance({styles:'long',beard:'full'},'m');ensureLife(s)",
+  );
+  assert.equal(old.run('s.appearance.styles'), 'swept');
+  assert.equal(old.run('s.appearance.beard'), 'full', 'Bart bleibt');
+  old.run("s.appearance=validAppearance({styles:'long'},'m');ensureLife(s)");
+  assert.equal(old.run('s.appearance.styles'), 'long', 'nur einmal repariert');
+  const first = life(1500, 'ruler', 'wernigerode');
+  first.run("s.look32=0;s.appearance=validAppearance({styles:'long'},'m');ensureLife(s)");
+  assert.equal(first.run('s.appearance.styles'), 'long', 'erste Generation: eigene Wahl');
+}
+
 console.log('PASS: Porträts nach Stand und Epoche – Bauern, Bürger, Adel, Perücke, Bärte.');
