@@ -257,6 +257,21 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 33 – Neue Grafik
+
+- **Neue Porträts** (`js/79-portraets-v33.js`): fein gemalte, fast natürliche Gesichter im Stil des Spiels.
+  Licht von links oben mit Schattenseite, Schatten unter Kinn und Haaransatz, Augen mit Lidfalte, Iris,
+  Pupille und Glanzpunkt, Augenbrauen aus einzelnen Härchen, Lippen mit Amorbogen, Haare mit Strähnen und
+  Glanz, Bärte mit Struktur. Höhere Auflösung für scharfe Bilder auf dem Handy.
+- **Hintergründe nach Stand und Epoche:** Adel im Saal mit Vorhang, Bürger in der getäfelten Stube mit
+  Fenster, Bauern draußen vor Hügeln und Feldern. Im normalen Modus vier Studiofarben, je nach Person.
+- **Barockperücke** mit plastischen Locken.
+- **Einstellungen → Porträts:** „Neu“ oder „Klassisch“ (die bisherige Darstellung).
+- **Flaggen-Designer** (`js/80-flaggen-v33.js`): Die drei Farben stehen als Farbfelder direkt unter der
+  Flagge, jedes mit Angabe, wo die Farbe erscheint („oben“, „Mitte“, „Kreuz“ …), darunter eine Farbpalette.
+  Aufteilungen, Muster und Vorlagen (Farben bekannter Landesfahnen) als kleine Flaggenbilder, ein
+  Zufallsknopf und drei neue Aufteilungen: Obereck, Fünf Streifen, Scheibe in der Mitte.
+
 ### Version 32.4 – Perücke wählbar
 
 - Adelige Männer tragen von 1650 bis 1790 automatisch eine Allongeperücke (ab etwa 1715 gepudert). Bisher ließ
