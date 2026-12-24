@@ -57,6 +57,13 @@ function hash33(str) {
 }
 
 // Hintergrund: welche Szene passt zum Bild?
+// Jahreszeit nach dem Kalender des Geräts (Version 34); für Tests überschreibbar
+let seasonOverride34 = null;
+function season34() {
+  if (seasonOverride34) return seasonOverride34;
+  const m = new Date().getMonth();
+  return m < 2 || m === 11 ? 'winter' : m < 5 ? 'fruehling' : m < 8 ? 'sommer' : 'herbst';
+}
 function portraitScene33(a) {
   const est = typeof portraitEstateV32 !== 'undefined' ? portraitEstateV32 : null,
     dress = typeof portraitDressV27 !== 'undefined' ? portraitDressV27 : null;
@@ -158,7 +165,9 @@ paintPortraitV11 = function (a, age, rank = null, crownStyle = 0) {
   };
 
   // ---------- Hintergrund ----------
-  const scene = portraitScene33(a);
+  const scene = portraitScene33(a),
+    season = season34(),
+    bySeason = (sommer, fruehling, herbst, winter) => ({ sommer, fruehling, herbst, winter })[season];
   if (scene === 'saal') {
     c.fillStyle = linear(0, 0, 220, 220, [
       [0, '#5a1420'],
@@ -226,6 +235,9 @@ paintPortraitV11 = function (a, age, rank = null, crownStyle = 0) {
       ]),
       (q) => q.rect(162, 12, 50, 64),
     );
+    if (season === 'winter') path('#f4f8fbcc', (q) => q.rect(162, 58, 50, 18));
+    if (season === 'fruehling') path('#9fc48566', (q) => q.rect(162, 56, 50, 20));
+    if (season === 'herbst') path('#c8742c55', (q) => q.rect(162, 56, 50, 20));
     path('#4a321e', (q) => {
       q.rect(186, 12, 3, 64);
       q.rect(162, 42, 50, 3);
@@ -242,9 +254,9 @@ paintPortraitV11 = function (a, age, rank = null, crownStyle = 0) {
     );
   } else if (scene === 'land') {
     c.fillStyle = linear(0, 0, 0, 220, [
-      [0, '#9ec3dc'],
-      [0.5, '#dfe6d8'],
-      [1, '#e8d8b0'],
+      [0, bySeason('#9ec3dc', '#a9d3ec', '#b4c0cc', '#b9c7d3')],
+      [0.5, bySeason('#dfe6d8', '#e6efe0', '#efdcc4', '#e3e9ee')],
+      [1, bySeason('#e8d8b0', '#e2e8c0', '#e8c89a', '#eef2f5')],
     ]);
     c.fillRect(0, 0, 220, 220);
     // Wolken
@@ -259,7 +271,7 @@ paintPortraitV11 = function (a, age, rank = null, crownStyle = 0) {
       ellipse(x, y, w, w * 0.38, '#ffffff');
     c.restore();
     // Hügel und Felder
-    path('#8fae7a', (q) => {
+    path(bySeason('#8fae7a', '#9fc485', '#c19a56', '#e9eff3'), (q) => {
       q.moveTo(0, 140);
       q.bezierCurveTo(50, 118, 90, 132, 130, 124);
       q.bezierCurveTo(170, 116, 200, 126, 220, 120);
@@ -267,14 +279,14 @@ paintPortraitV11 = function (a, age, rank = null, crownStyle = 0) {
       q.lineTo(0, 220);
       q.closePath();
     });
-    path('#6f9261', (q) => {
+    path(bySeason('#6f9261', '#7fae69', '#a3713f', '#d5e0e8'), (q) => {
       q.moveTo(0, 164);
       q.bezierCurveTo(60, 148, 120, 166, 220, 150);
       q.lineTo(220, 220);
       q.lineTo(0, 220);
       q.closePath();
     });
-    path('#c9b06a', (q) => {
+    path(bySeason('#c9b06a', '#b9cf7a', '#b8743c', '#f2f5f7'), (q) => {
       q.moveTo(150, 160);
       q.lineTo(220, 152);
       q.lineTo(220, 176);
@@ -313,6 +325,32 @@ paintPortraitV11 = function (a, age, rank = null, crownStyle = 0) {
     }
     c.restore();
   }
+  // Jahreszeit: Schnee, Blüten oder Laub (draußen und im Studio, nicht im Saal)
+  if (scene !== 'saal') {
+    let sd = 987654;
+    const r2 = () => (sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0) / 4294967296;
+    const inWin = scene === 'stube',
+      n = season === 'winter' ? 30 : season === 'sommer' ? 0 : 12;
+    for (let i = 0; i < n; i++) {
+      const x = inWin ? 163 + r2() * 48 : r2() * 220,
+        y = inWin ? 13 + r2() * 62 : r2() * 150;
+      if (season === 'winter') ellipse(x, y, 1 + r2() * 1.4, 1 + r2() * 1.4, '#ffffffd9');
+      else if (season === 'fruehling') ellipse(x, y, 1.8, 1.2, r2() < 0.5 ? '#f7c6d4cc' : '#ffffffcc');
+      else ellipse(x, y, 2.2, 1.2, r2() < 0.5 ? '#c8742cbb' : '#e0a33abb');
+    }
+  }
+  // Lebensabend: warmes Abendlicht
+  if (old)
+    ellipse(
+      200,
+      60,
+      170,
+      170,
+      radial(200, 60, 170, [
+        [0, '#ffb45a30'],
+        [1, '#ffb45a00'],
+      ]),
+    );
   // Vignette
   c.fillStyle = radial(110, 100, 170, [
     [0.55, '#00000000'],

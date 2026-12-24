@@ -257,6 +257,21 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 34 – Bilder und Bewegung
+
+- **Residenzbild** (`js/81-bilder-v34.js`) auf dem Startbildschirm über der Lebenschronik und in den Fenstern
+  „Schlösser und Residenz“ und „Residenzstadt“: Bauernhof, Bürgerhaus, Burg, Wasserburg, Renaissance-,
+  Barock-, klassizistisches oder Historismus-Schloss, Gutshaus, Villa, heutige Wohnung oder Haus – je nach
+  Stand, Epoche und Wohnsitz. Anbauten (Garten, Kapelle, Marstall, Orangerie, Theater), Bauten der
+  Residenzstadt (Markt, Windmühle, Schule, Spital, Theater, Manufaktur, Brücke, Bahnhof) und die eigene
+  Fahne erscheinen mit.
+- **Jahreszeit** nach dem Kalender des Geräts: Schnee im Winter, Blüten im Frühling, Laub im Herbst – im
+  Residenzbild und in den Porträt-Hintergründen. Im Alter warmes Abendlicht auf dem Porträt.
+- **Ereignisbilder** für Krönung, Hochzeit, Geburt, Krieg, Seuche, Missernte, Tod, Feste, Erbschaften und
+  Bildung in Ereignis-Dialogen und bei Todesnachrichten.
+- **Animationen** (Einstellungen → Animationen, abschaltbar): Jahreszahl beim Jahreswechsel, Konfetti bei
+  Erfolgen, glänzende Krone, fallender Schnee, drehende Windmühle, Rauch über der Manufaktur.
+
 ### Version 33 – Neue Grafik
 
 - **Neue Porträts** (`js/79-portraets-v33.js`): fein gemalte, fast natürliche Gesichter im Stil des Spiels.
