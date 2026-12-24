@@ -7,6 +7,8 @@
  *    Einladungen, Handels- und Heiratsangebote, Bittschriften, Geldsorgen, Geschenke. Du antwortest mit einer
  *    Auswahl. Unbeantwortete Bitten und Drohungen verfallen zum Jahreswechsel (mit kleinen Folgen). */
 
+// Testgerät: ältere Tests mit festen Erwartungen schalten Wetter, neue Briefe und Ruhestand ab
+var worldQuiet34 = false;
 const hist34 = (l) => typeof isHist26 === 'function' && isHist26(l);
 const hash34 = (str) => {
   let h = 2166136261;
@@ -95,7 +97,7 @@ function weatherText34(l, w) {
   const now = !hist34(l) && !(typeof isHistoric === 'function' && isHistoric(l));
   return { n: (now && w.nNow) || w.n, d: (now && w.dNow) || w.d };
 }
-function weatherYear34(l, w = rollWeather34()) {
+function weatherYear34(l, w = worldQuiet34 ? WEATHER34[0] : rollWeather34()) {
   const y = eraYear(l),
     fx = [];
   l.weather34 = { y, k: w.k };
@@ -967,6 +969,7 @@ function lettersYear34(l) {
         );
       }
   // Neue Briefe
+  if (worldQuiet34) return;
   const pool =
     hist34(l) && typeof gov30 === 'function' && gov30(l)
       ? [
@@ -1165,7 +1168,7 @@ yearAdvance = function (l, ...args) {
       for (const k of Object.keys(c)) {
         const p = c[k];
         personLook34(p);
-        if (y - p.b >= 70 && Math.random() < 0.3) {
+        if (!worldQuiet34 && y - p.b >= 70 && Math.random() < 0.3) {
           delete c[k];
           const title = COURT26.find((q) => q.k === k)?.n(histYear26(l)) || '';
           chron26(l, '🧓', p.n + ' (' + title + ') geht in den Ruhestand.', true);
