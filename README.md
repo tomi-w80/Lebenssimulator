@@ -257,6 +257,15 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 34.5 – Königreich beim Start wählen
+
+- **Thronerbe, Monarch und Herzog in Deutschland** wählen beim Start jetzt sichtbar ihr Land aus den 16 Königreichen („Königreich deiner Familie“, „Dein Königreich“ bzw. „Dein Herzogtum liegt in“). Bisher ergab sich das Land unsichtbar aus dem Geburtsort.
+- Die Geburtsorte richten sich nach dem gewählten Land; ein eigener Geburtsort (z. B. „Thale“) ändert das Land nicht mehr.
+- Ein Hinweis zeigt den künftigen Titel, z. B. „Prinzessin von Bayern“.
+- **Behoben:** Versteckte Felder wurden trotzdem angezeigt (CSS überstimmte das `hidden`-Attribut). Deshalb standen etwa „Land oder Territorium“, „Stand“ und „Epoche“ des historischen Modus leer und unbedienbar auch beim Thronerben und im normalen Leben auf dem Startbildschirm.
+- Im Kaiserwahl-Modus erscheinen direkt nach dem Umschalten nur noch die Orte des gewählten Königreichs.
+- In anderen Ländern ist das Land selbst das Königreich; dort bleibt alles wie bisher.
+
 ### Version 34.4 – Meine Leben (Speichersystem)
 
 - **Beliebig viele Spielstände:** Statt drei fester Plätze speicherst du unter „💾 Meine Leben“ (Knopf oben in der Kopfzeile oder in den Einstellungen) bis zu 40 Leben, jedes auf Wunsch mit eigenem Namen wie „Vor der Kaiserwahl“.
