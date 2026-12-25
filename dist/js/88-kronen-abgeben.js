@@ -1,12 +1,11 @@
-/* Version 35 – Kronen übergeben (Königshaus im normalen Modus)
+/* Version 35.1 – Kronen übergeben (Königshaus im normalen Modus)
  *
  * - „Kronen übergeben“ fasst alles an einer Stelle zusammen: die Königskrone an Sohn oder Tochter übergeben und
  *   die Kaiserkrone niederlegen.
- * - Kaiserkrone niederlegen: Du bleibst König/in deines Landes. Die 16 Königreiche wählen sofort neu, und du
- *   gibst als König/in deine eigene Stimme ab. Danach siehst du das ganze Wahlergebnis.
- * - Königskrone übergeben als Kaiser/in: Die Kaiserwürde ist nicht erblich, es wird neu gewählt. Ein volljähriger
- *   Nachfolger kann dabei als neue/r König/in für dein Land kandidieren. Gewinnt er oder sie, bleibt die
- *   Kaiserkrone in der Familie – und wenn du später als dieses Kind weiterspielst, bist du der Kaiser.
+ * - Königskrone übergeben: Das Kind wird König/in deines Landes. Bist du Kaiser/in, behältst du die Kaiserkrone
+ *   (sie gilt auf Lebenszeit) und regierst weiter als Kaiser/in.
+ * - Kaiserkrone niederlegen: Die 16 Königreiche wählen sofort neu. Bist du noch König/in, gibst du deine eigene
+ *   Stimme ab; danach siehst du das ganze Wahlergebnis.
  */
 const EMPEROR_RESIGN_REASONS35 = [
   ['Alter und Gesundheit', 2, 3, 1],
@@ -14,7 +13,6 @@ const EMPEROR_RESIGN_REASONS35 = [
   ['Platz für eine neue Generation', 3, 3, 3],
   ['Persönliche Gründe', -2, -1, -2],
 ];
-let abdicateRun35 = null;
 
 const crownState35 = (l) => l?.royal?.imperial?.state || region16(l);
 const kingTitle35 = (l) => localTitle16(0, l.gender, crownState35(l));
@@ -41,7 +39,7 @@ function crownsModal35() {
       ? simpleItem(
           '🏛️',
           'Kaiserkrone niederlegen',
-          'Du bleibst ' + kingTitle35(s) + ' · die 16 Königreiche wählen neu',
+          (king ? 'Du bleibst ' + kingTitle35(s) + ' · ' : '') + 'die 16 Königreiche wählen neu',
           'resignEmperorModal35()',
         )
       : '',
@@ -64,9 +62,11 @@ function resignEmperorModal35() {
   if (!emperor16(s)) return;
   modal(
     'Kaiserkrone niederlegen',
-    '<p>Du legst die Kaiserwürde nieder und bleibst <b>' +
-      esc(kingTitle35(s)) +
-      '</b>. Die 16 Königreiche wählen sofort einen neuen Kaiser – du gibst als König/in deine Stimme ab. ' +
+    (s.royal.rank === 0
+      ? '<p>Du legst die Kaiserwürde nieder und bleibst <b>' +
+        esc(kingTitle35(s)) +
+        '</b>. Die 16 Königreiche wählen sofort einen neuen Kaiser – du gibst als König/in deine Stimme ab. '
+      : '<p>Du legst die Kaiserwürde nieder. Die 16 Königreiche wählen sofort einen neuen Kaiser; dein Land stimmt durch seine/n König/in ab. ') +
       'Die jährliche Kaiserzuwendung von ' +
       esc(fmt(imperialAnnual16)) +
       ' entfällt.</p><div class="field"><label for="res35why">Begründung</label><select id="res35why">' +
@@ -81,28 +81,32 @@ function resignEmperorModal35() {
 function resignEmperorState35(l, i = 0) {
   const r = l?.royal,
     w = r?.imperial;
-  if (!l?.alive || !w?.emperor?.player || r.rank !== 0) return false;
+  if (!l?.alive || !w?.emperor?.player) return false;
   const why = EMPEROR_RESIGN_REASONS35[i] || EMPEROR_RESIGN_REASONS35[0],
     since = w.emperor.since,
     year = birthYear(l);
   (r.emperorReigns35 ||= []).push({ since, until: year, reason: why[0] });
   w.emperor = null;
   w.election = null;
-  r.address = royalDefaultAddress(0);
+  r.address = royalDefaultAddress(r.rank);
   publicChange16(l, 'Kaiserkrone niedergelegt: ' + why[0], why[1], why[2], why[3]);
   addLog(
     l,
     'Du legst die Kaiserkrone nieder (' +
       why[0] +
-      ') und regierst weiter als ' +
-      kingTitle35(l) +
+      ')' +
+      (r.rank === 0 ? ' und regierst weiter als ' + kingTitle35(l) : '') +
       '. Die 16 Königreiche wählen neu.',
     'Kaiserreich',
   );
   if (typeof newsAdd19 === 'function')
     newsAdd19(l, 'Hofzeitung', emperorTitle16(l.gender) + ' legt die Kaiserkrone nieder', why[0]);
-  openElection16(l, 'Neuwahl nach dem Rücktritt ' + (l.gender === 'w' ? 'der Kaiserin' : 'des Kaisers'));
-  nominate16(l, false);
+  const reason = 'Neuwahl nach dem Rücktritt ' + (l.gender === 'w' ? 'der Kaiserin' : 'des Kaisers');
+  // Als König/in stimmst du selbst ab, sonst wählen die Königreiche sofort
+  if (r.rank === 0) {
+    openElection16(l, reason);
+    nominate16(l, false);
+  } else automaticElection16(l, reason);
   return true;
 }
 function resignEmperor35() {
@@ -110,105 +114,44 @@ function resignEmperor35() {
   forceClose();
   finish('Kaiserkrone niedergelegt.');
   // Deine Stimme als König/in – danach erscheint das Wahlergebnis
-  electionModal16();
+  if (s.royal.imperial.election) electionModal16();
+  else electionResult16(s.royal.imperial.history.length - 1);
 }
-// --- Königskrone übergeben: Nachfolger kann bei der Kaiserwahl antreten ---
-const abdicationModalCrowns35 = abdicationModal19;
-abdicationModal19 = function () {
-  abdicationModalCrowns35();
-  if (!emperor16(s)) return;
-  const box = $('#abd25heir')?.closest?.('.field');
-  const field =
-    '<div class="field" id="abd35empField"><label for="abd35emp">Kaiserwürde</label><select id="abd35emp">' +
-    '<option value="run">Mein Kind kandidiert</option>' +
-    '<option value="no">Mein Kind kandidiert nicht</option></select>' +
-    '<small class="muted">Die Kaiserkrone ist nicht erblich, es wird neu gewählt. Kandidieren kann dein Kind ab 18 Jahren. Gewinnt es, bleibt die Krone in der Familie.</small></div>';
-  if (box) box.insertAdjacentHTML('afterend', field);
-};
-const automaticElectionCrowns35 = automaticElection16;
-automaticElection16 = function (l, reason) {
-  const run = abdicateRun35;
-  if (!run || l !== run.l) return automaticElectionCrowns35(l, reason);
-  const w = l.royal.imperial;
-  if (w.emperor) return;
-  w.election = null;
-  openElection16(l, reason);
-  const e = w.election,
-    heir = run.heir;
-  if (!e) return;
-  if (heir && heir.age >= 18 && run.mode === 'run') {
-    // Das Kind tritt als neue/r König/in deines Landes an (die Krone hat es gerade übernommen)
-    e.candidates = [w.state, e.opponents[0]].map((k) => electionCandidate16(l, k));
-    e.phase = 'ballot';
-    run.ran = true;
-  } else nominate16(l, false);
-  const rec = finishElection16(l);
-  run.rec = rec;
-  if (rec && run.ran && rec.candidates[rec.winner].state === w.state && w.emperor) {
-    w.emperor.heirId35 = heir.id;
-    w.emperor.until = null;
+// --- Königskrone übergeben: die Kaiserkrone behältst du ---
+// Das Kind wird König/in deines Landes, du regierst als Kaiser/in weiter (Kaiserwürde auf Lebenszeit).
+const transferCrownsKeep35 = transferCrown19;
+transferCrown19 = function (l, revolt = false) {
+  const em = l?.royal?.imperial?.emperor,
+    keep = !revolt && !!em?.player && l.alive;
+  if (keep) em.player = false; // verhindert die Neuwahl in der Abdankung
+  let ok = false;
+  try {
+    ok = transferCrownsKeep35(l, revolt);
+  } finally {
+    if (keep) em.player = true;
+  }
+  if (ok && keep) {
+    l.royal.address = 'Eure Kaiserliche Majestät';
+    l.royal.keptEmperor35 = birthYear(l);
     addLog(
       l,
-      heir.name +
-        ' gewinnt die Kaiserwahl mit ' +
-        rec.count[rec.winner] +
-        ' von 16 Stimmen – die Kaiserkrone bleibt in der Familie.',
+      'Die Kaiserkrone behältst du: Du regierst weiter als ' + emperorTitle16(l.gender) + ' des Reiches.',
       'Kaiserreich',
       'good',
     );
   }
+  return ok;
 };
-const abdicateCrowns35 = abdicate25;
-abdicate25 = function () {
-  const wasEmp = emperor16(s),
-    id = $('#abd25heir')?.value || '',
-    heir = (id && s?.family?.find((p) => p.id === id && p.alive)) || (id ? null : royalHeir(s)),
-    mode = $('#abd35emp')?.value || 'run';
-  abdicateRun35 = wasEmp ? { l: s, heir, mode, rec: null, ran: false } : null;
-  let run;
-  try {
-    abdicateCrowns35();
-  } finally {
-    run = abdicateRun35;
-    abdicateRun35 = null;
-  }
-  if (run?.rec && s.royal?.imperial?.history?.length) electionResult16(s.royal.imperial.history.length - 1);
-};
-
-// Spielst du als das Kind weiter, das die Kaiserwahl gewonnen hat, bist du Kaiser/in
-const continueCrowns35 = continueChild;
-continueChild = function (pid) {
-  const old = s,
-    em = old?.royal?.imperial?.emperor,
-    heirEmperor = !!(em && !em.player && em.heirId35 && em.heirId35 === pid);
-  continueCrowns35(pid);
-  if (!heirEmperor || s === old || !s?.royal?.imperial?.emperor) return;
-  const e = s.royal.imperial.emperor;
-  if (e.heirId35 !== pid || s.royal.rank !== 0) return;
-  e.player = true;
-  e.name = s.name;
-  e.gender = s.gender;
-  e.until = null;
-  delete e.heirId35;
-  s.royal.address = 'Eure Kaiserliche Majestät';
-  addLog(
-    s,
-    'Du trägst die Kaiserkrone, die du zu Lebzeiten deiner Eltern gewonnen hast.',
-    'Kaiserreich',
-    'good',
-  );
-  finish();
-};
-// Ein Kind, das als Kaiser/in regiert, behält die Krone bis zu seinem Tod
-const yearCrowns35 = yearAdvance;
-yearAdvance = function (l, opts) {
-  const em = l?.royal?.imperial?.emperor;
-  if (em?.heirId35) {
-    const p = l.family?.find((x) => x.id === em.heirId35);
-    if (p?.alive) em.until = null;
-    else if (em.until == null) em.until = birthYear(l);
-  }
-  return yearCrowns35(l, opts);
+const abdicationModalCrowns35 = abdicationModal19;
+abdicationModal19 = function () {
+  abdicationModalCrowns35();
+  if (!emperor16(s)) return;
+  const d = $('#dialogs');
+  if (d?.innerHTML)
+    d.innerHTML = d.innerHTML.replace(
+      'Die Kaiserwürde wird neu gewählt. ',
+      'Die Kaiserkrone behältst du – du bleibst ' + emperorTitle16(s.gender) + '. ',
+    );
 };
 
 // --- Einbindung: Eintrag „Kronen übergeben“ im Königshaus und im Kaiserreich ---
@@ -224,7 +167,7 @@ function crownsItem35() {
 const renderViewCrowns35 = renderView;
 renderView = function (...args) {
   let html = renderViewCrowns35(...args);
-  if (!s?.royal || !s.alive || s.royal.rank !== 0) return html;
+  if (!s?.royal || !s.alive || (s.royal.rank !== 0 && !emperor16(s))) return html;
   const old = html.match(
     /<button type="button" class="simple-item" onclick="abdicationModal19\(\)"[\s\S]*?<\/button>/,
   );
@@ -237,10 +180,18 @@ renderView = function (...args) {
         simpleItem(
           '🏛️',
           'Kaiserkrone niederlegen',
-          'Du bleibst König/in · Neuwahl',
+          (s.royal.rank === 0 ? 'Du bleibst König/in · ' : '') + 'Neuwahl',
           'resignEmperorModal35()',
         ) +
         b,
     );
   return html;
+};
+
+// Ehemalige/r König/in, der/die Kaiser/in bleibt: nur der Kaisertitel (nicht „Prinz von …“)
+const royalTitleCrowns35 = royalTitle;
+royalTitle = function (l, ...rest) {
+  if (emperor16(l) && l.royal?.rank !== 0 && l.royal?.keptEmperor35)
+    return emperorTitle16(l.gender) + ' von Deutschland';
+  return royalTitleCrowns35(l, ...rest);
 };

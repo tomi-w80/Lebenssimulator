@@ -97,60 +97,54 @@ const dialog = (D) => D.run("document.querySelector('#dialogs').innerHTML");
   assert.equal(D.run('emperor16(s)'), false);
 }
 
-// --- 4. Königskrone an volljähriges Kind: es kandidiert und kann Kaiser werden ---
-{
-  let won = 0,
-    lost = 0;
-  for (let i = 0; i < 12; i++) {
-    const D = fresh();
-    setup(D);
-    D.node('#abd25heir').value = 'k1';
-    D.node('#abd25why').value = '1';
-    D.node('#abd35emp').value = 'run';
-    D.run('abdicate25()');
-    assert.equal(D.run('s.royal.rank'), 1, 'nicht mehr König');
-    assert.equal(D.run('emperor16(s)'), false);
-    const rec = D.run('JSON.stringify(s.royal.imperial.history.at(-1))');
-    const r = JSON.parse(rec);
-    assert.ok(
-      r.candidates.some((c) => c.state === 'BY' && c.name === 'Maximilian Wittelsbach'),
-      'Kind kandidiert',
-    );
-    assert.equal(r.votes.length, 16);
-    assert.match(dialog(D), /Wahlergebnis/, 'Ergebnis wird gezeigt');
-    if (r.candidates[r.winner].state === 'BY') {
-      won++;
-      assert.equal(D.run('s.royal.imperial.emperor.heirId35'), 'k1', 'Kaiserkrone beim Kind');
-      assert.equal(D.run('s.royal.imperial.emperor.until'), null);
-      assert.ok(D.run('s.log.some(e=>/bleibt in der Familie/.test(e.text))'));
-      // Weiterspielen als das Kind → selbst Kaiser
-      D.run("s.alive=false; continueChild('k1')");
-      assert.equal(D.run('s.name'), 'Maximilian Wittelsbach');
-      assert.equal(D.run('emperor16(s)'), true, 'als Kind weiter: Kaiser');
-      assert.equal(D.run('s.royal.address'), 'Eure Kaiserliche Majestät');
-    } else {
-      lost++;
-      assert.ok(D.run('!s.royal.imperial.emperor.heirId35'));
-    }
-  }
-  assert.ok(won > 0 && lost > 0, 'beide Ausgänge kommen vor: ' + won + '/' + lost);
-}
-
-// --- 5. Ohne Kandidatur oder mit minderjährigem Kind: normale Neuwahl ---
-for (const [heir, mode] of [
-  ['k1', 'no'],
-  ['k2', 'run'],
-]) {
+// --- 4. Königskrone an ein Kind: die Kaiserkrone bleibt bei dir ---
+for (const heir of ['k1', 'k2']) {
   const D = fresh();
   setup(D);
-  D.node('#abd25heir').value = '' + heir + '';
-  D.node('#abd25why').value = '0';
-  D.node('#abd35emp').value = '' + mode + '';
+  const n = D.run('s.royal.imperial.history.length');
+  D.node('#abd25heir').value = heir;
+  D.node('#abd25why').value = '1';
+  D.run('abdicationModal19()');
+  assert.match(dialog(D), /Kaiserkrone behältst du/, 'Hinweis im Dialog');
+  assert.doesNotMatch(dialog(D), /Kaiserwürde wird neu gewählt/);
   D.run('abdicate25()');
-  const r = JSON.parse(D.run('JSON.stringify(s.royal.imperial.history.at(-1))'));
-  assert.ok(!r.candidates.some((c) => c.state === 'BY'), heir + '/' + mode + ': eigenes Land tritt nicht an');
-  assert.ok(!D.run('s.royal.imperial.emperor.heirId35'));
-  assert.equal(D.run("s.family.find(p=>p.id==='" + heir + "').crown19"), 'BY', 'Krone beim gewählten Kind');
+  assert.equal(D.run('s.royal.rank'), 1, heir + ': nicht mehr König');
+  assert.equal(D.run("s.family.find(p=>p.id==='" + heir + "').crown19"), 'BY', 'Kind trägt die Königskrone');
+  assert.equal(D.run('emperor16(s)'), true, heir + ': bleibt Kaiser');
+  assert.equal(D.run('s.royal.address'), 'Eure Kaiserliche Majestät');
+  assert.equal(D.run('s.royal.imperial.history.length'), n, 'keine Kaiserwahl');
+  assert.equal(D.run('s.royal.imperial.election'), null);
+  assert.equal(D.run('royalTitle(s)'), 'Kaiser von Deutschland', 'Titel ohne „Prinz“');
+  assert.equal(
+    D.run('s.royal.imperial.rulers.BY.name'),
+    D.run("s.family.find(p=>p.id==='" + heir + "').name"),
+  );
+  // Kaiserzuwendung läuft weiter, keine Neuwahl im nächsten Jahr
+  D.run('yearAdvance(s)');
+  assert.equal(D.run('emperor16(s)'), true, 'nach einem Jahr weiter Kaiser');
+  assert.ok(D.run('s.log.some(e=>e.age===s.age && /erhältst du zusätzlich/.test(e.text))'), 'Zuwendung');
+  assert.equal(D.run('s.royal.imperial.history.length'), n);
+  // Menü: Kaiserkrone kann man weiter niederlegen
+  D.run("s.event=null;s.eventQueue=[];forceClose();view='career';tab=''");
+  assert.match(D.run('renderView()'), /resignEmperorModal35|crownsModal35/);
+  D.run('crownsModal35()');
+  assert.match(dialog(D), /Kaiserkrone niederlegen/);
+  assert.doesNotMatch(dialog(D), /Königskrone übergeben/, 'keine Königskrone mehr');
+  // ... dann wählen die Königreiche sofort (du bist nicht mehr König), Ergebnis wird gezeigt
+  D.run('resignEmperor35()');
+  assert.equal(D.run('emperor16(s)'), false);
+  assert.equal(D.run('s.royal.imperial.election'), null, 'Wahl sofort entschieden');
+  assert.equal(D.run('s.royal.imperial.history.length'), n + 1);
+  assert.match(dialog(D), /Wahlergebnis/);
+  assert.notEqual(D.run('s.royal.address'), 'Eure Kaiserliche Majestät');
+}
+
+// --- 5. Revolution: beide Kronen weg (wie bisher) ---
+{
+  const D = fresh();
+  setup(D);
+  D.run('transferCrown19(s, true)');
+  assert.equal(D.run('emperor16(s)'), false, 'Revolution kostet auch die Kaiserkrone');
 }
 
 // --- 6. König ohne Kaiserkrone: Abdankung wie bisher, keine Wahl ---
@@ -169,4 +163,4 @@ for (const [heir, mode] of [
   assert.equal(D.run('s.royal.imperial.emperor.name'), 'Otto');
 }
 
-console.log('PASS: Version 35 – Kronen übergeben.');
+console.log('PASS: Version 35.1 – Kronen übergeben (Kaiserkrone bleibt).');
