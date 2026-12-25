@@ -257,6 +257,12 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 - **Geburtsort:** Beim Start gibt es das Feld „…oder eigener Geburtsort“ (in jedem Modus). Im historischen Modus
   listet „Geburtsort“ außerdem die Städte der gewählten Herrschaft, die es im Geburtsjahr schon gab.
 
+### Version 35 – Kronen übergeben
+
+Im Königshaus (normaler Modus) gibt es unter **Königshaus → Dynastie & Diplomatie → „Kronen übergeben“** beides an einer Stelle:
+- **Königskrone übergeben:** an Sohn oder Tochter (minderjährig mit Regentschaft), mit Begründung. Bist du Kaiser/in, wird die Kaiserwürde neu gewählt – und dein volljähriges Kind kann dabei als neue/r König/in deines Landes kandidieren. Gewinnt es, bleibt die Kaiserkrone in der Familie, und spielst du später als dieses Kind weiter, trägst du sie selbst.
+- **Kaiserkrone niederlegen:** Du bleibst König/in. Die 16 Königreiche wählen sofort neu, du gibst deine eigene Stimme ab und siehst danach das ganze Wahlergebnis. Schließt du den Stimmzettel, erinnert die Startseite an die offene Stimme.
+
 ### Version 34.6 – Passt aufs Handy, Suche
 
 - **Kein seitliches Wischen mehr:** Auf schmalen Handys (ab 320 px Breite) war die obere Leiste seit dem 💾-Knopf zu breit, lange Dialogtitel schoben das Schließen-Kreuz hinaus, und die Tabelle „Einkommen im Jahr“ war breiter als der Bildschirm. Jetzt kürzt sich der Name oben mit „…“, Titel und Tabellen brechen um, Beträge bleiben vollständig in einer Zeile.
