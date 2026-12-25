@@ -260,8 +260,8 @@ Alles unter „Reich“ → „Meine Herrschaft“ bzw. „Hof und Dynastie“ (
 ### Version 35 – Kronen übergeben
 
 Im Königshaus (normaler Modus) gibt es unter **Königshaus → Dynastie & Diplomatie → „Kronen übergeben“** beides an einer Stelle:
-- **Königskrone übergeben:** an Sohn oder Tochter (minderjährig mit Regentschaft), mit Begründung. Bist du Kaiser/in, wird die Kaiserwürde neu gewählt – und dein volljähriges Kind kann dabei als neue/r König/in deines Landes kandidieren. Gewinnt es, bleibt die Kaiserkrone in der Familie, und spielst du später als dieses Kind weiter, trägst du sie selbst.
-- **Kaiserkrone niederlegen:** Du bleibst König/in. Die 16 Königreiche wählen sofort neu, du gibst deine eigene Stimme ab und siehst danach das ganze Wahlergebnis. Schließt du den Stimmzettel, erinnert die Startseite an die offene Stimme.
+- **Königskrone übergeben:** an Sohn oder Tochter (minderjährig mit Regentschaft), mit Begründung. Bist du Kaiser/in, **behältst du die Kaiserkrone** (Version 35.1) und regierst weiter als Kaiser/in; dein Kind regiert dein Land.
+- **Kaiserkrone niederlegen:** Die 16 Königreiche wählen sofort neu. Bist du noch König/in, gibst du deine eigene Stimme ab und siehst danach das ganze Wahlergebnis. Schließt du den Stimmzettel, erinnert die Startseite an die offene Stimme.
 
 ### Version 34.6 – Passt aufs Handy, Suche
 
